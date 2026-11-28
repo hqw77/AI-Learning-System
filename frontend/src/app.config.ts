@@ -15,7 +15,7 @@ export default defineAppConfig({
   window: {
     backgroundTextStyle: 'light',
     navigationBarBackgroundColor: '#fff',
-    navigationBarTitleText: '鱼皮AI闯关学习',
+    navigationBarTitleText: 'AI 闯关学习',
     navigationBarTextStyle: 'black',
   },
   tabBar: {

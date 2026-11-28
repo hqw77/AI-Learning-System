@@ -58,7 +58,7 @@ class TestLoginAPI:
         mock_user = {
             "id": 5,
             "openid": "existing_openid",
-            "nickname": "鱼皮同学",
+            "nickname": "学习者",
             "avatar_url": "https://example.com/avatar.png",
             "total_xp": 100,
         }

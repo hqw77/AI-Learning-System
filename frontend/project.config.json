@@ -1,8 +1,8 @@
 {
   "miniprogramRoot": "dist/",
   "projectname": "frontend",
-  "description": "鱼皮AI闯关学习小程序",
-  "appid": "wxe75e6433459ffc7a",
+  "description": "AI 闯关学习系统（ai-learn）微信小程序",
+  "appid": "wxe20d47c1a3c0191b",
   "setting": {
     "urlCheck": true,
     "es6": false,

@@ -2,7 +2,7 @@
   "name": "frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "鱼皮AI闯关学习小程序",
+  "description": "AI 闯关学习系统（ai-learn）微信小程序",
   "templateInfo": {
     "name": "default",
     "typescript": true,

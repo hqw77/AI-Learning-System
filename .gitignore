@@ -34,6 +34,15 @@ dist/
 build/
 .swc/
 
+# 本地构建 / 运行临时目录（部分 Windows 环境系统 TEMP 不可写，需要把 TMP 重定向到项目内）
+.tmp/
+.npm-cache/
+.pip-cache/
+pytest-of-*/
+
 # WeChat
 project.private.config.json
 temp_debug.png
+
+# 注释前的备份（五层注释法工作流用，确认后删除）
+*.bak
