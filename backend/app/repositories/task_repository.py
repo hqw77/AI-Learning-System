@@ -76,5 +76,6 @@ async def get_task(task_id: str) -> Optional[dict]:
             return row
 
 
-# Need the import for DictCursor
+# 这行 import 本该在文件顶部: 第 67 行已经用了 aiomysql.DictCursor, 之所以没炸,
+# 是因为模块导入发生在函数调用之前; 本次只改注释不动代码, 建议后续把它移上去
 import aiomysql
