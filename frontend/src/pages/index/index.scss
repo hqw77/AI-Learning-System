@@ -39,6 +39,11 @@
   font-size: 24px;
   font-weight: 800;
   flex-shrink: 0;
+
+  // 无登录态时头像是两位中文名，字号缩小一点才放得下
+  &.is-multi {
+    font-size: 22px;
+  }
 }
 
 .hello-avatar-img {

@@ -80,8 +80,8 @@ export default function IndexPage() {
           {user?.avatar_url ? (
             <Image className='hello-avatar-img' src={user.avatar_url} mode='aspectFill' />
           ) : (
-            <View className='hello-avatar'>
-              <Text>{user?.nickname?.[0] || '鱼'}</Text>
+            <View className={`hello-avatar${user?.nickname ? '' : ' is-multi'}`}>
+              <Text>{user?.nickname?.[0] || '清风'}</Text>
             </View>
           )}
           <Text className='hello-name'>你好，{user?.nickname || '同学'}</Text>
