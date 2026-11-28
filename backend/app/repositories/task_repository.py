@@ -1,4 +1,9 @@
-"""异步任务数据访问层"""
+"""异步任务数据访问层.
+
+quiz_tasks 是 pending → running → completed/failed 的状态机: 只有 completed 带 result_json,
+failed 带 error_message. 这里没有事务, 更新是整行覆盖写.
+无连接池时全部静默跳过, 本地不配库时后台任务等于没有任务记录.
+"""
 
 from __future__ import annotations
 
@@ -42,6 +47,7 @@ async def update_task_status(
         return
     async with pool.acquire() as conn:
         async with conn.cursor() as cur:
+            # 整行覆盖: 传 None 会清掉 result_json / error_message, 只适合单向推进状态
             await cur.execute(
                 "UPDATE quiz_tasks SET status = %s, result_json = %s, error_message = %s WHERE task_id = %s",
                 (

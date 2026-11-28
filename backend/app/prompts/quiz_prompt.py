@@ -1,7 +1,13 @@
-"""出题 Prompt V1"""
+"""出题 Prompt V1.
+
+这组约束在防"模型自由发挥": 只许 JSON, 字段固定, difficulty 只给三个枚举值, 目的都是让
+QuizOutput.model_validate 一次通过. 漏字段或题型写错不会在这里报错, 而是在 chain 里变成
+ValidationError, 排查时先确认这段文案没被改过.
+"""
 
 QUIZ_SYSTEM_PROMPT = "你是一名专业的 AI 学习教练。你只能输出合法 JSON，不要输出任何 JSON 之外的内容，包括 markdown、注释、说明文字。当提供了参考资料时，必须优先基于参考资料出题，确保知识的准确性和时效性。"
 
+# {{ }} 是模板转义, 写单括号会被当变量, 运行时 KeyError
 QUIZ_HUMAN_PROMPT = """请根据用户提供的学习内容生成一组用于小程序闯关答题的题目。
 
 要求：
@@ -43,6 +49,7 @@ JSON 输出结构如下（严格按此结构输出）：
 用户学习内容如下：
 {user_input}"""
 
+# 这段走 str.format, 单个 {search_context} 才是变量
 SEARCH_CONTEXT_TEMPLATE = """以下是通过联网搜索获取的参考资料，请优先基于这些资料出题，确保知识准确性：
 
 {search_context}

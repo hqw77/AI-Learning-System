@@ -1,4 +1,9 @@
-"""MySQL 连接与初始化。"""
+"""MySQL 连接与建表.
+
+启动时(MYSQL_AUTO_INIT=true)走一遍 init_mysql: 建库 → 建连接池 → 执行建表语句.
+注意这里只有 CREATE TABLE IF NOT EXISTS, 没有迁移框架: 新增字段必须手动 ALTER,
+线上改表前先确认不会锁表.
+"""
 
 from __future__ import annotations
 
@@ -11,9 +16,11 @@ from app.core.config import get_settings
 
 logger = structlog.get_logger()
 
+# 进程内唯一的连接池; repositories 层通过 get_mysql_pool() 取, 关闭时置回 None
 _pool: aiomysql.Pool | None = None
 
 SCHEMA_STATEMENTS: Final[list[str]] = [
+    # 用户: openid 唯一(微信侧标识), total_xp 是累计经验值
     """
     CREATE TABLE IF NOT EXISTS users (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -27,6 +34,7 @@ SCHEMA_STATEMENTS: Final[list[str]] = [
         UNIQUE KEY uk_users_openid (openid)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     """,
+    # 一次出题的题库快照: 题目整包存 JSON, 避免为五种题型各建一张表
     """
     CREATE TABLE IF NOT EXISTS quiz_sessions (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -47,6 +55,7 @@ SCHEMA_STATEMENTS: Final[list[str]] = [
             ON UPDATE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     """,
+    # 一次闯关的答题记录: quiz_id 唯一, 配合 quiz_sessions 一对一
     """
     CREATE TABLE IF NOT EXISTS answer_records (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -71,6 +80,7 @@ SCHEMA_STATEMENTS: Final[list[str]] = [
             ON UPDATE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     """,
+    # AI 复盘报告: 与 quiz_id 一对一, 报告结构整体存 JSON
     """
     CREATE TABLE IF NOT EXISTS reports (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -92,6 +102,7 @@ SCHEMA_STATEMENTS: Final[list[str]] = [
             ON UPDATE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     """,
+    # 异步出题任务的状态机: pending → running → completed/failed
     """
     CREATE TABLE IF NOT EXISTS quiz_tasks (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -111,6 +122,7 @@ SCHEMA_STATEMENTS: Final[list[str]] = [
         KEY idx_quiz_tasks_status (status)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     """,
+    # 知识库文档: processing/ready/failed 对应后台解析的三种状态
     """
     CREATE TABLE IF NOT EXISTS kb_documents (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -133,6 +145,7 @@ SCHEMA_STATEMENTS: Final[list[str]] = [
             ON UPDATE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     """,
+    # 生图流水: 只为按 (user_id, created_at) 统计当日额度, 不做业务关联
     """
     CREATE TABLE IF NOT EXISTS image_generation_logs (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -149,7 +162,8 @@ SCHEMA_STATEMENTS: Final[list[str]] = [
 
 
 async def init_mysql() -> None:
-    """初始化数据库与基础表结构。"""
+    """建库 → 建连接池 → 建表; 重复调用会直接返回(池已存在). """
+
     global _pool
 
     if _pool is not None:
@@ -157,6 +171,7 @@ async def init_mysql() -> None:
 
     settings = get_settings()
 
+    # 先用不指定 db 的连接建库: aiomysql 建池时必须连到一个已存在的库
     bootstrap_conn = await aiomysql.connect(
         host=settings.mysql_host,
         port=settings.mysql_port,
@@ -195,10 +210,14 @@ async def init_mysql() -> None:
 
 
 def get_mysql_pool() -> aiomysql.Pool | None:
+    """返回连接池; 未初始化时返回 None, repositories 层据此静默跳过(如脚本单测). """
+
     return _pool
 
 
 async def close_mysql_pool() -> None:
+    """关闭连接池并置回 None; 应用退出时由 lifespan 调用. """
+
     global _pool
 
     if _pool is None:

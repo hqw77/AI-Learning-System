@@ -1,4 +1,9 @@
-"""出题服务"""
+"""出题服务: 把"一句话"变成一套可闯关的题目.
+
+两个入口: handle_quiz_generate(同步, 前端已不用)和 create_quiz_task(异步任务 + 轮询).
+约束: 外部失败一律收敛成业务异常或只记日志, 不能让裸 500 冒到前端; 只有登录态才落
+quiz_sessions, 游客态题目只活在内存里(所以游客没有历史记录).
+"""
 
 import asyncio
 import uuid
@@ -32,10 +37,8 @@ async def _maybe_generate_images(
     user_id: Optional[int],
     generate_images: bool,
 ) -> Optional[str]:
-    """若请求开启了配图，尝试为题目生成配图并写回 question.image_url。
+    """按需配图; 失败只记日志并返回 None, 绝不抛--生图挂了也必须让出题跑完. """
 
-    生图失败绝不影响出题主流程：任何异常都会被捕获并记录日志，题目正常返回（不带图片）。
-    """
     if not generate_images:
         return None
 
@@ -53,7 +56,12 @@ async def _maybe_generate_images(
 
 
 async def _validate_doc_id(req: QuizGenerateRequest, user_id: Optional[int]) -> None:
-    """若请求指定了 doc_id，校验用户已登录且文档存在、归属正确且已就绪"""
+    """校验 doc_id 的归属与就绪状态.
+
+ 刻意放在"建任务"之前: 丢到后台再失败, 只会留下一个没人看的 failed 任务,
+ 用户还得多轮询一次才知道错在哪.
+ """
+
     if req.doc_id is None:
         return
 
@@ -69,7 +77,8 @@ async def _validate_doc_id(req: QuizGenerateRequest, user_id: Optional[int]) -> 
 
 
 async def _fetch_context(req: QuizGenerateRequest, user_id: Optional[int]) -> str:
-    """根据是否指定 doc_id 选择知识库 RAG 或联网搜索获取参考资料"""
+    """参考资料双通道: 指定文档走 RAG, 否则走联网搜索(没配 key 时返回空串). """
+
     if req.doc_id is not None:
         return await rag_service.fetch_rag_context(req.user_input, user_id, req.doc_id)
     return await fetch_knowledge_context(req.user_input)
@@ -79,14 +88,13 @@ async def handle_quiz_generate(
     req: QuizGenerateRequest,
     user_id: Optional[int] = None,
 ) -> QuizGenerateResponse:
-    # 内容安全检查
+    """同步出题: 一次请求扛完搜索 + 出题(20~120 秒), 前端已改用异步入口. """
+
     if not check_content(req.user_input):
         raise ContentFilterError("输入内容包含不当内容，请修改后重试")
 
-    # 若指定了知识库文档，先校验其归属与状态
     await _validate_doc_id(req, user_id)
 
-    # 获取参考资料：指定 doc_id 时走知识库 RAG，否则走联网搜索
     search_context = await _fetch_context(req, user_id)
 
     try:
@@ -102,10 +110,8 @@ async def handle_quiz_generate(
 
     quiz_id = f"quiz_{uuid.uuid4().hex[:12]}"
 
-    # 按需为题目生成配图（不影响出题主流程）
     image_notice = await _maybe_generate_images(quiz_output, quiz_id, user_id, req.generate_images)
 
-    # 有登录态时落库
     if user_id is not None:
         try:
             await quiz_repository.save_quiz_session(
@@ -117,6 +123,7 @@ async def handle_quiz_generate(
                 questions_json=[q.model_dump() for q in quiz_output.questions],
             )
         except Exception as e:
+            # 落库失败不打断出题: 题目已在内存里, 用户照样能闯关, 只是没历史
             logger.error("quiz_session_save_failed", error=str(e))
 
     return QuizGenerateResponse(
@@ -134,11 +141,15 @@ async def create_quiz_task(
     req: QuizGenerateRequest,
     user_id: Optional[int] = None,
 ) -> QuizTaskCreateResponse:
-    """创建异步出题任务，立即返回 task_id"""
+    """建任务并立刻返回 task_id, 真正的出题丢到后台跑.
+
+ 用进程内 asyncio.create_task 而不是消息队列: 单实例部署, 不想多一个中间件.
+ 代价是进程重启任务就丢, 没有重试; 真要上量得换 Celery / RQ.
+ """
+
     if not check_content(req.user_input):
         raise ContentFilterError("输入内容包含不当内容，请修改后重试")
 
-    # 若指定了知识库文档，先校验其归属与状态；校验失败不进入后台任务
     await _validate_doc_id(req, user_id)
 
     task_id = f"task_{uuid.uuid4().hex[:12]}"
@@ -151,7 +162,6 @@ async def create_quiz_task(
         difficulty=req.difficulty,
     )
 
-    # 在后台启动生成任务
     asyncio.create_task(_run_quiz_task(task_id, req, user_id))
 
     return QuizTaskCreateResponse(task_id=task_id)
@@ -162,15 +172,14 @@ async def _run_quiz_task(
     req: QuizGenerateRequest,
     user_id: Optional[int],
 ) -> None:
-    """后台执行出题任务"""
+    """后台执行体: running → completed / failed, 任何异常都只落库不外抛. """
+
     try:
         await task_repository.update_task_status(task_id, "running")
         logger.info("quiz_task_started", task_id=task_id)
 
-        # 获取参考资料：指定 doc_id 时走知识库 RAG，否则走联网搜索
         search_context = await _fetch_context(req, user_id)
 
-        # 生成题目
         quiz_output = await generate_quiz(
             user_input=req.user_input,
             question_count=req.question_count,
@@ -180,10 +189,8 @@ async def _run_quiz_task(
 
         quiz_id = f"quiz_{uuid.uuid4().hex[:12]}"
 
-        # 按需为题目生成配图（不影响出题主流程）
         image_notice = await _maybe_generate_images(quiz_output, quiz_id, user_id, req.generate_images)
 
-        # 有登录态时落库
         if user_id is not None:
             try:
                 await quiz_repository.save_quiz_session(
@@ -212,13 +219,15 @@ async def _run_quiz_task(
 
     except Exception as e:
         logger.error("quiz_task_failed", task_id=task_id, error=str(e))
+        # error_message 列是 VARCHAR(500), 不截断会让这次 UPDATE 直接失败
         await task_repository.update_task_status(
             task_id, "failed", error_message=str(e)[:500]
         )
 
 
 async def get_quiz_task_status(task_id: str) -> QuizTaskStatusResponse:
-    """查询任务状态"""
+    """按 task_id 查状态; 未校验归属--知道 task_id 就能读别人结果(已知限制). """
+
     row = await task_repository.get_task(task_id)
     if row is None:
         raise QuizGenerationError("任务不存在")

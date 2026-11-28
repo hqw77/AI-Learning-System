@@ -1,13 +1,8 @@
-"""题目配图生成服务
+"""题目配图: 按题目内容生图, 下载后传 COS, 返回永久 URL.
 
-负责：
-1. 根据题目内容构建生图 Prompt
-2. 调用阿里云百炼 qwen-image-2.0 模型同步生成图片（多题并发）
-3. 下载生成的图片并上传至腾讯云 COS，得到永久可访问 URL
-4. 应用「每人每天生图次数」限额
-
-生图失败（单张或全部）不应影响出题主流程，因此本模块的对外入口
-`generate_images_for_quiz` 永远不会抛出异常。
+流程: 拼 Prompt -> 线程池里调百炼 qwen-image(同步 SDK) -> 下载临时 URL -> 上传 COS.
+额度按"每人每天"记在 image_generation_logs, 并发由信号量压着.
+铁律: 生图是锦上添花, 任何失败都只降级成"这题没图", 绝不能影响出题主流程.
 """
 
 from __future__ import annotations
@@ -26,22 +21,21 @@ from app.services.cos_service import upload_image_bytes
 
 logger = structlog.get_logger()
 
-IMAGE_DOWNLOAD_TIMEOUT = 30.0
+IMAGE_DOWNLOAD_TIMEOUT = 30.0  # 临时 URL 有效期短, CDN 偶尔慢; 30 秒拿不到就弃掉这题
 
 
 def _derive_image_base_url(dashscope_base_url: str) -> str:
-    """从 OpenAI 兼容模式的 dashscope_base_url 派生原生 DashScope API 地址。
+    """生图只走 DashScope 原生接口, 兼容模式端点不提供 MultiModalConversation.
 
-    例如 https://xxx.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
-    -> https://xxx.cn-beijing.maas.aliyuncs.com/api/v1
-    """
+ 兼容地址 .../compatible-mode/v1 对应原生 .../api/v1; 没有该后缀时原样返回(自建网关).
+ """
     if dashscope_base_url.endswith("/compatible-mode/v1"):
         return dashscope_base_url[: -len("/compatible-mode/v1")] + "/api/v1"
     return dashscope_base_url
 
 
 def build_image_prompt(question: Question) -> str:
-    """根据题目内容构建生图 Prompt。"""
+    """把知识点和题干拼进 Prompt, 并明确禁止出现文字 / 答案: 否则模型真的会把答案画上去. """
     return (
         f"为一道学习闯关题目生成配图。知识点：{question.knowledge_point}。"
         f"题目内容：{question.stem}。\n"
@@ -52,7 +46,7 @@ def build_image_prompt(question: Question) -> str:
 
 
 def _call_image_model_sync(prompt: str) -> str:
-    """同步调用 DashScope 千问-文生图模型，返回图片临时 URL（阻塞调用，需在线程中运行）。"""
+    """同步 SDK, 会一直阻塞到出图: 只能在 to_thread 里跑, 否则整个服务跟着卡住. """
     import dashscope
     from dashscope import MultiModalConversation
 
@@ -60,6 +54,7 @@ def _call_image_model_sync(prompt: str) -> str:
 
     base_url = settings.dashscope_image_base_url or _derive_image_base_url(settings.dashscope_base_url)
     if base_url:
+        # 改的是 dashscope 模块级全局变量, 进程内只能有一个值; 多套配置会互相覆盖
         dashscope.base_http_api_url = base_url
 
     response = MultiModalConversation.call(
@@ -86,7 +81,7 @@ async def _download_image(url: str) -> bytes:
 
 
 async def generate_image_for_question(question: Question, quiz_id: str) -> Optional[str]:
-    """为单道题目生成配图并上传至 COS，返回永久 URL；任何失败都返回 None（不抛异常）。"""
+    """单题生图; 失败只 warning 并返回 None--调用方用 gather 并发, 一个异常会拖垮整批. """
     try:
         prompt = build_image_prompt(question)
         temp_url = await asyncio.to_thread(_call_image_model_sync, prompt)
@@ -110,10 +105,10 @@ async def generate_images_for_quiz(
     user_id: Optional[int],
     quiz_id: str,
 ) -> tuple[dict[str, str], Optional[str]]:
-    """为一批题目并发生成配图，返回 (question_id -> image_url 映射, 提示信息)。
+    """批量生图; 永远不抛异常, 返回 (question_id -> url 映射, 给前端的一句话提示).
 
-    该函数不会抛出异常：任何内部错误都会被吞掉并转化为提示信息或直接忽略配图。
-    """
+ 不抛的理由: 题目已经生成好了, 配图失败只该少几张图, 不该让用户重来一次.
+ """
     settings = get_settings()
 
     if user_id is None:
@@ -123,6 +118,7 @@ async def generate_images_for_quiz(
         used = await image_repository.get_today_usage_count(user_id)
     except Exception as e:
         logger.warning("image_quota_check_failed", user_id=user_id, error=str(e))
+        # 查不到额度就按 0 算: 生图是增值功能, 宁可多给一张, 也别误伤正常出题
         used = 0
 
     remaining = max(0, settings.image_gen_daily_limit - used)
@@ -138,6 +134,7 @@ async def generate_images_for_quiz(
             "其余题目未配图"
         )
 
+    # 并发压到 image_gen_max_concurrency(默认 5): 同一个 key 并发太高会被上游批量 429
     semaphore = asyncio.Semaphore(settings.image_gen_max_concurrency)
 
     async def _run(q: Question) -> tuple[str, Optional[str]]:

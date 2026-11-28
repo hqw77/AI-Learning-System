@@ -1,4 +1,9 @@
-"""用户路由"""
+"""用户路由.
+
+只有 login 不要鉴权: 它本身就是签发 token 的地方, 其余一律 get_current_user.
+get_quiz_detail 查不到时在路由体内返回 code=4004 + HTTP 200, 是全项目唯一不抛异常的
+业务错误(其余都交给 main.py 的 exception_handler), 前端这两种都要判.
+"""
 
 from fastapi import APIRouter, Depends, Query
 
@@ -12,6 +17,7 @@ router = APIRouter(prefix="/user", tags=["user"])
 
 @router.post("/login", response_model=ApiResponse)
 async def login(req: LoginRequest):
+    # 无鉴权依赖: 这里就是签发 token 的入口; code 由 wx.login 生成, 用过即失效不能重放
     result = await user_service.handle_login(req.code)
     return ApiResponse.success(data=result.model_dump())
 
@@ -46,6 +52,7 @@ async def get_quiz_detail(
     quiz_id: str,
     user_id: int = Depends(get_current_user),
 ):
+    # 仓储层已按 user_id 过滤, 别人的 quiz_id 也落到这个 4004: 不区分不存在与无权访问
     result = await history_service.get_quiz_detail(quiz_id, user_id)
     if result is None:
         return ApiResponse.error(code=4004, message="闯关记录不存在")

@@ -1,4 +1,8 @@
-"""知识库文档数据访问层"""
+"""知识库文档数据访问层.
+
+status 由后台解析任务推进: processing → ready / failed, 这里只写不校验.
+无连接池时读写全部静默跳过, 本地会看到"上传成功但查不到文档", 属已知取舍.
+"""
 
 from __future__ import annotations
 
@@ -48,7 +52,7 @@ async def update_document_status(
 
 
 async def get_document(doc_id: str, user_id: int) -> Optional[dict]:
-    """获取文档详情，仅当文档属于该用户时返回。"""
+    """按 doc_id + user_id 取文档; user_id 是越权防线, 去掉它就能读到别人的文档."""
     pool = get_mysql_pool()
     if pool is None:
         return None
@@ -119,6 +123,7 @@ async def count_documents(user_id: int) -> int:
 
 
 async def delete_document(doc_id: str, user_id: int) -> None:
+    """只删数据库行; 向量和本地文件由 knowledge_service 先清, 单删这里会留下孤儿数据."""
     pool = get_mysql_pool()
     if pool is None:
         return

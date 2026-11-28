@@ -13,7 +13,9 @@ class Question(BaseModel):
     id: str = Field(description="题目编号，如 q1")
     type: Literal["single", "multiple", "judge"] = Field(description="题型")
     stem: str = Field(description="题干")
+    # judge 题的选项由 prompt 固定成 A 正确 / B 错误, 后端不复核模型是否照做
     options: list[QuestionOption] = Field(description="选项列表")
+    # schema 强制为列表: 单选和判断也只会有一个元素, 别按字符串处理
     answer: list[str] = Field(description="正确答案的 key 列表")
     explanation: str = Field(description="详细讲解")
     knowledge_point: str = Field(description="知识点标签")
@@ -39,6 +41,7 @@ class QuizGenerateRequest(BaseModel):
     difficulty: Literal["easy", "medium", "hard", "mixed"] = Field(
         default="mixed", description="难度"
     )
+    # 传了就必须登录且文档已 ready: 校验在 quiz_service._validate_doc_id
     doc_id: str | None = Field(
         default=None, description="可选，指定基于某篇知识库文档出题"
     )
@@ -52,6 +55,7 @@ class QuizGenerateResponse(BaseModel):
     title: str
     summary: str
     questions: list[Question]
+    # 有值不代表失败: 生图降级只在这里留提示, 题目本身照常返回
     image_notice: str | None = Field(
         default=None, description="配图相关的提示信息（如未登录/额度已用完/部分题目未配图等），无异常时为 None"
     )
@@ -61,6 +65,7 @@ class AnswerRecord(BaseModel):
     question_id: str
     selected_answers: list[str]
     is_correct: bool
+    # 前端自己计时上报, 只用于统计; 游客数据不校验, 别当审计依据
     duration_ms: int = Field(ge=0)
 
 
@@ -75,5 +80,6 @@ class QuizTaskStatusResponse(BaseModel):
     """轮询任务状态的响应"""
     task_id: str
     status: Literal["pending", "running", "completed", "failed"]
+    # 只有 completed 才非空; failed 时原因在上面的 error_message 里
     result: "QuizGenerateResponse | None" = None
     error_message: str | None = None

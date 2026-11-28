@@ -1,4 +1,8 @@
-"""知识库文档业务服务：上传、解析、状态查询、删除"""
+"""知识库文档: 上传校验 -> 落盘 -> 后台解析入向量库 -> 状态查询 / 删除.
+
+上传同步完成, 解析丢给 asyncio.create_task: 单实例部署, 进程重启会把 processing 的文档永久卡住,
+没有恢复扫描. 删除时向量 / 文件 / 库记录三步各自 try, 任一步失败都只记日志, 不阻断其余两步.
+"""
 
 from __future__ import annotations
 
@@ -30,7 +34,7 @@ def _get_extension(filename: str) -> str:
 
 
 async def handle_upload(user_id: int, filename: str, content: bytes) -> KnowledgeUploadResponse:
-    """校验并保存上传的文档，后台异步解析处理"""
+    """三道校验(格式 / 大小 / 数量)全放在入口: 后台解析时才报错, 只会留下一个 failed 文档. """
     settings = get_settings()
 
     file_type = _get_extension(filename)
@@ -52,6 +56,7 @@ async def handle_upload(user_id: int, filename: str, content: bytes) -> Knowledg
     doc_id = f"doc_{uuid.uuid4().hex[:12]}"
 
     os.makedirs(settings.kb_upload_dir, exist_ok=True)
+    # 落盘只信 doc_id, 不用用户给的 filename: 挡目录穿越, 也避免同名互相覆盖
     file_path = os.path.join(settings.kb_upload_dir, f"{doc_id}.{file_type}")
     with open(file_path, "wb") as f:
         f.write(content)
@@ -64,16 +69,18 @@ async def handle_upload(user_id: int, filename: str, content: bytes) -> Knowledg
         file_size=len(content),
     )
 
+    # 不 await: 上传要秒回 processing, 前端轮询; 返回的 task 也没人持有
     asyncio.create_task(_process_document(doc_id, user_id, file_path, file_type))
 
     return KnowledgeUploadResponse(doc_id=doc_id, file_name=filename, status="processing")
 
 
 async def _process_document(doc_id: str, user_id: int, file_path: str, file_type: str) -> None:
-    """后台异步解析文档：加载分块 -> 向量化写入 -> 更新状态"""
+    """后台解析体: 失败必须落 failed + 原因, 否则前端只会一直看到转圈. """
     try:
         logger.info("kb_document_processing_started", doc_id=doc_id, user_id=user_id)
 
+        # 解析和向量化都是同步阻塞调用, 大文件会占住事件循环(已知取舍, 没走线程池)
         chunks = document_loader_service.load_and_split(file_path, file_type)
         if not chunks:
             raise ValueError("文档解析后未提取到任何内容")
@@ -88,6 +95,7 @@ async def _process_document(doc_id: str, user_id: int, file_path: str, file_type
         )
     except Exception as e:
         logger.error("kb_document_processing_failed", doc_id=doc_id, user_id=user_id, error=str(e))
+        # error_message 列是 VARCHAR(500), 不截断会让这次 UPDATE 自己失败
         await knowledge_repository.update_document_status(
             doc_id, "failed", error_message=str(e)[:500]
         )
@@ -100,6 +108,7 @@ async def list_documents(user_id: int) -> KnowledgeListResponse:
 
 
 async def get_document_status(user_id: int, doc_id: str) -> KnowledgeStatusResponse:
+    """查询按 user_id 限定: 别人的 doc_id 同样返回"文档不存在", 不区分"无权访问". """
     row = await knowledge_repository.get_document(doc_id, user_id)
     if row is None:
         raise KnowledgeBaseError("文档不存在")
@@ -113,7 +122,7 @@ async def get_document_status(user_id: int, doc_id: str) -> KnowledgeStatusRespo
 
 
 async def delete_document(user_id: int, doc_id: str) -> None:
-    """删除文档：级联清理向量、本地文件、数据库记录，任一步失败仅记录日志"""
+    """级联清理向量 / 本地文件 / 库记录, 三步各 try: 一步失败不能让用户卡在"删不掉". """
     row = await knowledge_repository.get_document(doc_id, user_id)
     if row is None:
         raise KnowledgeBaseError("文档不存在")
@@ -132,6 +141,7 @@ async def delete_document(user_id: int, doc_id: str) -> None:
     except Exception as e:
         logger.warning("kb_document_file_delete_failed", doc_id=doc_id, error=str(e))
 
+    # 库记录最后删: 先删了就再也查不到 doc_id, 前两步失败时没法补删
     try:
         await knowledge_repository.delete_document(doc_id, user_id)
     except Exception as e:

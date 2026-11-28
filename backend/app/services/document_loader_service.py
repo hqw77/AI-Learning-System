@@ -1,4 +1,8 @@
-"""文档解析服务 - 加载不同格式文档并分块"""
+"""文档解析: 按扩展名选 Loader, 再统一分块.
+
+分块参数在 config 里(kb_chunk_size=1000, kb_chunk_overlap=150): 1000 字符约等于一小节,
+150 的重叠是为了让定义/公式卡在切点时两边都留半句; 块再大切不准, 再小检索时上下文不够.
+"""
 
 from __future__ import annotations
 
@@ -15,7 +19,7 @@ SUPPORTED_FILE_TYPES = {"pdf", "docx", "md", "txt"}
 
 
 def _load_documents(file_path: str, file_type: str) -> list[Document]:
-    """按文件类型分发到对应的 LangChain Loader"""
+    """按扩展名挑 Loader; 具体依赖在分支里才 import, 没装某个库不影响其他格式. """
     file_type = file_type.lower().lstrip(".")
 
     if file_type == "pdf":
@@ -42,7 +46,7 @@ def load_and_split(
     chunk_size: Optional[int] = None,
     chunk_overlap: Optional[int] = None,
 ) -> list[Document]:
-    """加载文档并分块，返回分块后的 Document 列表"""
+    """加载并分块; 不传参就用配置里的 1000/150, 后台解析一般不传. """
     from langchain_text_splitters import RecursiveCharacterTextSplitter
 
     settings = get_settings()
@@ -51,6 +55,7 @@ def load_and_split(
 
     docs = _load_documents(file_path, file_type)
 
+    # 中文没空格, 默认分隔符里只有段落/换行真生效; PDF 整页一段时就是硬切, 属已知取舍
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,

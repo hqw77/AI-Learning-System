@@ -1,4 +1,9 @@
-"""题库 / 答题 / 报告数据访问层"""
+"""题库 / 答题 / 报告数据访问层.
+
+questions_json / records_json / report_json 整包存 JSON: 结构随 Prompt 迭代, 拆表意味着每次
+改字段都要迁移; 代价是 SQL 里查不到题目内部字段. 外键上删用户只把 user_id 置 NULL,
+删 quiz_sessions 才级联删 answer_records / reports.
+"""
 
 from __future__ import annotations
 
@@ -101,7 +106,7 @@ async def get_user_quiz_count(user_id: int) -> int:
 
 
 async def get_user_answer_stats(user_id: int) -> dict:
-    """获取用户答题统计：总答对题数、平均正确率。"""
+    """返回总答对题数与平均正确率; 空池时返回 0, 和"新用户"区分不开."""
     pool = get_mysql_pool()
     if pool is None:
         return {"correct_count": 0, "average_accuracy": 0}
@@ -120,7 +125,7 @@ async def get_user_answer_stats(user_id: int) -> dict:
 
 
 async def get_user_quiz_list(user_id: int, page: int, page_size: int) -> tuple[list[dict], int]:
-    """分页获取用户闯关历史。返回 (items, total)。"""
+    """分页取闯关历史, 返回 (items, total)."""
     pool = get_mysql_pool()
     if pool is None:
         return [], 0
@@ -161,7 +166,7 @@ async def get_user_quiz_list(user_id: int, page: int, page_size: int) -> tuple[l
 
 
 async def get_quiz_detail(quiz_id: str, user_id: int) -> Optional[dict]:
-    """获取单次闯关完整详情。"""
+    """取单次闯关详情; 带 user_id 过滤, 否则知道 quiz_id 就能读别人的答题记录."""
     pool = get_mysql_pool()
     if pool is None:
         return None
@@ -176,6 +181,7 @@ async def get_quiz_detail(quiz_id: str, user_id: int) -> Optional[dict]:
             if qs_row is None:
                 return None
 
+            # MySQL JSON 列可能返回 str, 也可能已被驱动解析好, 三处 json.loads 都要兼容
             result = {
                 "quiz_id": qs_row[0],
                 "title": qs_row[1],

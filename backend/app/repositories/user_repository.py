@@ -1,4 +1,8 @@
-"""用户数据访问层"""
+"""用户数据访问层.
+
+create_user 在空池时抛 RuntimeError, 不像其他函数静默返回: 没有 DB 还"创建成功"会给出一个
+查不到的 user_id, 之后所有登录态都指向幽灵用户.
+"""
 
 from __future__ import annotations
 
@@ -47,6 +51,7 @@ async def create_user(openid: str) -> dict:
                 (openid,),
             )
             user_id = cur.lastrowid
+            # 省一次 SELECT: nickname / total_xp 的默认值要和建表语句手工保持一致
             return {
                 "id": user_id,
                 "openid": openid,
@@ -73,6 +78,7 @@ async def update_user_profile(user_id: int, nickname: Optional[str], avatar_url:
     values.append(user_id)
     async with pool.acquire() as conn:
         async with conn.cursor() as cur:
+            # 列名来自上面白名单拼的 fields, 值仍走 %s; 不要把任何入参拼进 f-string
             await cur.execute(
                 f"UPDATE users SET {', '.join(fields)} WHERE id = %s",
                 tuple(values),
@@ -85,6 +91,7 @@ async def add_user_xp(user_id: int, xp: int) -> None:
         return
     async with pool.acquire() as conn:
         async with conn.cursor() as cur:
+            # 用 SQL 自增而不是先读后写: 并发完赛时后写会覆盖前一次加的经验值
             await cur.execute(
                 "UPDATE users SET total_xp = total_xp + %s WHERE id = %s",
                 (xp, user_id),

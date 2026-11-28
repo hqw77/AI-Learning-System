@@ -17,10 +17,11 @@ class KnowledgeDocumentItem(BaseModel):
     file_name: str
     file_type: str
     file_size: int
+    # 与 kb_documents.status 的 ENUM 一一对应: ready 之前这个 doc_id 不能拿去出题
     status: Literal["processing", "ready", "failed"]
     chunk_count: int
     error_message: Optional[str] = None
-    created_at: str
+    created_at: str  # 已是格式化字符串而非 datetime: 仓储层 strftime 后直接透传
 
 
 class KnowledgeListResponse(BaseModel):

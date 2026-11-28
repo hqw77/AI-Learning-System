@@ -1,4 +1,8 @@
-"""知识获取服务 - 使用 AI Agent 联网搜索获取最新知识"""
+"""知识获取: 用 ReAct Agent 联网搜索, 给没指定文档的出题场景当参考资料.
+
+ReAct 就是"想一步 -> 调工具 -> 看结果 -> 再决定下一步", 循环到模型给出最终答案;
+这里挂 3 个 Tavily 工具(浅搜 / 深搜 / URL 提取), Prompt 里规定最多调 4 次.
+"""
 
 import asyncio
 import time
@@ -10,12 +14,14 @@ from app.prompts.search_prompt import SEARCH_AGENT_SYSTEM_PROMPT
 
 logger = structlog.get_logger()
 
-MAX_CONTEXT_LENGTH = 5000
-AGENT_TIMEOUT_SECONDS = 120
+MAX_CONTEXT_LENGTH = 5000  # 参考资料上限: 再长只会稀释出题指令, 分数并不会更高
+AGENT_TIMEOUT_SECONDS = 120  # 出题整单的体感上限; 超时按"没搜到"处理, 不算失败
 
 
 def _build_agent():
-    """构建知识获取 Agent（带 3 个 Tavily 工具）"""
+    """每次调用都重建 Agent: 工具, Prompt, 回调都绑在实例上, 复用还要处理状态残留;
+ 建一次是百毫秒级, 相对一次联网搜索可以忽略.
+ """
     from langchain_core.callbacks import AsyncCallbackHandler
     from langgraph.prebuilt import create_react_agent
     from langchain_openai import ChatOpenAI
@@ -57,7 +63,7 @@ def _build_agent():
 
     tool_logger = _ToolLogger()
 
-    # 轻量搜索：摘要，快速
+    # description 不只是文档: 模型把它当"什么时候用哪个工具"的行为指令, 改文案等于改检索策略
     tavily_search_basic = TavilySearch(
         name="tavily_search_basic",
         description="轻量搜索，返回最多 10 条结果的摘要。适合首轮广泛搜索，快速了解主题全貌，帮助判断正确领域。",
@@ -67,7 +73,6 @@ def _build_agent():
         tavily_api_key=settings.tavily_api_key,
     )
 
-    # 深度搜索：完整内容，深入
     tavily_search_deep = TavilySearch(
         name="tavily_search_deep",
         description="深度搜索，返回最多 10 条结果的完整页面内容。适合深入了解专业、小众或容易混淆的主题，获取详细知识。",
@@ -77,7 +82,6 @@ def _build_agent():
         tavily_api_key=settings.tavily_api_key,
     )
 
-    # URL 内容提取
     tavily_extract = TavilyExtract(
         name="tavily_extract",
         description="从指定 URL 提取页面完整内容。当用户输入包含网址时使用。",
@@ -105,17 +109,12 @@ def _build_agent():
 
 
 async def fetch_knowledge_context(user_input: str) -> str:
-    """获取知识上下文：使用 AI Agent 联网搜索/提取最新知识。
+    """取知识摘要; 开关关闭 / 没配 key / 超时 / 任何异常都返回空串, 不是抛错.
 
-    Args:
-        user_input: 用户输入的学习内容（可能是关键词、一段话或 URL）
-
-    Returns:
-        知识摘要字符串，失败时返回空字符串
-    """
+ 空串的语义是"没有参考资料", 出题端照常继续: 抛异常等于整单失败, 代价不对等.
+ """
     settings = get_settings()
 
-    # 配置开关检查
     if not settings.enable_web_search:
         logger.info("web_search_disabled")
         return ""
@@ -131,7 +130,7 @@ async def fetch_knowledge_context(user_input: str) -> str:
         agent, tool_logger = _build_agent()
         logger.debug("search_agent_built", elapsed_ms=round((time.monotonic() - t0) * 1000))
 
-        # 使用 asyncio.wait_for 设置超时
+        # 10 superstep ≈ 4 轮工具(每轮 2 步): 与 Prompt 的"最多 4 次"对齐, 再多只是空转
         t1 = time.monotonic()
         result = await asyncio.wait_for(
             agent.ainvoke(
@@ -142,7 +141,6 @@ async def fetch_knowledge_context(user_input: str) -> str:
         )
         elapsed = round((time.monotonic() - t1) * 1000)
 
-        # 打印 Agent 完整消息链路用于调试
         messages = result.get("messages", [])
         logger.info(
             "search_agent_completed",
@@ -162,13 +160,11 @@ async def fetch_knowledge_context(user_input: str) -> str:
                 tool_calls=len(tool_calls) if tool_calls else 0,
             )
 
-        # 提取 Agent 最终回复
         content = result["messages"][-1].content
         if not content:
             logger.warning("search_agent_empty_response")
             return ""
 
-        # 截断到最大长度
         if len(content) > MAX_CONTEXT_LENGTH:
             content = content[:MAX_CONTEXT_LENGTH]
             logger.info("search_context_truncated", original_length=len(result["messages"][-1].content))
@@ -177,6 +173,7 @@ async def fetch_knowledge_context(user_input: str) -> str:
         return content
 
     except asyncio.TimeoutError:
+        # _build_agent 抛错时 t1 未赋值, dir() 探一下避免 UnboundLocalError
         elapsed = round((time.monotonic() - t1) * 1000) if 't1' in dir() else -1
         logger.warning("search_agent_timeout", timeout=AGENT_TIMEOUT_SECONDS, elapsed_ms=elapsed, user_input=user_input[:100])
         return ""

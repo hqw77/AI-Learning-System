@@ -1,4 +1,9 @@
-"""报告 Chain"""
+"""报告 Chain: 答题记录 + 统计 → Prompt → 模型 → JSON → ReportOutput.
+
+温度 0.5 比出题的 0.4 稍高: 报告要的是自然的鼓励式措辞, 结构跑偏的风险比题库小. JSON 解析
+同样兼容 markdown 代码块, 失败抛 JSONDecodeError / ValidationError, 由 report_service
+收敛成 ReportGenerationError.
+"""
 
 import json
 import re
@@ -12,7 +17,10 @@ from app.prompts.report_prompt import REPORT_HUMAN_PROMPT, REPORT_SYSTEM_PROMPT
 
 
 def _extract_json(text: str) -> dict:
-    """从 LLM 输出中提取 JSON，兼容 markdown 代码块包裹"""
+    """剥掉 markdown 代码块壳, 返回解析后的 dict.
+
+ 没有代码块时按裸 JSON 解析; 解析失败抛 JSONDecodeError, 不在这里吞.
+ """
     match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
     raw = match.group(1).strip() if match else text.strip()
     return json.loads(raw)
@@ -35,6 +43,7 @@ async def generate_report(
 
     chain = prompt | llm
 
+    # ensure_ascii=False: 中文原样进上下文, 转 \uXXXX 既费 token 又伤可读性
     result = await chain.ainvoke(
         {
             "topic": topic,

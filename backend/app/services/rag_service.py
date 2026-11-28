@@ -1,4 +1,8 @@
-"""知识库 Agentic RAG 检索服务 - 结合知识库向量检索与联网搜索"""
+"""知识库 Agentic RAG: 先在用户上传的文档里检索, 不够再补联网搜索, 给出题当参考资料.
+
+和 search_service 同一套 ReAct 思路, 区别是主工具换成限定 user_id/doc_id 的向量检索:
+优先信私有文档, 文档里确实没有才让模型转而联网, 所以 RAG 的幻觉面比纯搜索小.
+"""
 
 import asyncio
 import time
@@ -11,17 +15,17 @@ from app.services import vector_store_service
 
 logger = structlog.get_logger()
 
-MAX_CONTEXT_LENGTH = 3000
-AGENT_TIMEOUT_SECONDS = 60
+MAX_CONTEXT_LENGTH = 3000  # 片段数量已被 top_k 卡过, 3000 只是兜底, 不是主要手段
+AGENT_TIMEOUT_SECONDS = 60  # 只查私有库比纯联网快; 60 秒还没结论就按"没参考"继续
 
 
 def _build_knowledge_base_tool(user_id: int, doc_id: str):
-    """构建限定 user_id/doc_id 的知识库检索工具"""
+    """工具用闭包锁死 user_id/doc_id: 检索范围由服务端决定, 模型没有机会填别人的 id. """
     from langchain_core.tools import tool
 
     @tool
     def search_knowledge_base(query: str) -> str:
-        """在用户上传的私有知识库文档中检索与 query 最相关的内容片段，返回拼接后的文本。"""
+        """在用户上传的私有知识库文档中检索与 query 最相关的内容片段, 返回拼接后的文本."""
         try:
             docs = vector_store_service.similarity_search(user_id=user_id, doc_id=doc_id, query=query)
         except Exception as e:
@@ -37,7 +41,7 @@ def _build_knowledge_base_tool(user_id: int, doc_id: str):
 
 
 def _build_agent(user_id: int, doc_id: str):
-    """构建知识获取 Agent：知识库检索工具 +（可选）联网搜索工具"""
+    """默认只挂知识库工具; 配了 Tavily 才追加联网工具, 没 key 时 Agent 退化成单工具循环. """
     from langgraph.prebuilt import create_react_agent
     from langchain_openai import ChatOpenAI
 
@@ -93,22 +97,17 @@ def _build_agent(user_id: int, doc_id: str):
 
 
 async def fetch_rag_context(user_input: str, user_id: int, doc_id: str) -> str:
-    """基于知识库文档（及可选联网搜索）获取知识摘要，用于出题参考资料。
+    """取 RAG 参考资料; 超时 / 异常一律返回空串, 降级策略留给出题端决定.
 
-    Args:
-        user_input: 用户输入的学习内容
-        user_id: 用户 ID，用于限定检索范围
-        doc_id: 知识库文档 ID，用于限定检索范围
-
-    Returns:
-        知识摘要字符串，失败时返回空字符串
-    """
+ 入参的 user_id 必须已经校验过文档归属(quiz_service 里做), 这里不再查库.
+ """
     try:
         logger.info("rag_agent_starting", user_id=user_id, doc_id=doc_id, user_input=user_input[:100])
 
         t0 = time.monotonic()
         agent = _build_agent(user_id, doc_id)
 
+        # 同 search_service: 10 个 superstep ≈ 4 轮工具, 再放开只会让 Agent 原地绕圈
         result = await asyncio.wait_for(
             agent.ainvoke(
                 {"messages": [{"role": "user", "content": user_input}]},
