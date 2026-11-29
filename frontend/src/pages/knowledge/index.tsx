@@ -1,3 +1,7 @@
+/**
+ * 知识库：上传私有文档并轮询后台解析状态，也可以基于某篇已就绪的文档直接出题。
+ */
+
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { View, Text } from '@tarojs/components'
 import Taro, { useDidShow } from '@tarojs/taro'
@@ -27,6 +31,7 @@ export default function KnowledgePage() {
   const [generatingDocId, setGeneratingDocId] = useState<string | null>(null)
   const [generatingText, setGeneratingText] = useState('生成中...')
 
+  // 每篇正在解析的文档各有一个定时器，存在 ref 里是为了卸载时能统一清掉
   const pollTimers = useRef<Record<string, ReturnType<typeof setInterval>>>({})
 
   const loadDocuments = useCallback(async () => {
@@ -50,6 +55,7 @@ export default function KnowledgePage() {
     }
   }, [])
 
+  // 解析在后台线程之外跑，前端只能轮询：3 秒一次、最多 40 次（约 2 分钟），ready/failed 即停
   const pollDocumentStatus = useCallback((docId: string) => {
     let attempts = 0
     const timer = setInterval(async () => {
@@ -113,6 +119,7 @@ export default function KnowledgePage() {
         ...prev,
       ])
       Taro.showToast({ title: '上传成功，正在解析', icon: 'success' })
+      // 后端返回的只是 processing，真正的解析、分块、向量化在后台做，所以要轮询状态
       pollDocumentStatus(result.doc_id)
     } catch (err: any) {
       if (err?.errMsg?.includes('cancel')) return
@@ -122,6 +129,7 @@ export default function KnowledgePage() {
     }
   }
 
+  // 删除会连带清掉这篇文档的向量和已落盘文件，不可恢复，所以先让用户确认
   const handleDelete = (doc: KnowledgeDocumentItem) => {
     Taro.showModal({
       title: '删除文档',
@@ -138,6 +146,7 @@ export default function KnowledgePage() {
     })
   }
 
+  // 带 doc_id 出题：后端会走 RAG 通道，只检索这一篇文档；不带 doc_id 才是联网检索
   const handleStartQuiz = async (doc: KnowledgeDocumentItem) => {
     if (doc.status !== 'ready' || generatingDocId) return
 

@@ -1,3 +1,7 @@
+/**
+ * 报告页：两种进入方式 —— 刚答完（带题库与答题记录，现场调 AI 生成报告）或从历史点进来（只有 quizId，拉详情）。
+ */
+
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
@@ -50,7 +54,7 @@ export default function ReportPage() {
   }, [answerRecords])
 
   useEffect(() => {
-    // 防止重复加载（Bug 17 修复）
+    // 用 ref 而不是 state 做「只执行一次」标记：state 是异步更新的，用作守卫会失效
     if (loadedRef.current) return
     loadedRef.current = true
 
@@ -88,7 +92,7 @@ export default function ReportPage() {
         })
         setReport(data)
 
-        // 计算 XP 增量并刷新缓存
+        // 本地先加一份经验值让首页立刻生效；后端也会加，之后刷新「我的」页以服务端为准
         const correctCount = fromQuiz.answerRecords.filter((r) => r.is_correct).length
         const gained = 10 + correctCount * 2
         setXpGain(gained)
@@ -108,6 +112,7 @@ export default function ReportPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // 优先用 AI 报告里的正确率；报告生成失败时，用答题记录在本地算一个兜底值
   const accuracy = report?.accuracy ?? localAccuracy
 
   const handleGoHome = () => {

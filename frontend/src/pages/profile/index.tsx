@@ -1,3 +1,7 @@
+/**
+ * 我的：展示经验值与答题统计、分页加载闯关历史，并支持微信头像/昵称授权更新。
+ */
+
 import { useState, useCallback } from 'react'
 import { View, Text, Image, Button, Input } from '@tarojs/components'
 import Taro, { useDidShow } from '@tarojs/taro'
@@ -29,13 +33,14 @@ export default function ProfilePage() {
       .then((data) => {
         setHistoryItems((prev) => (reset ? data.items : [...prev, ...data.items]))
         setPage(p)
+        // 还有更多 = 本页返满 10 条，且已加载数量还没到总数
         setHasMore(data.items.length >= 10 && p * 10 < data.total)
       })
       .catch(() => {})
       .finally(() => setLoadingMore(false))
   }, [])
 
-  // 每次 tab 显示时刷新
+  // tab 页切换不会重新挂载组件，所以在这里刷新资料与历史
   useDidShow(() => {
     loadProfile()
     loadHistory(1, true)
@@ -52,7 +57,7 @@ export default function ProfilePage() {
     })
   }
 
-  // Bug 9: 微信头像授权
+  // 微信只允许用 open-type="chooseAvatar" 的 button 拿头像，不能用普通文件选择器
   const handleChooseAvatar = (e) => {
     const avatarUrl = e.detail.avatarUrl
     if (avatarUrl) {

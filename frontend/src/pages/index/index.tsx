@@ -1,3 +1,7 @@
+/**
+ * 首页：输入学习主题，创建异步出题任务并轮询结果，成功后带题库数据跳到答题页。
+ */
+
 import { useState, useEffect, useCallback } from 'react'
 import { View, Text, Textarea, Image } from '@tarojs/components'
 import Taro, { useDidShow } from '@tarojs/taro'
@@ -14,6 +18,7 @@ export default function IndexPage() {
   const [historyItems, setHistoryItems] = useState<QuizHistoryItem[]>([])
 
   const loadData = useCallback(async () => {
+    // 先等登录流程结束：冷启动时请求可能比登录先到，会导致 401
     await waitForLogin()
     const cached = getCachedUser()
     if (cached) setUser(cached)
@@ -25,7 +30,7 @@ export default function IndexPage() {
 
   useEffect(() => { loadData() }, [loadData])
 
-  // 每次页面显示时刷新（从其他页面返回后）
+  // 从其他页面返回时组件不会重新挂载，只有 onShow 会触发，所以历史在这里刷新
   useDidShow(() => {
     const cached = getCachedUser()
     if (cached) setUser(cached)
@@ -60,7 +65,7 @@ export default function IndexPage() {
         Taro.showToast({ title: quizData.image_notice, icon: 'none', duration: 3000 })
       }
 
-      // 3. 跳转闯关页
+      // 题库整包塞进 URL 传下一页：省了状态管理，但题量大时会超长度限制，且刷新即丢
       Taro.navigateTo({
         url: `/pages/quiz/index?quizData=${encodeURIComponent(JSON.stringify(quizData))}`,
       })

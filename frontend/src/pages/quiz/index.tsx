@@ -1,3 +1,7 @@
+/**
+ * 答题页：逐题作答、前端本地判分，答完把题库和答题记录一起带到报告页。
+ */
+
 import { useState, useMemo, useEffect } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
@@ -8,7 +12,7 @@ import './index.scss'
 export default function QuizPage() {
   const router = useRouter()
 
-  // 从路由参数解析题库数据
+  // 从路由参数解析题库；参数可能被截断或非法，解析失败按空处理，页面会显示「加载失败」
   const quizData: QuizData | null = useMemo(() => {
     try {
       const raw = router.params.quizData
@@ -28,6 +32,8 @@ export default function QuizPage() {
   const questions = quizData?.questions || []
   const totalQuestions = questions.length
 
+  // 三个状态配合工作：selectedAnswers 是当前题的勾选；submitted 表示这题已判过（禁止改选）；
+  // answerRecords 累积每题结果，全部答完后整体传给报告页
   const [currentIndex, setCurrentIndex] = useState(0)
   const [selectedAnswers, setSelectedAnswers] = useState<string[]>([])
   const [submitted, setSubmitted] = useState(false)
@@ -56,6 +62,7 @@ export default function QuizPage() {
   const handleSubmit = () => {
     if (selectedAnswers.length === 0 || !currentQuestion) return
 
+    // 判分规则：多选必须完全一致（数量相等且每项都对），少选、多选、漏选都算错
     const isCorrect =
       currentQuestion.answer.length === selectedAnswers.length &&
       currentQuestion.answer.every((a) => selectedAnswers.includes(a))
@@ -93,7 +100,7 @@ export default function QuizPage() {
   const handlePrev = () => {
     if (currentIndex > 0) {
       setCurrentIndex((prev) => prev - 1)
-      // 回看上一题时以已提交状态展示
+      // 回看时要从已存记录恢复选中项，否则会显示成「没作答」
       const prevRecord = answerRecords[currentIndex - 1]
       if (prevRecord) {
         setSelectedAnswers(prevRecord.selected_answers)

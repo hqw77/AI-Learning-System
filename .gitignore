@@ -46,3 +46,5 @@ temp_debug.png
 
 # 注释前的备份（五层注释法工作流用，确认后删除）
 *.bak
+.comment-backup/
+*.zip

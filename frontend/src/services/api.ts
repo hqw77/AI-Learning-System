@@ -1,14 +1,24 @@
+/**
+ * 请求层: 所有后端调用都从这里走.
+ *
+ * 三件事集中在这一层 —— 注入 token、把后端 code!=0 统一抛成 Error、导出与后端一一对应的类型.
+ * 页面因此只 try/catch 一次, 不用各自判断业务码.
+ */
+
 import Taro from '@tarojs/taro'
 
-// 由 frontend/config/dev.ts、frontend/config/prod.ts 中的 defineConstants 按环境注入
+// 构建期常量: 由 config/dev.ts、config/prod.ts 的 defineConstants 注入, 换环境不用改代码
 declare const API_BASE_URL: string
 
 const BASE_URL = API_BASE_URL
 
+// 本地缓存键: token 给请求用; userInfo 让页面先渲染再刷新, 不必每次进来都请求 /user/profile
 const TOKEN_KEY = 'token'
 const USER_KEY = 'userInfo'
 
-/* ---- 登录就绪机制：确保页面在登录完成后再请求需要鉴权的接口 ---- */
+/* ---- 登录就绪机制 ---- */
+// 冷启动时登录是异步的, 页面 onLoad 却会立刻发请求; 这个 Promise 让页面"等登录结束再请求",
+// 而不是用 setTimeout 猜时间. resolve 由 app.ts 在 finally 里调用, 成功失败都会放行.
 let _loginResolve: () => void
 const _loginReady = new Promise<void>((resolve) => { _loginResolve = resolve })
 
@@ -51,6 +61,11 @@ export function setCachedUser(user: UserBrief) {
   Taro.setStorageSync(USER_KEY, user)
 }
 
+/**
+ * 统一请求: 自动带 token, 统一处理业务错误码.
+ *
+ * 约定: 后端 HTTP 200 也可能业务失败, 判断只看 body.code — 0 成功, 4010 未登录, 其余按 message 抛.
+ */
 export async function request<T = any>(
   url: string,
   options: {
@@ -59,6 +74,7 @@ export async function request<T = any>(
     timeout?: number
   } = {},
 ): Promise<T> {
+  // 默认 120 秒: 出题/报告都在等模型, 微信默认 60 秒不够; app.config.ts 里已整体放到 600 秒
   const { method = 'GET', data, timeout = 120000 } = options
 
   const header: Record<string, string> = {
@@ -80,7 +96,7 @@ export async function request<T = any>(
 
   const body = res.data as ApiResponse<T>
 
-  // 401 未认证 — 清除本地凭证
+  // 4010 = token 过期/非法: 先清本地凭证再抛, 避免页面继续拿坏 token 重试
   if (body.code === 4010) {
     clearToken()
     throw new Error('登录已过期，请重新进入小程序')
@@ -119,7 +135,11 @@ export function getQuizTaskStatus(taskId: string) {
   return request<QuizTaskStatus>(`/quiz/task/${taskId}`)
 }
 
-/** 轮询等待出题任务完成 */
+/**
+ * 轮询出题任务直到完成或失败.
+ *
+ * 8 秒一次: 后端一次出题 5~30 秒, 再密只是白打接口; 100 次约 13 分钟, 覆盖最长链路(联网检索 + 生图).
+ */
 export function pollQuizTask(
   taskId: string,
   onProgress?: (status: string) => void,
@@ -152,7 +172,7 @@ export function pollQuizTask(
   })
 }
 
-/** 生成题库（同步，保留兼容） */
+// 同步入口: 后端还留着, 但前端已改用异步版; 保留是为了老版本小程序不至于直接报错
 export function generateQuiz(userInput: string, questionCount = 5, generateImages = false) {
   return request<QuizData>('/quiz/generate', {
     method: 'POST',
@@ -215,7 +235,12 @@ export function getQuizDetail(quizId: string) {
 
 /* ---- 知识库 API ---- */
 
-/** 上传知识库文档（PDF/Word/Markdown/文本） */
+/**
+ * 上传知识库文档.
+ *
+ * 必须用 Taro.uploadFile 而不是 request: 文件得走 multipart, request 只能发 JSON;
+ * 代价是响应不经过 request(), 所以下面单独写了一遍 4010 与 code!=0 的判定.
+ */
 export function uploadKnowledgeDocument(filePath: string, fileName: string): Promise<KnowledgeUploadResponse> {
   const token = getToken()
   const header: Record<string, string> = {}
@@ -270,7 +295,7 @@ export function deleteKnowledgeDocument(docId: string) {
   })
 }
 
-/* ---- 类型定义 ---- */
+/* ---- 类型定义: 与后端 models 一一对应, 改后端记得同步这里 ---- */
 
 export interface QuestionOption {
   key: string
@@ -282,6 +307,7 @@ export interface Question {
   type: 'single' | 'multiple' | 'judge'
   stem: string
   options: QuestionOption[]
+  // 一定是数组: 单选和判断题也是 ["A"], 别按字符串处理
   answer: string[]
   explanation: string
   knowledge_point: string
@@ -294,6 +320,7 @@ export interface QuizData {
   title: string
   summary: string
   questions: Question[]
+  // 配图提示: 未登录/额度用完/部分题未配图时给前端 toast 用, 有值不影响闯关
   image_notice?: string | null
 }
 
@@ -312,6 +339,7 @@ export interface AnswerRecord {
 }
 
 export interface ReportData {
+  // 模型自报的百分比; 历史列表里的 accuracy 是后端本地算的, 两处口径可能不一致
   accuracy: number
   mastered_points: string[]
   weak_points: string[]
