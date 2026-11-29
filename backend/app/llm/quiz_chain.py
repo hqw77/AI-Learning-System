@@ -1,8 +1,8 @@
 """出题 Chain: Prompt → 模型 → 手工解析 JSON → Pydantic 校验.
 
 没用 with_structured_output: 换兼容端点时它对 function calling / response_format 的要求不可控,
-手工剥 JSON + model_validate 只依赖文本输出. 空响应抛 ValueError, 解析失败抛
-JSONDecodeError / ValidationError, 都由 quiz_service 收敛成 QuizGenerationError.
+手工剥 JSON + model_validate 只依赖文本输出. 空响应抛 ValueError, 
+解析失败抛JSONDecodeError / ValidationError, 都由 quiz_service 收敛成 QuizGenerationError.
 """
 
 import json
@@ -23,7 +23,7 @@ def _extract_json(text: str) -> dict:
 
  没匹配到代码块就整段当裸 JSON; 解析失败抛 JSONDecodeError, 不在这里吞.
  """
-    # 非贪婪只吃第一段代码块; 没匹配到就整段当裸 JSON, 由 json.loads 判成败
+    # 先找 ```json 代码块; 找不到就把整段当裸 JSON. (?:json)? 兼容带语言标记和不带的两种写法
     match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
     raw = match.group(1).strip() if match else text.strip()
     return json.loads(raw)
@@ -64,10 +64,12 @@ async def generate_quiz(
     )
 
     content = result.content
+    # 记录原始响应, 方便排查问题(只截取前200字符)
     logger.debug("llm_quiz_raw_response", content_length=len(content), content_preview=content[:200] if content else "<empty>")
 
     if not content:
         raise ValueError("LLM 返回内容为空")
 
     data = _extract_json(content)
+    # 只有真正符合 QuizOutput 模型的数据才能被返回.
     return QuizOutput.model_validate(data)

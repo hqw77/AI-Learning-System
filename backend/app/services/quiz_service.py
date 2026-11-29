@@ -175,11 +175,14 @@ async def _run_quiz_task(
     """后台执行体: running → completed / failed, 任何异常都只落库不外抛. """
 
     try:
+        # 状态流转: pending -> running
         await task_repository.update_task_status(task_id, "running")
         logger.info("quiz_task_started", task_id=task_id)
 
+        # 获取上下文(耗时)
         search_context = await _fetch_context(req, user_id)
 
+        # 调用大模型生成(耗时)
         quiz_output = await generate_quiz(
             user_input=req.user_input,
             question_count=req.question_count,
@@ -191,6 +194,7 @@ async def _run_quiz_task(
 
         image_notice = await _maybe_generate_images(quiz_output, quiz_id, user_id, req.generate_images)
 
+        # 登录用户落库
         if user_id is not None:
             try:
                 await quiz_repository.save_quiz_session(
@@ -212,6 +216,7 @@ async def _run_quiz_task(
             image_notice=image_notice,
         )
 
+        # 状态流转: running -> completed, 并将生成的题目 JSON 存入数据库
         await task_repository.update_task_status(
             task_id, "completed", result_json=result.model_dump()
         )
@@ -233,6 +238,7 @@ async def get_quiz_task_status(task_id: str) -> QuizTaskStatusResponse:
         raise QuizGenerationError("任务不存在")
 
     result = None
+    # 只有状态为 completed 且存在结果时, 才反序列化成 Pydantic 模型返回给前端
     if row["status"] == "completed" and row.get("result_json"):
         result = QuizGenerateResponse.model_validate(row["result_json"])
 

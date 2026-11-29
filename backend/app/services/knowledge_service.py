@@ -47,6 +47,7 @@ async def handle_upload(user_id: int, filename: str, content: bytes) -> Knowledg
     if len(content) > max_size_bytes:
         raise KnowledgeBaseError(f"文件大小超过限制（最大 {settings.kb_max_file_size_mb}MB）")
 
+    # 用户文档数量上限(防恶意刷接口导致向量库爆炸)
     existing_count = await knowledge_repository.count_documents(user_id)
     if existing_count >= settings.kb_max_documents_per_user:
         raise KnowledgeBaseError(
@@ -56,11 +57,13 @@ async def handle_upload(user_id: int, filename: str, content: bytes) -> Knowledg
     doc_id = f"doc_{uuid.uuid4().hex[:12]}"
 
     os.makedirs(settings.kb_upload_dir, exist_ok=True)
-    # 落盘只信 doc_id, 不用用户给的 filename: 挡目录穿越, 也避免同名互相覆盖
+    # 安全防范(防目录穿越). 落盘只信系统生成的 doc_id, 绝不用用户上传的原始 filename.
+    # 如果用户传个 "../../etc/passwd" 或者同名文件, 会引发严重的安全漏洞或覆盖.
     file_path = os.path.join(settings.kb_upload_dir, f"{doc_id}.{file_type}")
     with open(file_path, "wb") as f:
         f.write(content)
 
+    # 先落库记录, 状态默认为 processing
     await knowledge_repository.create_document(
         doc_id=doc_id,
         user_id=user_id,
@@ -69,7 +72,7 @@ async def handle_upload(user_id: int, filename: str, content: bytes) -> Knowledg
         file_size=len(content),
     )
 
-    # 不 await: 上传要秒回 processing, 前端轮询; 返回的 task 也没人持有
+    # 不 await: 让前端秒回 processing; 代价是进程重启会把 processing 的文档永久卡住(单机部署的妥协)
     asyncio.create_task(_process_document(doc_id, user_id, file_path, file_type))
 
     return KnowledgeUploadResponse(doc_id=doc_id, file_name=filename, status="processing")

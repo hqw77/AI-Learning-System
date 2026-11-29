@@ -115,10 +115,12 @@ async def fetch_knowledge_context(user_input: str) -> str:
  """
     settings = get_settings()
 
+    # 多级降级保护 1: 配置开关
     if not settings.enable_web_search:
         logger.info("web_search_disabled")
         return ""
 
+    # 多级降级保护 2: 密钥检查
     if not settings.tavily_api_key:
         logger.warning("tavily_api_key_not_configured")
         return ""
@@ -130,7 +132,7 @@ async def fetch_knowledge_context(user_input: str) -> str:
         agent, tool_logger = _build_agent()
         logger.debug("search_agent_built", elapsed_ms=round((time.monotonic() - t0) * 1000))
 
-        # 10 superstep ≈ 4 轮工具(每轮 2 步): 与 Prompt 的"最多 4 次"对齐, 再多只是空转
+        # 10 superstep ≈ 4 轮工具(每轮思考+调用两步): 与 Prompt 的"最多 4 次"对齐, 再多只是空转
         t1 = time.monotonic()
         result = await asyncio.wait_for(
             agent.ainvoke(
@@ -165,6 +167,8 @@ async def fetch_knowledge_context(user_input: str) -> str:
             logger.warning("search_agent_empty_response")
             return ""
 
+        # 截断大文本. Tavily 返回的网页原文可能很长(几万字),
+        # 直接喂给大模型不仅费钱, 还会导致注意力涣散. 截断至 5000 字符, 平衡信息量和成本.
         if len(content) > MAX_CONTEXT_LENGTH:
             content = content[:MAX_CONTEXT_LENGTH]
             logger.info("search_context_truncated", original_length=len(result["messages"][-1].content))
@@ -173,10 +177,12 @@ async def fetch_knowledge_context(user_input: str) -> str:
         return content
 
     except asyncio.TimeoutError:
+        # 多级降级保护 3: 超时兜底. 哪怕超时也不阻断主流程, 直接返回空串.
         # _build_agent 抛错时 t1 未赋值, dir() 探一下避免 UnboundLocalError
         elapsed = round((time.monotonic() - t1) * 1000) if 't1' in dir() else -1
         logger.warning("search_agent_timeout", timeout=AGENT_TIMEOUT_SECONDS, elapsed_ms=elapsed, user_input=user_input[:100])
         return ""
     except Exception as e:
+        # 多级降级保护 4: 全异常兜底.
         logger.warning("search_agent_error", error=str(e), error_type=type(e).__name__, user_input=user_input[:100])
         return ""
