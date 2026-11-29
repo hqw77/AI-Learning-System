@@ -1,8 +1,4 @@
-"""向量存储: 每个用户一个 Chroma collection, 给知识库检索用.
-
-隔离靠 collection 名(kb_user_{id})而不是 where 条件: 物理分开, 少写一个 filter 也串不了数据;
-代价是 collection 数随用户增长, 跨用户统计要挨个打开.
-"""
+"""Chroma 向量库: 按用户隔离 collection, 负责写入, 检索与删除. """
 
 from __future__ import annotations
 
@@ -23,9 +19,9 @@ logger = structlog.get_logger()
 def get_embeddings() -> Embeddings:
     """百炼 text-embedding-v4, 走 OpenAI 兼容模式.
 
-    check_embedding_ctx_length=False: 关掉 langchain_openai 默认的 tiktoken 预分词, 否则文本会先被
-    编码成 token id 数组发出去, DashScope 兼容端点不认, 报 "contents is neither str nor list of str".
-    """
+ check_embedding_ctx_length=False: 关掉 langchain_openai 默认的 tiktoken 预分词, 否则文本会先被
+ 编码成 token id 数组发出去, DashScope 兼容端点不认, 报 "contents is neither str nor list of str".
+ """
     from langchain_openai import OpenAIEmbeddings
 
     settings = get_settings()

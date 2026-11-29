@@ -1,4 +1,4 @@
-"""题库相关数据模型"""
+"""题库领域模型: 题目, 选项, 出题请求与任务状态. """
 
 from typing import Literal
 from pydantic import BaseModel, Field

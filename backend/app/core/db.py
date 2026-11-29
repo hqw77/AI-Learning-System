@@ -1,8 +1,6 @@
-"""MySQL 连接与建表.
+"""MySQL 连接与建表: 启动时建库, 建连接池, 执行建表语句.
 
-启动时(MYSQL_AUTO_INIT=true)走一遍 init_mysql: 建库 → 建连接池 → 执行建表语句.
-注意这里只有 CREATE TABLE IF NOT EXISTS, 没有迁移框架: 新增字段必须手动 ALTER,
-线上改表前先确认不会锁表.
+只有 CREATE TABLE IF NOT EXISTS, 没有迁移框架, 新增字段需手动 ALTER.
 """
 
 from __future__ import annotations

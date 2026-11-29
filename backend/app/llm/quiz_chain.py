@@ -1,9 +1,4 @@
-"""出题 Chain: Prompt → 模型 → 手工解析 JSON → Pydantic 校验.
-
-没用 with_structured_output: 换兼容端点时它对 function calling / response_format 的要求不可控,
-手工剥 JSON + model_validate 只依赖文本输出. 空响应抛 ValueError, 
-解析失败抛JSONDecodeError / ValidationError, 都由 quiz_service 收敛成 QuizGenerationError.
-"""
+"""出题链: Prompt -> 模型 -> 抠 JSON -> Pydantic 校验. """
 
 import json
 import re
@@ -21,8 +16,8 @@ logger = structlog.get_logger()
 def _extract_json(text: str) -> dict:
     """从模型输出里抠出 JSON, 兼容 markdown 代码块包裹.
 
-    没匹配到代码块就整段当裸 JSON; 解析失败抛 JSONDecodeError, 不在这里吞.
-    """
+ 没匹配到代码块就整段当裸 JSON; 解析失败抛 JSONDecodeError, 不在这里吞.
+ """
     # 先找 ```json 代码块; 找不到就把整段当裸 JSON. (?:json)? 兼容带语言标记和不带的两种写法
     match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
     raw = match.group(1).strip() if match else text.strip()

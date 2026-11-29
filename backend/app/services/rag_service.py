@@ -1,8 +1,4 @@
-"""知识库 Agentic RAG: 先在用户上传的文档里检索, 不够再补联网搜索, 给出题当参考资料.
-
-和 search_service 同一套 ReAct 思路, 区别是主工具换成限定 user_id/doc_id 的向量检索:
-优先信私有文档, 文档里确实没有才让模型转而联网, 所以 RAG 的幻觉面比纯搜索小.
-"""
+"""RAG 出题: 把知识库检索包装成 ReAct 工具, 产出出题参考上下文. """
 
 import asyncio
 import time
@@ -99,8 +95,8 @@ def _build_agent(user_id: int, doc_id: str):
 async def fetch_rag_context(user_input: str, user_id: int, doc_id: str) -> str:
     """取 RAG 参考资料; 超时 / 异常一律返回空串, 降级策略留给出题端决定.
 
-    入参的 user_id 必须已经校验过文档归属(quiz_service 里做), 这里不再查库.
-    """
+ 入参的 user_id 必须已经校验过文档归属(quiz_service 里做), 这里不再查库.
+ """
     try:
         logger.info("rag_agent_starting", user_id=user_id, doc_id=doc_id, user_input=user_input[:100])
 

@@ -1,8 +1,4 @@
-"""出题路由.
-
-出题走 get_optional_user: 游客也能出题, 只是题目不落库, 没有历史(见 quiz_service);
-轮询只认 task_id, 不校验归属(已知限制). 业务异常由 main.py 转成 5001 / 4000.
-"""
+"""出题路由: 同步出题, 异步建任务, 任务状态查询. """
 
 from typing import Optional
 

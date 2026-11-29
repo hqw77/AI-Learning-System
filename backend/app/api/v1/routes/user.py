@@ -1,9 +1,4 @@
-"""用户路由.
-
-只有 login 不要鉴权: 它本身就是签发 token 的地方, 其余一律 get_current_user.
-get_quiz_detail 查不到时在路由体内返回 code=4004 + HTTP 200, 是全项目唯一不抛异常的
-业务错误(其余都交给 main.py 的 exception_handler), 前端这两种都要判.
-"""
+"""用户路由: 登录, 资料读写与闯关历史. """
 
 from fastapi import APIRouter, Depends, Query
 

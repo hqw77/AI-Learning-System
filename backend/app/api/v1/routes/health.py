@@ -1,4 +1,4 @@
-"""健康检查路由: 不挂鉴权也不查 MySQL, 探活不该被 token 缺失或下游抖动拖垮."""
+"""健康检查接口, 供平台探活使用. """
 
 from fastapi import APIRouter
 

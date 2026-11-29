@@ -1,4 +1,4 @@
-"""一次性执行 MySQL 建库建表; 与启动时的自动初始化共用 core.db.init_mysql, 重复执行安全(全是 IF NOT EXISTS). """
+"""一次性执行建库建表. """
 
 from __future__ import annotations
 

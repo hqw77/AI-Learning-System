@@ -1,4 +1,4 @@
-"""通用响应模型: HTTP 状态码只表达传输层结果, 业务成败看 code, 前端两者都要判."""
+"""统一响应结构 ApiResponse(code / message / data). """
 
 from typing import Any, Optional
 from pydantic import BaseModel

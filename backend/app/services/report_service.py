@@ -1,8 +1,4 @@
-"""AI 复盘报告: 计分 -> 生成报告 -> 登录态落库.
-
-落库三步(答题记录 / 报告 / XP)不保证原子, 中途失败只记日志: 报告已经生成出来了,
-不能因为写库出错就让用户白等一次.
-"""
+"""复盘报告: 调模型生成报告, 登录态下落库并结算经验值. """
 
 from typing import Optional
 
@@ -23,8 +19,8 @@ async def handle_report_generate(
 ) -> ReportGenerateResponse:
     """生成复盘报告; LLM 失败转 ReportGenerationError, 落库失败不外抛(见下方).
 
-    XP 规则: 完成闯关 10 + 每题答对 2, 只奖励完成度与正确率, 题量本身不另计.
-    """
+ XP 规则: 完成闯关 10 + 每题答对 2, 只奖励完成度与正确率, 题量本身不另计.
+ """
     score_summary = compute_score_summary(req.answer_records)
 
     try:

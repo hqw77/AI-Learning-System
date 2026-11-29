@@ -1,8 +1,4 @@
-"""知识库文档数据访问层.
-
-status 由后台解析任务推进: processing → ready / failed, 这里只写不校验.
-无连接池时读写全部静默跳过, 本地会看到"上传成功但查不到文档", 属已知取舍.
-"""
+"""知识库文档表的数据访问. """
 
 from __future__ import annotations
 

@@ -1,9 +1,4 @@
-"""报告 Prompt V1.
-
-输出字段必须和 ReportOutput 一一对应, 少一个 model_validate 就失败; "不要编造未出现的
-结论"是防止把通用学习建议包装成对本次答题的诊断. 末尾 {topic} 等占位符的名字必须和
-report_chain 传入的 key 一致, 否则模板渲染时 KeyError.
-"""
+"""报告 Prompt: 约束报告字段与语气. """
 
 REPORT_SYSTEM_PROMPT = "你是一名学习复盘教练。你只能输出合法 JSON，不要输出任何 JSON 之外的内容，包括 markdown、注释、说明文字。"
 

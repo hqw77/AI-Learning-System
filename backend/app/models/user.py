@@ -1,4 +1,4 @@
-"""用户相关数据模型"""
+"""用户模型: 登录, 资料, 历史列表与详情. """
 
 from typing import Optional
 

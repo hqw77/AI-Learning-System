@@ -1,7 +1,4 @@
-"""腾讯云 COS 对象存储: 只用来存 AI 生成的题目配图.
-
-图片不落本地磁盘而是先传 COS 再返回 URL: 容器重启不丢文件, 小程序端也能直连 CDN.
-"""
+"""COS 适配: 把图片字节上传到对象存储并返回可访问 URL. """
 
 from __future__ import annotations
 
@@ -51,8 +48,8 @@ def _put_object_sync(data: bytes, key: str, content_type: str) -> None:
 async def upload_image_bytes(data: bytes, key: str, content_type: str = "image/png") -> str:
     """上传图片字节并返回公网 URL; COS 未配置时直接抛, 由调用方决定是否降级.
 
-    COS SDK 是同步阻塞的, 必须走 to_thread, 否则一次上传就卡住整个事件循环.
-    """
+ COS SDK 是同步阻塞的, 必须走 to_thread, 否则一次上传就卡住整个事件循环.
+ """
     settings = get_settings()
     if not (settings.cos_secret_id and settings.cos_secret_key and settings.cos_bucket and settings.cos_region):
         raise RuntimeError("COS 未配置，无法上传图片")

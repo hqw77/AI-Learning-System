@@ -1,4 +1,4 @@
-"""报告相关数据模型"""
+"""报告模型: 生成请求与结构化输出. """
 
 from pydantic import BaseModel, Field
 from .quiz import Question, AnswerRecord

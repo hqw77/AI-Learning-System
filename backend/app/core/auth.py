@@ -1,9 +1,4 @@
-"""JWT 鉴权.
-
-无状态: 不存 session/token 表, 校验只看签名与 exp, 所以没有服务端登出与吊销, 前端丢 token 即登出.
-两个依赖分工: get_current_user 必选(未登录 401), get_optional_user 可选(失败当游客);
-出题/报告走后者, 保证未登录也能用.
-"""
+"""JWT 鉴权: 无状态签发与校验, 提供必选与可选两个鉴权依赖."""
 
 from __future__ import annotations
 
@@ -66,8 +61,8 @@ async def get_current_user(request: Request) -> int:
 async def get_optional_user(request: Request) -> Optional[int]:
     """可选鉴权: 认证失败一律返回 None(游客), 不抛.
 
-    token 过期后前端可能仍带旧 token 来出题, 这里抛 401 游客就连题都出不了; 代价是过期不会被提示.
-    """
+ token 过期后前端可能仍带旧 token 来出题, 这里抛 401 游客就连题都出不了; 代价是过期不会被提示.
+ """
     token = _extract_token(request)
     if not token:
         return None

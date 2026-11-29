@@ -1,4 +1,4 @@
-"""知识库文档相关数据模型"""
+"""知识库文档的请求与响应模型. """
 
 from typing import Literal, Optional
 from pydantic import BaseModel

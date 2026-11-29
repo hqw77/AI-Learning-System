@@ -1,10 +1,4 @@
-"""FastAPI 应用入口.
-
-装配顺序: lifespan(建连接池) -> CORS -> 路由 -> 全局异常处理.
-service 层只抛自定义异常, 状态码与业务 code 的映射全部收在这一个文件;
-兜底 handler 保证异常也返回带 code 的 JSON, 而不是裸的 "Internal Server Error"
-(那种响应前端没法提示).
-"""
+"""FastAPI 入口: 注册路由与全局异常处理, 管理数据库连接池的生命周期. """
 
 from contextlib import asynccontextmanager
 

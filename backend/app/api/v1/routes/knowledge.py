@@ -1,9 +1,4 @@
-"""知识库文档路由.
-
-四个接口一律 get_current_user 强制登录, 不走 get_optional_user: Chroma 按 user_id 分
-collection, 游客没有 user_id, 上传后既无归属也检索不回来.
-这里不捕获异常: KnowledgeBaseError 由 main.py 的 handler 统一转成 400/4001.
-"""
+"""知识库路由: 文档上传, 列表, 状态查询与删除. """
 
 from fastapi import APIRouter, Depends, UploadFile, File
 

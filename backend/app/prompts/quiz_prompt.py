@@ -1,9 +1,4 @@
-"""出题 Prompt V1.
-
-这组约束在防"模型自由发挥": 只许 JSON, 字段固定, difficulty 只给三个枚举值, 目的都是让
-QuizOutput.model_validate 一次通过. 漏字段或题型写错不会在这里报错, 而是在 chain 里变成
-ValidationError, 排查时先确认这段文案没被改过.
-"""
+"""出题 Prompt: 约束输出 JSON 结构与题型比例. """
 
 QUIZ_SYSTEM_PROMPT = "你是一名专业的 AI 学习教练。你只能输出合法 JSON，不要输出任何 JSON 之外的内容，包括 markdown、注释、说明文字。当提供了参考资料时，必须优先基于参考资料出题，确保知识的准确性和时效性。"
 

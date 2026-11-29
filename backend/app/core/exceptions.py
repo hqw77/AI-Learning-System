@@ -1,11 +1,4 @@
-"""业务异常定义.
-
-service 层只抛类型, 不关心 HTTP 状态码, main.py 的 exception_handler 负责翻译:
-QuizGenerationError 500/5001, ReportGenerationError 500/5002,
-ContentFilterError 400/4000, AuthenticationError 401/4010, KnowledgeBaseError 400/4001,
-其余未捕获异常落到兜底 500/5000. 选自定义异常而非 HTTPException, 是为了让 service 层
-不依赖 web 框架, 状态码只属于传输层.
-"""
+"""业务异常定义: service 层只抛类型, HTTP 码由 main.py 统一映射. """
 
 
 class QuizGenerationError(Exception):

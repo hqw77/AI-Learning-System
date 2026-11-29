@@ -1,8 +1,4 @@
-"""用户数据访问层.
-
-create_user 在空池时抛 RuntimeError, 不像其他函数静默返回: 没有 DB 还"创建成功"会给出一个
-查不到的 user_id, 之后所有登录态都指向幽灵用户.
-"""
+"""用户表的数据访问: 查建, 资料更新, 经验值累加. """
 
 from __future__ import annotations
 

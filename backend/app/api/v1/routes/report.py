@@ -1,4 +1,4 @@
-"""报告路由: 走 get_optional_user, 报告由前端传上来的题目+答题记录算出, 游客也能生成(只是不落库)."""
+"""报告路由: 根据答题记录生成复盘报告. """
 
 from typing import Optional
 

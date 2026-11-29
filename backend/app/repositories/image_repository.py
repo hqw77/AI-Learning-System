@@ -1,8 +1,4 @@
-"""题目配图生成记录数据访问层 (用于每日生图次数限制).
-
-这张表只做计数, 与 quiz / report 都没有外键关联; 没有连接池时配额视为不限制 -- 本地不配库
-也能出题, 代价是生图额度完全不受控.
-"""
+"""生图流水与额度统计的数据访问. """
 
 from __future__ import annotations
 
@@ -18,8 +14,8 @@ logger = structlog.get_logger()
 async def get_today_usage_count(user_id: int) -> int:
     """返回用户当天已生图数量; 日期口径是 CURDATE(), 即 MySQL 服务器时区的今天.
 
-    空池返回 0 而不是报错: 本地未配库时按不限制处理, 让出题流程能跑通.
-    """
+ 空池返回 0 而不是报错: 本地未配库时按不限制处理, 让出题流程能跑通.
+ """
     pool = get_mysql_pool()
     if pool is None:
         return 0

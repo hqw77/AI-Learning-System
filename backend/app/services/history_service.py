@@ -1,4 +1,4 @@
-"""闯关历史: 只读 quiz_sessions / answer_records, 不写库. """
+"""闯关历史: 分页列表与单次详情(含题目, 答题记录, 报告). """
 
 from __future__ import annotations
 

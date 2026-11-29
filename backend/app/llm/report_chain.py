@@ -1,9 +1,4 @@
-"""报告 Chain: 答题记录 + 统计 → Prompt → 模型 → JSON → ReportOutput.
-
-温度 0.5 比出题的 0.4 稍高: 报告要的是自然的鼓励式措辞, 结构跑偏的风险比题库小. JSON 解析
-同样兼容 markdown 代码块, 失败抛 JSONDecodeError / ValidationError, 由 report_service
-收敛成 ReportGenerationError.
-"""
+"""报告链: 把题目与答题记录交给模型, 产出结构化复盘报告. """
 
 import json
 import re
@@ -19,8 +14,8 @@ from app.prompts.report_prompt import REPORT_HUMAN_PROMPT, REPORT_SYSTEM_PROMPT
 def _extract_json(text: str) -> dict:
     """剥掉 markdown 代码块壳, 返回解析后的 dict.
 
-    没有代码块时按裸 JSON 解析; 解析失败抛 JSONDecodeError, 不在这里吞.
-    """
+ 没有代码块时按裸 JSON 解析; 解析失败抛 JSONDecodeError, 不在这里吞.
+ """
     match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
     raw = match.group(1).strip() if match else text.strip()
     return json.loads(raw)

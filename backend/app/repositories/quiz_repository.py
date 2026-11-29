@@ -1,9 +1,4 @@
-"""题库 / 答题 / 报告数据访问层.
-
-questions_json / records_json / report_json 整包存 JSON: 结构随 Prompt 迭代, 拆表意味着每次
-改字段都要迁移; 代价是 SQL 里查不到题目内部字段. 外键上删用户只把 user_id 置 NULL,
-删 quiz_sessions 才级联删 answer_records / reports.
-"""
+"""会话, 答题记录, 报告三张表的数据访问. """
 
 from __future__ import annotations
 
