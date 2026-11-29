@@ -23,8 +23,8 @@ async def handle_report_generate(
 ) -> ReportGenerateResponse:
     """生成复盘报告; LLM 失败转 ReportGenerationError, 落库失败不外抛(见下方).
 
- XP 规则: 完成闯关 10 + 每题答对 2, 只奖励完成度与正确率, 题量本身不另计.
- """
+    XP 规则: 完成闯关 10 + 每题答对 2, 只奖励完成度与正确率, 题量本身不另计.
+    """
     score_summary = compute_score_summary(req.answer_records)
 
     try:

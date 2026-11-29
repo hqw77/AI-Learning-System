@@ -21,8 +21,8 @@ logger = structlog.get_logger()
 def _extract_json(text: str) -> dict:
     """从模型输出里抠出 JSON, 兼容 markdown 代码块包裹.
 
- 没匹配到代码块就整段当裸 JSON; 解析失败抛 JSONDecodeError, 不在这里吞.
- """
+    没匹配到代码块就整段当裸 JSON; 解析失败抛 JSONDecodeError, 不在这里吞.
+    """
     # 先找 ```json 代码块; 找不到就把整段当裸 JSON. (?:json)? 兼容带语言标记和不带的两种写法
     match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
     raw = match.group(1).strip() if match else text.strip()

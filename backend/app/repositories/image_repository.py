@@ -18,8 +18,8 @@ logger = structlog.get_logger()
 async def get_today_usage_count(user_id: int) -> int:
     """返回用户当天已生图数量; 日期口径是 CURDATE(), 即 MySQL 服务器时区的今天.
 
- 空池返回 0 而不是报错: 本地未配库时按不限制处理, 让出题流程能跑通.
- """
+    空池返回 0 而不是报错: 本地未配库时按不限制处理, 让出题流程能跑通.
+    """
     pool = get_mysql_pool()
     if pool is None:
         return 0

@@ -66,8 +66,8 @@ async def get_current_user(request: Request) -> int:
 async def get_optional_user(request: Request) -> Optional[int]:
     """可选鉴权: 认证失败一律返回 None(游客), 不抛.
 
- token 过期后前端可能仍带旧 token 来出题, 这里抛 401 游客就连题都出不了; 代价是过期不会被提示.
- """
+    token 过期后前端可能仍带旧 token 来出题, 这里抛 401 游客就连题都出不了; 代价是过期不会被提示.
+    """
     token = _extract_token(request)
     if not token:
         return None

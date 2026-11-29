@@ -58,9 +58,9 @@ async def _maybe_generate_images(
 async def _validate_doc_id(req: QuizGenerateRequest, user_id: Optional[int]) -> None:
     """校验 doc_id 的归属与就绪状态.
 
- 刻意放在"建任务"之前: 丢到后台再失败, 只会留下一个没人看的 failed 任务,
- 用户还得多轮询一次才知道错在哪.
- """
+    刻意放在"建任务"之前: 丢到后台再失败, 只会留下一个没人看的 failed 任务,
+    用户还得多轮询一次才知道错在哪.
+    """
 
     if req.doc_id is None:
         return
@@ -143,9 +143,9 @@ async def create_quiz_task(
 ) -> QuizTaskCreateResponse:
     """建任务并立刻返回 task_id, 真正的出题丢到后台跑.
 
- 用进程内 asyncio.create_task 而不是消息队列: 单实例部署, 不想多一个中间件.
- 代价是进程重启任务就丢, 没有重试; 真要上量得换 Celery / RQ.
- """
+    用进程内 asyncio.create_task 而不是消息队列: 单实例部署, 不想多一个中间件.
+    代价是进程重启任务就丢, 没有重试; 真要上量得换 Celery / RQ.
+    """
 
     if not check_content(req.user_input):
         raise ContentFilterError("输入内容包含不当内容，请修改后重试")

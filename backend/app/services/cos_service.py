@@ -51,8 +51,8 @@ def _put_object_sync(data: bytes, key: str, content_type: str) -> None:
 async def upload_image_bytes(data: bytes, key: str, content_type: str = "image/png") -> str:
     """上传图片字节并返回公网 URL; COS 未配置时直接抛, 由调用方决定是否降级.
 
- COS SDK 是同步阻塞的, 必须走 to_thread, 否则一次上传就卡住整个事件循环.
- """
+    COS SDK 是同步阻塞的, 必须走 to_thread, 否则一次上传就卡住整个事件循环.
+    """
     settings = get_settings()
     if not (settings.cos_secret_id and settings.cos_secret_key and settings.cos_bucket and settings.cos_region):
         raise RuntimeError("COS 未配置，无法上传图片")

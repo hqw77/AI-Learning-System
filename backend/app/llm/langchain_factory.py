@@ -15,8 +15,8 @@ from app.core.config import get_settings
 def get_chat_model(temperature: float = 0.4) -> ChatOpenAI:
     """按 temperature 缓存实例: 0.4 出题 / 0.5 报告各一份, 避免每次请求重建 ChatOpenAI.
 
- 缓存键里没有 settings, 改 .env 的 key 或模型名后必须重启进程才生效.
- """
+    缓存键里没有 settings, 改 .env 的 key 或模型名后必须重启进程才生效.
+    """
     settings = get_settings()
     return ChatOpenAI(
         model=settings.deepseek_model,

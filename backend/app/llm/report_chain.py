@@ -19,8 +19,8 @@ from app.prompts.report_prompt import REPORT_HUMAN_PROMPT, REPORT_SYSTEM_PROMPT
 def _extract_json(text: str) -> dict:
     """剥掉 markdown 代码块壳, 返回解析后的 dict.
 
- 没有代码块时按裸 JSON 解析; 解析失败抛 JSONDecodeError, 不在这里吞.
- """
+    没有代码块时按裸 JSON 解析; 解析失败抛 JSONDecodeError, 不在这里吞.
+    """
     match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
     raw = match.group(1).strip() if match else text.strip()
     return json.loads(raw)

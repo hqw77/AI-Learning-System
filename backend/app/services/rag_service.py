@@ -99,8 +99,8 @@ def _build_agent(user_id: int, doc_id: str):
 async def fetch_rag_context(user_input: str, user_id: int, doc_id: str) -> str:
     """取 RAG 参考资料; 超时 / 异常一律返回空串, 降级策略留给出题端决定.
 
- 入参的 user_id 必须已经校验过文档归属(quiz_service 里做), 这里不再查库.
- """
+    入参的 user_id 必须已经校验过文档归属(quiz_service 里做), 这里不再查库.
+    """
     try:
         logger.info("rag_agent_starting", user_id=user_id, doc_id=doc_id, user_input=user_input[:100])
 

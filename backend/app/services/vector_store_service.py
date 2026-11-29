@@ -23,9 +23,9 @@ logger = structlog.get_logger()
 def get_embeddings() -> Embeddings:
     """百炼 text-embedding-v4, 走 OpenAI 兼容模式.
 
- check_embedding_ctx_length=False: 关掉 langchain_openai 默认的 tiktoken 预分词, 否则文本会先被
- 编码成 token id 数组发出去, DashScope 兼容端点不认, 报 "contents is neither str nor list of str".
- """
+    check_embedding_ctx_length=False: 关掉 langchain_openai 默认的 tiktoken 预分词, 否则文本会先被
+    编码成 token id 数组发出去, DashScope 兼容端点不认, 报 "contents is neither str nor list of str".
+    """
     from langchain_openai import OpenAIEmbeddings
 
     settings = get_settings()

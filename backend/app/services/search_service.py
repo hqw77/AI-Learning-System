@@ -20,8 +20,8 @@ AGENT_TIMEOUT_SECONDS = 120  # 出题整单的体感上限; 超时按"没搜到"
 
 def _build_agent():
     """每次调用都重建 Agent: 工具, Prompt, 回调都绑在实例上, 复用还要处理状态残留;
- 建一次是百毫秒级, 相对一次联网搜索可以忽略.
- """
+    建一次是百毫秒级, 相对一次联网搜索可以忽略.
+    """
     from langchain_core.callbacks import AsyncCallbackHandler
     from langgraph.prebuilt import create_react_agent
     from langchain_openai import ChatOpenAI
@@ -111,8 +111,8 @@ def _build_agent():
 async def fetch_knowledge_context(user_input: str) -> str:
     """取知识摘要; 开关关闭 / 没配 key / 超时 / 任何异常都返回空串, 不是抛错.
 
- 空串的语义是"没有参考资料", 出题端照常继续: 抛异常等于整单失败, 代价不对等.
- """
+    空串的语义是"没有参考资料", 出题端照常继续: 抛异常等于整单失败, 代价不对等.
+    """
     settings = get_settings()
 
     # 多级降级保护 1: 配置开关

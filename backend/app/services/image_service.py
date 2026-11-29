@@ -27,8 +27,8 @@ IMAGE_DOWNLOAD_TIMEOUT = 30.0  # 临时 URL 有效期短, CDN 偶尔慢; 30 秒�
 def _derive_image_base_url(dashscope_base_url: str) -> str:
     """生图只走 DashScope 原生接口, 兼容模式端点不提供 MultiModalConversation.
 
- 兼容地址 .../compatible-mode/v1 对应原生 .../api/v1; 没有该后缀时原样返回(自建网关).
- """
+    兼容地址 .../compatible-mode/v1 对应原生 .../api/v1; 没有该后缀时原样返回(自建网关).
+    """
     if dashscope_base_url.endswith("/compatible-mode/v1"):
         return dashscope_base_url[: -len("/compatible-mode/v1")] + "/api/v1"
     return dashscope_base_url
@@ -107,8 +107,8 @@ async def generate_images_for_quiz(
 ) -> tuple[dict[str, str], Optional[str]]:
     """批量生图; 永远不抛异常, 返回 (question_id -> url 映射, 给前端的一句话提示).
 
- 不抛的理由: 题目已经生成好了, 配图失败只该少几张图, 不该让用户重来一次.
- """
+    不抛的理由: 题目已经生成好了, 配图失败只该少几张图, 不该让用户重来一次.
+    """
     settings = get_settings()
 
     if user_id is None:

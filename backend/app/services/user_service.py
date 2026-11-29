@@ -22,8 +22,8 @@ WX_CODE2SESSION_URL = "https://api.weixin.qq.com/sns/jscode2session"
 async def wx_code_to_openid(code: str) -> str:
     """用 js_code 换 openid; 任何失败都收敛成 AuthenticationError, 不把 errcode 透给前端.
 
- HTTP 超时设 10 秒: 微信侧偶发变慢, 不设上限会把登录请求拖到网关超时.
- """
+    HTTP 超时设 10 秒: 微信侧偶发变慢, 不设上限会把登录请求拖到网关超时.
+    """
     settings = get_settings()
     if not settings.wechat_app_id or not settings.wechat_app_secret:
         raise AuthenticationError("微信登录未配置")
