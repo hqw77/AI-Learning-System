@@ -19,9 +19,8 @@ logger = structlog.get_logger()
 def get_embeddings() -> Embeddings:
     """百炼 text-embedding-v4, 走 OpenAI 兼容模式.
 
- check_embedding_ctx_length=False: 关掉 langchain_openai 默认的 tiktoken 预分词, 否则文本会先被
- 编码成 token id 数组发出去, DashScope 兼容端点不认, 报 "contents is neither str nor list of str".
- """
+    @lru_cache 缓存的是实例: 改 .env 里的 embedding 模型或 Key 后必须重启进程才生效.
+    """
     from langchain_openai import OpenAIEmbeddings
 
     settings = get_settings()
@@ -29,6 +28,8 @@ def get_embeddings() -> Embeddings:
         model=settings.dashscope_embedding_model,
         base_url=settings.dashscope_base_url,
         api_key=settings.dashscope_api_key,
+        # 关掉 tiktoken 预分词: 默认会先把文本编码成 token id 数组再发, DashScope 兼容端点只认字符串,
+        # 会报 "contents is neither str nor list of str". 换回 OpenAI 官方端点时应恢复默认 True.
         check_embedding_ctx_length=False,
     )
 
@@ -39,7 +40,8 @@ def get_user_vector_store(user_id: int, embeddings: Optional[Embeddings] = None)
 
     settings = get_settings()
 
-    # 新版 chromadb(Rust)不自动建目录, 缺目录直接抛 unable to open database file
+    # 新版 chromadb(Rust) 不会自动建持久化目录, 缺目录直接抛 unable to open database file;
+    # 容器里 /app/data 也可能是空的, 所以每次取库前都确认一次目录存在
     os.makedirs(settings.chroma_persist_dir, exist_ok=True)
 
     return Chroma(
