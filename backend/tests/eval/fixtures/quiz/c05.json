@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c05",
+    "topic": "TCP 三次握手与四次挥手",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "concept",
+      "network"
+    ]
+  },
+  "output": {
+    "title": "TCP 三次握手与四次挥手",
+    "summary": "本次题库围绕 TCP 建立连接的三次握手和断开连接的四次挥手展开，帮助初学者理解连接建立与释放的过程、关键标志位以及常见状态。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "TCP 建立连接时，客户端发送的第一个报文段中，哪个标志位被设置为 1？",
+        "options": [
+          {
+            "key": "A",
+            "text": "SYN"
+          },
+          {
+            "key": "B",
+            "text": "ACK"
+          },
+          {
+            "key": "C",
+            "text": "FIN"
+          },
+          {
+            "key": "D",
+            "text": "PSH"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "TCP 三次握手的第一步，客户端会发送一个 SYN 标志位为 1 的报文段，表示请求建立连接。ACK 用于确认，FIN 用于断开连接，PSH 用于提示接收方尽快交付数据。",
+        "knowledge_point": "TCP 三次握手第一步",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "TCP 三次握手的正确顺序是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端发送 SYN → 服务器回复 SYN+ACK → 客户端发送 ACK"
+          },
+          {
+            "key": "B",
+            "text": "客户端发送 ACK → 服务器回复 SYN → 客户端发送 SYN+ACK"
+          },
+          {
+            "key": "C",
+            "text": "服务器发送 SYN → 客户端回复 ACK → 服务器发送 FIN"
+          },
+          {
+            "key": "D",
+            "text": "客户端发送 FIN → 服务器回复 ACK → 客户端发送 SYN"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "三次握手的过程是：客户端先发 SYN 请求连接；服务器收到后回复 SYN+ACK，表示同意并确认；客户端再发送 ACK 确认。这样双方都确认了对方的收发能力。",
+        "knowledge_point": "TCP 三次握手流程",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "TCP 四次挥手中，主动关闭方发送 FIN 报文后，进入哪个状态？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FIN_WAIT_1"
+          },
+          {
+            "key": "B",
+            "text": "CLOSE_WAIT"
+          },
+          {
+            "key": "C",
+            "text": "LAST_ACK"
+          },
+          {
+            "key": "D",
+            "text": "TIME_WAIT"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "主动关闭方发送 FIN 后进入 FIN_WAIT_1 状态，等待对方确认。收到对方的 ACK 后进入 FIN_WAIT_2 状态。CLOSE_WAIT 是被动关闭方收到 FIN 后的状态，LAST_ACK 是被动关闭方发送 FIN 后的状态，TIME_WAIT 是主动关闭方最后等待的状态。",
+        "knowledge_point": "TCP 四次挥手状态",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 TCP 四次挥手，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "四次挥手是因为 TCP 连接是全双工的，两个方向需要分别关闭"
+          },
+          {
+            "key": "B",
+            "text": "主动关闭方发送 FIN 后，还可以继续接收数据"
+          },
+          {
+            "key": "C",
+            "text": "被动关闭方收到 FIN 后，会立即发送自己的 FIN"
+          },
+          {
+            "key": "D",
+            "text": "主动关闭方最后会进入 TIME_WAIT 状态并等待一段时间"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "TCP 是全双工通信，每个方向都需要单独关闭，所以通常需要四次挥手。主动关闭方发送 FIN 只表示自己不再发送数据，但仍可接收数据。被动关闭方收到 FIN 后先回复 ACK，等自己的数据发送完毕后再发送 FIN，不是立即发送。主动关闭方最后进入 TIME_WAIT 状态，等待 2MSL 后彻底关闭。",
+        "knowledge_point": "TCP 四次挥手原理",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "TCP 三次握手的目的是让双方都确认对方的发送和接收能力正常。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "三次握手可以让客户端和服务器都确认：自己发送的数据对方能收到，对方发送的数据自己也能收到。简单说，就是双方都确认了彼此的收发能力，从而可靠地建立连接。",
+        "knowledge_point": "TCP 三次握手目的",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 6483,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c41",
+    "topic": "How does a B+ tree index work",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "B+树索引工作原理",
+    "summary": "本组题目围绕B+树索引的基本结构、查找过程、与B树的区别以及适用场景展开，帮助初学者理解数据库索引的核心机制。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在B+树索引中，数据记录（或指向数据记录的指针）主要存储在哪里？",
+        "options": [
+          {
+            "key": "A",
+            "text": "所有内部节点和叶子节点都存储数据"
+          },
+          {
+            "key": "B",
+            "text": "仅存储在根节点"
+          },
+          {
+            "key": "C",
+            "text": "仅存储在叶子节点"
+          },
+          {
+            "key": "D",
+            "text": "仅存储在内部节点"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "B+树是一种平衡树，它的内部节点只负责导航（存储键值），而实际的数据记录或指向数据记录的指针都放在叶子节点上。这样设计可以让内部节点容纳更多的键，从而降低树的高度，减少磁盘I/O次数。",
+        "knowledge_point": "B+树结构",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在B+树中，叶子节点之间通常通过什么方式连接？",
+        "options": [
+          {
+            "key": "A",
+            "text": "双向链表"
+          },
+          {
+            "key": "B",
+            "text": "单向链表"
+          },
+          {
+            "key": "C",
+            "text": "红黑树指针"
+          },
+          {
+            "key": "D",
+            "text": "没有连接"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "B+树的叶子节点之间通常用双向链表连接，这样可以方便地进行范围查询和顺序遍历。例如，查找年龄在20到30岁之间的所有记录时，可以先找到20岁的叶子节点，然后沿着链表顺序读取直到30岁，效率很高。",
+        "knowledge_point": "叶子节点链表",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "假设一个B+树索引的阶数为m（即每个节点最多有m个子节点），那么一个内部节点最多可以包含多少个键值？",
+        "options": [
+          {
+            "key": "A",
+            "text": "m"
+          },
+          {
+            "key": "B",
+            "text": "m-1"
+          },
+          {
+            "key": "C",
+            "text": "m+1"
+          },
+          {
+            "key": "D",
+            "text": "2m"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "在B+树中，一个内部节点如果有k个子节点，那么它包含k-1个键值。因为阶数m表示最多有m个子节点，所以最多有m-1个键值。例如，阶数为4的节点最多有3个键值，对应4个子节点。",
+        "knowledge_point": "B+树节点容量",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下关于B+树索引的说法，哪些是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "B+树的所有叶子节点在同一层，因此树是平衡的"
+          },
+          {
+            "key": "B",
+            "text": "B+树的内部节点也存储数据记录"
+          },
+          {
+            "key": "C",
+            "text": "B+树支持高效的范围查询"
+          },
+          {
+            "key": "D",
+            "text": "B+树的查找性能稳定，时间复杂度为O(log n)"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "A正确：B+树是一种平衡树，所有叶子节点深度相同。B错误：内部节点只存储键值用于导航，不存储数据记录。C正确：叶子节点链表使得范围查询非常高效。D正确：由于树是平衡的，查找、插入、删除的时间复杂度都是O(log n)。",
+        "knowledge_point": "B+树特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "B+树索引中，非叶子节点（内部节点）也存储了实际的数据记录。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。B+树的非叶子节点只存储键值（用于引导查找方向），不存储实际的数据记录。所有数据记录（或指向记录的指针）都存储在叶子节点中。这是B+树与B树的一个重要区别。",
+        "knowledge_point": "B+树与B树的区别",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 6359,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

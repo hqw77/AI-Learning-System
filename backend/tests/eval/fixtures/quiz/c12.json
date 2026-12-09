@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c12",
+    "topic": "HTTPS 的握手过程",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "HTTPS 的握手过程",
+    "summary": "本次题库围绕 HTTPS 握手过程的核心概念、步骤和常见误区展开，帮助初学者理解安全连接是如何建立的。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 HTTPS 握手过程中，客户端首先发送什么消息来发起连接？",
+        "options": [
+          {
+            "key": "A",
+            "text": "ClientHello"
+          },
+          {
+            "key": "B",
+            "text": "ServerHello"
+          },
+          {
+            "key": "C",
+            "text": "Certificate"
+          },
+          {
+            "key": "D",
+            "text": "Finished"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "HTTPS 握手的第一步是客户端向服务器发送 ClientHello 消息，其中包含客户端支持的 TLS 版本、加密套件列表和一个随机数等信息。服务器收到后才会回复 ServerHello。",
+        "knowledge_point": "握手流程第一步",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "服务器在 HTTPS 握手过程中发送证书的主要目的是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "证明服务器的身份，并提供公钥"
+          },
+          {
+            "key": "B",
+            "text": "加密客户端发送的数据"
+          },
+          {
+            "key": "C",
+            "text": "协商对称加密的密钥"
+          },
+          {
+            "key": "D",
+            "text": "验证客户端的身份"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "服务器发送数字证书，是为了让客户端验证服务器的真实身份，同时证书中包含服务器的公钥，客户端可以用它来加密后续协商用的密钥材料。",
+        "knowledge_point": "数字证书的作用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在 HTTPS 握手中，客户端验证服务器证书时，通常会检查以下哪一项？",
+        "options": [
+          {
+            "key": "A",
+            "text": "证书是否由受信任的证书颁发机构（CA）签发"
+          },
+          {
+            "key": "B",
+            "text": "证书是否包含服务器的私钥"
+          },
+          {
+            "key": "C",
+            "text": "证书是否使用了对称加密算法"
+          },
+          {
+            "key": "D",
+            "text": "证书是否由客户端自己签发"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "客户端会检查证书是否由受信任的 CA 签发、是否在有效期内、域名是否匹配等。私钥不会出现在证书中，证书也不使用对称加密。",
+        "knowledge_point": "证书验证",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些属于 HTTPS 握手过程中会发生的步骤？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端发送 ClientHello，包含支持的加密套件和随机数"
+          },
+          {
+            "key": "B",
+            "text": "服务器发送 ServerHello，选定加密套件并发送随机数"
+          },
+          {
+            "key": "C",
+            "text": "服务器发送证书，供客户端验证身份"
+          },
+          {
+            "key": "D",
+            "text": "客户端直接使用服务器的公钥加密所有应用数据"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A、B、C 都是握手过程中的标准步骤。D 是错误的，因为握手最终会协商出一个对称密钥，应用数据使用对称加密传输，而不是直接用公钥加密所有数据。",
+        "knowledge_point": "握手步骤",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "HTTPS 握手完成后，客户端和服务器使用协商出的对称密钥来加密后续通信数据。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。握手阶段通过非对称加密安全地协商出一个对称密钥（会话密钥），之后双方使用这个对称密钥加密应用数据，因为对称加密效率更高。",
+        "knowledge_point": "对称加密与非对称加密的结合",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3391,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

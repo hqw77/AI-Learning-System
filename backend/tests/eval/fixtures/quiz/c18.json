@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c18",
+    "topic": "Python 3.14 的新特性",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "python"
+    ]
+  },
+  "output": {
+    "title": "Python 3.14 新特性",
+    "summary": "本组题目围绕 Python 3.14 的主要新特性展开，包括模板字符串、延迟注解求值、REPL 改进、异常处理增强等，帮助初学者快速了解版本变化。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Python 3.14 中引入了一种新的字符串语法，它可以在字符串中直接嵌入表达式并保留原始格式，这种字符串称为？",
+        "options": [
+          {
+            "key": "A",
+            "text": "f-string"
+          },
+          {
+            "key": "B",
+            "text": "t-string（模板字符串）"
+          },
+          {
+            "key": "C",
+            "text": "r-string"
+          },
+          {
+            "key": "D",
+            "text": "b-string"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Python 3.14 新增了 t-string（模板字符串），使用 t 前缀。它和 f-string 类似，但不会立即把表达式求值成普通字符串，而是生成一个 Template 对象，方便开发者进行自定义处理，比如安全转义或国际化。f-string 是 Python 3.6 就有的，r-string 是原始字符串，b-string 是字节串。",
+        "knowledge_point": "模板字符串（t-string）",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "关于 Python 3.14 的延迟注解求值（PEP 649），以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "注解默认不再在函数定义时立即求值，而是延迟到需要时再求值"
+          },
+          {
+            "key": "B",
+            "text": "这有助于减少导入时的开销，并避免前向引用问题"
+          },
+          {
+            "key": "C",
+            "text": "使用 from __future__ import annotations 仍然是启用延迟注解的唯一方式"
+          },
+          {
+            "key": "D",
+            "text": "可以通过 annotationlib 模块来获取注解的不同格式"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "PEP 649 让注解默认延迟求值，不再需要 from __future__ import annotations 来启用。这样做的好处包括减少启动开销、避免循环引用问题，并且新增了 annotationlib 模块来方便地获取注解。选项 C 错误，因为 3.14 中延迟注解已成为默认行为，不再需要 future 导入。",
+        "knowledge_point": "延迟注解求值（PEP 649）",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "Python 3.14 的交互式解释器（REPL）支持语法高亮和更智能的自动补全。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "Python 3.14 对默认 REPL 进行了多项改进，包括语法高亮、更智能的自动补全、以及更友好的错误提示等，让交互式编程体验更好。因此该说法正确。",
+        "knowledge_point": "REPL 改进",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3141,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,107 @@
+{
+  "case": {
+    "id": "c22",
+    "topic": "2026 年前端构建工具的主流选择",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "2026 年前端构建工具的主流选择",
+    "summary": "本组题目围绕 2026 年前端构建工具的主流选择，涵盖 Vite、Webpack、Rspack、Turbopack 等工具的特点与适用场景，帮助初学者快速了解当前生态。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 2026 年的前端开发中，以下哪个构建工具因其基于原生 ESM 的快速冷启动而广受欢迎？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Webpack"
+          },
+          {
+            "key": "B",
+            "text": "Vite"
+          },
+          {
+            "key": "C",
+            "text": "Gulp"
+          },
+          {
+            "key": "D",
+            "text": "Grunt"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Vite 利用浏览器原生 ESM 支持，在开发环境下无需打包即可启动，因此冷启动速度非常快。Webpack 需要先打包再启动，Gulp 和 Grunt 是更早期的任务运行器，不是现代主流构建工具。",
+        "knowledge_point": "Vite 的核心优势",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些工具在 2026 年仍被视为前端构建的主流选择？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vite"
+          },
+          {
+            "key": "B",
+            "text": "Webpack"
+          },
+          {
+            "key": "C",
+            "text": "Rspack"
+          },
+          {
+            "key": "D",
+            "text": "Turbopack"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "Vite 凭借开发体验和生态成为首选；Webpack 在复杂老项目中仍有大量使用；Rspack 和 Turbopack 作为基于 Rust 的新一代高性能构建工具，在 2026 年也已进入主流视野。因此四个选项都是主流选择。",
+        "knowledge_point": "2026 年主流构建工具",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "Rspack 是一个基于 Rust 编写的高性能前端构建工具，兼容 Webpack 生态。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "Rspack 由字节跳动开源，使用 Rust 语言编写，旨在提供与 Webpack 兼容的 API 和生态，同时大幅提升构建速度。因此该说法正确。",
+        "knowledge_point": "Rspack 的特点",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2485,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

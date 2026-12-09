@@ -1,0 +1,144 @@
+{
+  "case": {
+    "id": "c06",
+    "topic": "Docker 镜像分层与构建缓存",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "infra"
+    ]
+  },
+  "output": {
+    "title": "Docker 镜像分层与构建缓存",
+    "summary": "本次题库围绕 Docker 镜像的分层机制和构建缓存原理，帮助初学者理解镜像如何由多层组成、缓存如何加速构建以及常见操作的影响。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Docker 镜像为什么采用分层结构？",
+        "options": [
+          {
+            "key": "A",
+            "text": "为了让镜像文件看起来更整齐"
+          },
+          {
+            "key": "B",
+            "text": "为了复用层、节省存储空间并加速构建和分发"
+          },
+          {
+            "key": "C",
+            "text": "因为 Docker 只能存储分层文件"
+          },
+          {
+            "key": "D",
+            "text": "为了增加镜像的复杂度"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Docker 镜像分层的主要目的是复用。多个镜像可以共享相同的底层，节省磁盘空间；构建时如果某一层没有变化，就可以直接使用缓存，加快构建速度；分发时也只传输缺失的层。所以 B 是正确的。",
+        "knowledge_point": "镜像分层的作用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 Dockerfile 中，以下哪个指令通常会导致构建缓存失效？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FROM 指令指定基础镜像"
+          },
+          {
+            "key": "B",
+            "text": "COPY 指令复制的文件内容发生变化"
+          },
+          {
+            "key": "C",
+            "text": "LABEL 指令添加元数据"
+          },
+          {
+            "key": "D",
+            "text": "EXPOSE 指令声明端口"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Docker 构建缓存会检查每条指令及其上下文。对于 COPY 指令，如果被复制文件的内容或属性发生变化，该层缓存就会失效，后续层也需要重新构建。FROM 指定基础镜像通常不变；LABEL 和 EXPOSE 一般不影响文件内容，但修改它们也可能使缓存失效，不过最典型的是 COPY 文件变化。本题选 B。",
+        "knowledge_point": "构建缓存失效条件",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "为了最大化利用 Docker 构建缓存，以下哪种做法最合理？",
+        "options": [
+          {
+            "key": "A",
+            "text": "把所有文件一次性 COPY 到镜像中，再运行安装命令"
+          },
+          {
+            "key": "B",
+            "text": "先 COPY 依赖描述文件并安装依赖，再 COPY 源代码"
+          },
+          {
+            "key": "C",
+            "text": "每次构建都使用 --no-cache 参数"
+          },
+          {
+            "key": "D",
+            "text": "把经常变化的文件放在 Dockerfile 最前面"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Docker 构建缓存是逐层匹配的。如果先复制依赖描述文件（如 package.json、requirements.txt）并安装依赖，那么只要依赖没变，这一层就能命中缓存；之后复制源代码时即使变化，也只会影响后面的层。这样能显著加快构建。A 会导致源代码变化时依赖安装层也失效；C 会禁用缓存；D 会让变化频繁的层靠前，导致后续缓存全部失效。",
+        "knowledge_point": "构建缓存优化策略",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 Docker 镜像分层与构建缓存，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "镜像的每一层都是只读的，容器启动时会在最上层添加一个可写层"
+          },
+          {
+            "key": "B",
+            "text": "如果 Dockerfile 中某条指令没有变化，Docker 会尝试复用之前的缓存层"
+          },
+          {
+            "key": "C",
+            "text": "使用 docker build --no-cache 可以强制忽略所有缓存，重新构建每一层"
+          },
+          {
+            "key": "D",
+            "text": "镜像分层会导致每个镜像都必须完整存储所有层，无法共享"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A 正确：镜像层是只读的，容器运行时会在最上面加一个可写层。B 正确：Docker 构建时会逐层检查缓存，指令和上下文没变就复用缓存。C 正确：--no-cache 参数会禁用缓存，强制重新构建。D 错误：分层恰恰是为了共享层，多个镜像可以共用相同的底层，节省存储。",
+        "knowledge_point": "镜像分层与缓存机制",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4437,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

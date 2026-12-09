@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c23",
+    "topic": "NIST 后量子密码标准的进展",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "NIST 后量子密码标准的进展",
+    "summary": "本次题库围绕 NIST 后量子密码标准化进程，涵盖已发布标准、算法类型、迁移建议等核心知识点，帮助初学者快速了解后量子密码的现状与要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "NIST 在 2024 年 8 月正式发布了首批三项后量子密码标准，以下哪一项不属于这三项标准？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FIPS 203（基于模格的密钥封装机制 ML-KEM）"
+          },
+          {
+            "key": "B",
+            "text": "FIPS 204（基于模格的数字签名 ML-DSA）"
+          },
+          {
+            "key": "C",
+            "text": "FIPS 205（基于哈希的数字签名 SLH-DSA）"
+          },
+          {
+            "key": "D",
+            "text": "FIPS 206（基于编码的加密方案 Classic McEliece）"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "NIST 于 2024 年 8 月发布的首批三项后量子密码标准是 FIPS 203（ML-KEM）、FIPS 204（ML-DSA）和 FIPS 205（SLH-DSA）。Classic McEliece 是基于编码的候选算法，并未被选入首批标准，因此 FIPS 206 不是首批发布的标准。",
+        "knowledge_point": "NIST 首批后量子密码标准",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "关于 NIST 后量子密码标准化进程，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "NIST 于 2016 年正式启动后量子密码标准化项目，并向全球征集候选算法。"
+          },
+          {
+            "key": "B",
+            "text": "ML-KEM（FIPS 203）是一种基于模格难题的密钥封装机制，可用于密钥交换。"
+          },
+          {
+            "key": "C",
+            "text": "SLH-DSA（FIPS 205）是一种基于哈希函数的数字签名方案，其安全性不依赖于格难题。"
+          },
+          {
+            "key": "D",
+            "text": "NIST 已经完成了所有后量子密码标准的制定，不再需要后续的迁移和评估工作。"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A 正确：NIST 在 2016 年启动后量子密码标准化项目。B 正确：ML-KEM 基于模格难题，用于密钥封装。C 正确：SLH-DSA 基于哈希函数，不依赖格难题。D 错误：NIST 仍在进行后续标准化和迁移指导工作，后量子密码的部署和评估远未结束。",
+        "knowledge_point": "NIST 后量子密码标准化进程与算法类型",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "NIST 建议组织在迁移到后量子密码时，应优先考虑“先收集、后解密”的威胁，并尽早开始清点加密资产和制定迁移计划。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。NIST 及相关机构多次强调“先收集、后解密”（harvest now, decrypt later）的威胁，即攻击者现在收集加密数据，等未来量子计算机成熟后再解密。因此建议组织尽早清点加密资产、评估风险并制定迁移计划。",
+        "knowledge_point": "后量子密码迁移建议",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 5875,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

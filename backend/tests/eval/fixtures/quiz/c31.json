@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c31",
+    "topic": "TCP",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "short",
+      "network"
+    ]
+  },
+  "output": {
+    "title": "TCP 基础入门",
+    "summary": "围绕 TCP（传输控制协议）的核心概念、连接管理、可靠传输与流量控制等基础知识，帮助初学者快速建立对 TCP 的整体认识。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "TCP 协议工作在 OSI 参考模型的哪一层？",
+        "options": [
+          {
+            "key": "A",
+            "text": "物理层"
+          },
+          {
+            "key": "B",
+            "text": "数据链路层"
+          },
+          {
+            "key": "C",
+            "text": "传输层"
+          },
+          {
+            "key": "D",
+            "text": "应用层"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "TCP 是传输层协议，和 UDP 一样工作在传输层。传输层负责为两台主机上的应用进程提供端到端的通信服务，而物理层、数据链路层、应用层各自负责不同的任务。",
+        "knowledge_point": "TCP 所属层次",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "TCP 建立连接时使用的“三次握手”过程，以下哪一项是正确的顺序？",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端发送 SYN → 服务器回复 SYN+ACK → 客户端发送 ACK"
+          },
+          {
+            "key": "B",
+            "text": "客户端发送 ACK → 服务器回复 SYN → 客户端发送 SYN+ACK"
+          },
+          {
+            "key": "C",
+            "text": "服务器发送 SYN → 客户端回复 ACK → 服务器发送 FIN"
+          },
+          {
+            "key": "D",
+            "text": "客户端发送 FIN → 服务器回复 ACK → 客户端发送 SYN"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "三次握手的标准过程是：客户端先发送 SYN 报文请求建立连接；服务器收到后回复 SYN+ACK，表示同意并确认；客户端再发送 ACK 确认。这样双方都确认了对方的收发能力，连接才正式建立。",
+        "knowledge_point": "TCP 三次握手",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "TCP 协议的主要特点包括以下哪一项？",
+        "options": [
+          {
+            "key": "A",
+            "text": "无连接、不可靠、速度快"
+          },
+          {
+            "key": "B",
+            "text": "面向连接、可靠传输、字节流"
+          },
+          {
+            "key": "C",
+            "text": "面向报文、不保证顺序"
+          },
+          {
+            "key": "D",
+            "text": "只能用于局域网通信"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "TCP 是面向连接的协议，通信前要先建立连接；它通过确认、重传、排序等机制保证数据可靠到达；并且把数据看成连续的字节流，而不是一个个独立报文。UDP 才是无连接、不保证可靠性的协议。",
+        "knowledge_point": "TCP 基本特点",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些机制是 TCP 用来保证可靠传输的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "确认应答（ACK）"
+          },
+          {
+            "key": "B",
+            "text": "超时重传"
+          },
+          {
+            "key": "C",
+            "text": "序列号与排序"
+          },
+          {
+            "key": "D",
+            "text": "广播发送"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "TCP 通过确认应答告诉发送方数据已收到，通过超时重传在丢包时重新发送，通过序列号给数据编号并在接收端排序，从而保证数据不丢、不乱。广播发送不是 TCP 的可靠传输机制，TCP 是点对点通信。",
+        "knowledge_point": "TCP 可靠传输机制",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "TCP 连接释放时，主动关闭方会发送 FIN 报文，经过四次挥手后连接才会完全关闭。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "TCP 关闭连接需要四次挥手：主动关闭方发送 FIN；对方回复 ACK；对方处理完数据后再发送 FIN；主动关闭方最后回复 ACK。这样双方都能确认数据发送完毕，连接才安全关闭。",
+        "knowledge_point": "TCP 四次挥手",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 6750,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

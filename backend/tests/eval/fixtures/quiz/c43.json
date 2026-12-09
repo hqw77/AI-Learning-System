@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c43",
+    "topic": "REST vs GraphQL trade-offs",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "api"
+    ]
+  },
+  "output": {
+    "title": "REST vs GraphQL 权衡",
+    "summary": "本组题目围绕 REST 与 GraphQL 的核心差异、适用场景及常见误区展开，帮助初学者理解两种 API 设计风格的取舍。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 REST 架构中，客户端获取数据时通常面临哪种典型问题？",
+        "options": [
+          {
+            "key": "A",
+            "text": "需要多次请求才能获取关联资源，或单次请求返回过多不需要的字段"
+          },
+          {
+            "key": "B",
+            "text": "无法使用 HTTP 缓存"
+          },
+          {
+            "key": "C",
+            "text": "必须使用 GraphQL 查询语言"
+          },
+          {
+            "key": "D",
+            "text": "服务端无法定义资源"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "REST 通常以资源为中心，每个端点返回固定结构的数据。当需要关联数据时，客户端可能得发多次请求（under-fetching）；而单个端点又可能返回大量用不到的字段（over-fetching）。这是 REST 常见的权衡点。",
+        "knowledge_point": "REST 的过度获取与不足获取",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "GraphQL 相比 REST，最显著的优势之一是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端可以精确指定需要哪些字段，一次请求获取所需数据"
+          },
+          {
+            "key": "B",
+            "text": "自动支持 HTTP 缓存，无需额外配置"
+          },
+          {
+            "key": "C",
+            "text": "不需要定义任何 schema"
+          },
+          {
+            "key": "D",
+            "text": "只能用于移动端应用"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "GraphQL 允许客户端通过查询语句声明所需字段，服务端按需返回，从而减少过度获取和不足获取。但 GraphQL 默认不利用 HTTP 缓存，需要额外机制（如持久化查询、CDN 等）。",
+        "knowledge_point": "GraphQL 的按需获取",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪种场景更适合使用 REST 而不是 GraphQL？",
+        "options": [
+          {
+            "key": "A",
+            "text": "需要简单、可缓存、基于 HTTP 标准的公开 API"
+          },
+          {
+            "key": "B",
+            "text": "客户端需要灵活组合多个资源字段，且前端频繁变化"
+          },
+          {
+            "key": "C",
+            "text": "需要强类型 schema 和自省能力"
+          },
+          {
+            "key": "D",
+            "text": "希望减少网络请求次数以优化移动端性能"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "REST 天然利用 HTTP 缓存、状态码和标准方法，适合简单、稳定的公开 API。GraphQL 更适合客户端需求多变、需要灵活聚合数据的场景，但缓存和复杂度管理更复杂。",
+        "knowledge_point": "REST 与 GraphQL 的适用场景",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 GraphQL 相比 REST 可能带来的挑战？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "HTTP 缓存变得更复杂，需要额外设计"
+          },
+          {
+            "key": "B",
+            "text": "查询可能过于复杂，带来性能和安全风险"
+          },
+          {
+            "key": "C",
+            "text": "服务端需要维护 schema，增加前期设计成本"
+          },
+          {
+            "key": "D",
+            "text": "完全无法使用 HTTP 协议"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "GraphQL 虽然灵活，但也带来缓存复杂、复杂查询导致性能问题、schema 维护成本等挑战。它仍然基于 HTTP 传输，并非完全无法使用 HTTP。",
+        "knowledge_point": "GraphQL 的挑战",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "GraphQL 总是比 REST 性能更好，因此应该无条件替代 REST。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "GraphQL 和 REST 各有取舍，没有绝对优劣。GraphQL 能减少请求次数和过度获取，但也可能因复杂查询、缓存缺失等导致性能问题。选择应基于具体场景、团队能力和系统需求。",
+        "knowledge_point": "技术选型的权衡思维",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 7046,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

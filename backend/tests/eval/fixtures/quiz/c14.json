@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c14",
+    "topic": "布隆过滤器的原理与误判",
+    "count": 3,
+    "difficulty": "hard",
+    "tags": [
+      "concept",
+      "algorithm"
+    ]
+  },
+  "output": {
+    "title": "布隆过滤器的原理与误判",
+    "summary": "本次题库围绕布隆过滤器的核心原理、误判率影响因素以及典型使用场景展开，帮助初学者理解其优缺点和适用边界。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "布隆过滤器判断某个元素“可能存在”时，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "该元素一定存在"
+          },
+          {
+            "key": "B",
+            "text": "该元素一定不存在"
+          },
+          {
+            "key": "C",
+            "text": "该元素可能存在，也可能不存在（存在误判）"
+          },
+          {
+            "key": "D",
+            "text": "布隆过滤器会返回元素的具体值"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "布隆过滤器只能确定元素“一定不存在”或“可能存在”。当它说“可能存在”时，有可能是因为其他元素的哈希位被置1而造成的误判，所以不能保证元素真的存在。",
+        "knowledge_point": "布隆过滤器的判断语义",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些因素会影响布隆过滤器的误判率？",
+        "options": [
+          {
+            "key": "A",
+            "text": "位数组的大小（m）"
+          },
+          {
+            "key": "B",
+            "text": "哈希函数的个数（k）"
+          },
+          {
+            "key": "C",
+            "text": "已插入元素的数量（n）"
+          },
+          {
+            "key": "D",
+            "text": "插入元素的存储顺序"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "误判率主要取决于位数组大小m、哈希函数个数k和已插入元素数量n。一般来说，m越大、k越合适、n越小，误判率越低。插入顺序不会影响最终哪些位被置1，因此不影响误判率。",
+        "knowledge_point": "误判率的影响因素",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "布隆过滤器支持删除元素，并且删除后不会影响其他元素的判断结果。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "标准布隆过滤器不支持删除操作。因为多个元素可能共享同一个位，如果直接将该位清零，会导致其他元素的判断出现“假阴性”（原本存在却被判断为不存在）。如果需要删除，通常要使用计数布隆过滤器等变体。",
+        "knowledge_point": "布隆过滤器的删除限制",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2406,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

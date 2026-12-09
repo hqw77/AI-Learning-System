@@ -1,0 +1,144 @@
+{
+  "case": {
+    "id": "c10",
+    "topic": "微服务熔断与降级",
+    "count": 4,
+    "difficulty": "hard",
+    "tags": [
+      "concept",
+      "architecture"
+    ]
+  },
+  "output": {
+    "title": "微服务熔断与降级",
+    "summary": "本次题库围绕微服务架构中的熔断与降级机制，涵盖核心概念、常见实现（如Hystrix、Sentinel）、状态转换及最佳实践，帮助初学者理解如何提升系统容错能力。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在微服务架构中，关于熔断器（Circuit Breaker）的三种状态，以下描述正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "闭合状态（Closed）下，请求正常通过；断开状态（Open）下，请求被直接拒绝；半开状态（Half-Open）下，允许部分请求通过以探测服务是否恢复。"
+          },
+          {
+            "key": "B",
+            "text": "闭合状态（Closed）下，请求被直接拒绝；断开状态（Open）下，请求正常通过；半开状态（Half-Open）下，所有请求被阻塞。"
+          },
+          {
+            "key": "C",
+            "text": "闭合状态（Closed）下，请求正常通过；断开状态（Open）下，请求被直接拒绝；半开状态（Half-Open）下，所有请求被永久拒绝。"
+          },
+          {
+            "key": "D",
+            "text": "闭合状态（Closed）下，请求被直接拒绝；断开状态（Open）下，请求被直接拒绝；半开状态（Half-Open）下，请求正常通过。"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "熔断器有三种状态：闭合（Closed）时请求正常通过，并统计失败率；当失败率达到阈值时进入断开（Open）状态，此时请求被快速失败，不再调用下游服务；经过一段时间后进入半开（Half-Open）状态，允许少量请求通过，如果成功则恢复闭合状态，否则重新断开。因此A正确。",
+        "knowledge_point": "熔断器状态机",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下关于服务降级（Fallback）的描述，哪一项是错误的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "服务降级可以在服务调用失败、超时或熔断时触发，返回一个默认的兜底结果。"
+          },
+          {
+            "key": "B",
+            "text": "服务降级只能针对远程调用生效，本地方法调用无法降级。"
+          },
+          {
+            "key": "C",
+            "text": "服务降级可以提升用户体验，避免因个别服务故障导致整体请求阻塞。"
+          },
+          {
+            "key": "D",
+            "text": "服务降级策略可以包括返回静态数据、缓存数据或空结果等。"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "服务降级是一种容错机制，当调用失败、超时或熔断时，可以执行一个备用逻辑（fallback），返回兜底结果。它不仅可以用于远程调用，也可以用于本地方法调用（例如通过AOP或注解方式）。因此B说“只能针对远程调用生效”是错误的。",
+        "knowledge_point": "服务降级概念",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在Spring Cloud中，使用Hystrix实现熔断时，以下哪个注解用于指定降级方法？",
+        "options": [
+          {
+            "key": "A",
+            "text": "@HystrixCommand(fallbackMethod = \"fallback\")"
+          },
+          {
+            "key": "B",
+            "text": "@HystrixCommand(defaultFallback = \"fallback\")"
+          },
+          {
+            "key": "C",
+            "text": "@HystrixCommand(fallback = \"fallback\")"
+          },
+          {
+            "key": "D",
+            "text": "@HystrixCommand(fallbackMethod = \"fallback\", commandProperties = @HystrixProperty(name = \"execution.isolation.thread.timeoutInMilliseconds\", value = \"1000\"))"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "在Hystrix中，@HystrixCommand注解的fallbackMethod属性用于指定降级方法名。选项B的defaultFallback用于类级别的默认降级方法，但属性名是defaultFallback；选项C的fallback属性不存在；选项D虽然包含fallbackMethod，但还设置了其他属性，不是最直接用于指定降级方法的注解。因此A正确。",
+        "knowledge_point": "Hystrix降级配置",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是微服务熔断与降级机制带来的好处？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "防止故障扩散，避免级联失败。"
+          },
+          {
+            "key": "B",
+            "text": "提高系统的可用性和稳定性。"
+          },
+          {
+            "key": "C",
+            "text": "完全消除服务故障。"
+          },
+          {
+            "key": "D",
+            "text": "在服务不可用时提供友好的用户体验。"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "熔断与降级可以防止故障扩散（A），提高系统可用性（B），并在服务不可用时提供兜底结果以改善用户体验（D）。但任何机制都无法完全消除服务故障（C错误），只能减轻故障影响。",
+        "knowledge_point": "熔断与降级价值",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 7843,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

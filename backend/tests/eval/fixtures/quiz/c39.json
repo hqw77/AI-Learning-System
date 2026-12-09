@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c39",
+    "topic": "What is the CAP theorem",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "distributed"
+    ]
+  },
+  "output": {
+    "title": "CAP定理入门",
+    "summary": "本次题库围绕分布式系统中的CAP定理展开，帮助初学者理解一致性、可用性和分区容错性的含义及权衡。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "CAP定理中的字母C代表什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一致性（Consistency）"
+          },
+          {
+            "key": "B",
+            "text": "可用性（Availability）"
+          },
+          {
+            "key": "C",
+            "text": "分区容错性（Partition tolerance）"
+          },
+          {
+            "key": "D",
+            "text": "并发性（Concurrency）"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "CAP定理中的C指的是Consistency，即一致性。它意味着所有节点在同一时间看到的数据是一样的。",
+        "knowledge_point": "CAP定理的基本概念",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "根据CAP定理，分布式系统最多可以同时满足几个特性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "1个"
+          },
+          {
+            "key": "B",
+            "text": "2个"
+          },
+          {
+            "key": "C",
+            "text": "3个"
+          },
+          {
+            "key": "D",
+            "text": "4个"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "CAP定理指出，一个分布式系统最多只能同时满足一致性（C）、可用性（A）和分区容错性（P）中的两个。",
+        "knowledge_point": "CAP定理的核心结论",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在实际的分布式系统中，通常必须保证哪个特性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一致性"
+          },
+          {
+            "key": "B",
+            "text": "可用性"
+          },
+          {
+            "key": "C",
+            "text": "分区容错性"
+          },
+          {
+            "key": "D",
+            "text": "以上都不是"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "因为网络分区（节点之间无法通信）是不可避免的，所以分布式系统通常必须保证分区容错性（P），然后在一致性和可用性之间做权衡。",
+        "knowledge_point": "CAP定理的实际应用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是CAP定理中提到的特性？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "一致性（Consistency）"
+          },
+          {
+            "key": "B",
+            "text": "可用性（Availability）"
+          },
+          {
+            "key": "C",
+            "text": "分区容错性（Partition tolerance）"
+          },
+          {
+            "key": "D",
+            "text": "可扩展性（Scalability）"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "CAP定理包含三个特性：一致性（C）、可用性（A）和分区容错性（P）。可扩展性不是CAP定理的一部分。",
+        "knowledge_point": "CAP定理的三个特性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "CAP定理意味着一个分布式系统可以同时完美满足一致性、可用性和分区容错性。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。CAP定理指出，一个分布式系统最多只能同时满足两个特性，不能三个都满足。",
+        "knowledge_point": "CAP定理的核心结论",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3203,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

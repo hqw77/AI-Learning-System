@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c17",
+    "topic": "2025 年欧盟 AI Act 对通用模型的义务",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "policy"
+    ]
+  },
+  "output": {
+    "title": "2025年欧盟AI Act对通用模型的义务",
+    "summary": "本组题目围绕欧盟《人工智能法案》（AI Act）中针对通用人工智能模型（General-Purpose AI Models, GPAI）的核心义务展开，涵盖透明度、版权合规、系统性风险评估等关键要求，帮助初学者快速掌握2025年生效的新规要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "根据欧盟AI Act，通用人工智能模型（GPAI）的提供者必须履行以下哪项基本义务？",
+        "options": [
+          {
+            "key": "A",
+            "text": "公开训练数据的详细来源和完整版权清单"
+          },
+          {
+            "key": "B",
+            "text": "提供模型的技术文档，并向下游使用者说明模型的能力和限制"
+          },
+          {
+            "key": "C",
+            "text": "在模型输出中强制添加AI生成内容的水印"
+          },
+          {
+            "key": "D",
+            "text": "每季度向欧盟委员会提交模型性能测试报告"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "欧盟AI Act要求所有GPAI模型提供者履行透明度义务，包括编制技术文档、向下游使用者提供模型能力与限制的信息。选项A过于严格，法案不要求公开完整版权清单；选项C的水印要求主要针对特定场景（如深度伪造），并非所有GPAI的普遍义务；选项D的季度报告并非基本要求。因此B正确。",
+        "knowledge_point": "GPAI提供者的透明度义务",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些属于欧盟AI Act对具有“系统性风险”的通用人工智能模型施加的额外义务？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "进行模型评估和对抗性测试"
+          },
+          {
+            "key": "B",
+            "text": "评估并缓解模型可能带来的系统性风险"
+          },
+          {
+            "key": "C",
+            "text": "向欧盟委员会报告严重事件和纠正措施"
+          },
+          {
+            "key": "D",
+            "text": "确保模型训练数据全部来自欧盟境内"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "对于被认定为具有系统性风险的GPAI模型，法案要求提供者进行模型评估（包括对抗性测试）、评估并缓解系统性风险、报告严重事件并采取纠正措施。选项D错误，法案并未要求训练数据必须全部来自欧盟境内。因此A、B、C正确。",
+        "knowledge_point": "系统性风险GPAI的额外义务",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "欧盟AI Act要求所有通用人工智能模型的提供者必须制定版权政策，以遵守欧盟版权法，特别是关于文本和数据挖掘的例外规定。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。根据欧盟AI Act，所有GPAI模型提供者都必须制定并遵守版权政策，确保训练数据的使用符合欧盟版权法，尤其是文本和数据挖掘（TDM）的例外规定。这是法案对GPAI提供者的一项基本合规要求。",
+        "knowledge_point": "GPAI的版权合规义务",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3562,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

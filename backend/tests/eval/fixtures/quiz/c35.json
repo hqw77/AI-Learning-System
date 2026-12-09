@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c35",
+    "topic": "RAG",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "short",
+      "ai"
+    ]
+  },
+  "output": {
+    "title": "RAG（检索增强生成）入门",
+    "summary": "本次题库围绕 RAG 的基本概念、工作流程、关键组件和常见应用场景展开，帮助初学者快速理解检索增强生成的核心思想。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "RAG 的全称是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Retrieval-Augmented Generation"
+          },
+          {
+            "key": "B",
+            "text": "Random-Access Generation"
+          },
+          {
+            "key": "C",
+            "text": "Reinforced Answer Generation"
+          },
+          {
+            "key": "D",
+            "text": "Rapid Analysis Graph"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RAG 是 Retrieval-Augmented Generation 的缩写，中文常译为“检索增强生成”。它的核心思想是：在生成答案之前，先从外部知识库中检索相关信息，再让大模型基于这些信息来回答，从而减少胡编乱造。",
+        "knowledge_point": "RAG 基本概念",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 RAG 的典型流程中，检索步骤通常发生在哪个环节之前？",
+        "options": [
+          {
+            "key": "A",
+            "text": "生成答案之前"
+          },
+          {
+            "key": "B",
+            "text": "生成答案之后"
+          },
+          {
+            "key": "C",
+            "text": "用户提问之前"
+          },
+          {
+            "key": "D",
+            "text": "模型训练之前"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RAG 的流程一般是：用户提问 → 检索相关文档 → 把文档和问题一起交给大模型 → 生成答案。所以检索发生在生成答案之前，目的是给模型提供参考依据。",
+        "knowledge_point": "RAG 工作流程",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪项最可能是 RAG 系统中用于检索的外部知识来源？",
+        "options": [
+          {
+            "key": "A",
+            "text": "企业内部的文档库"
+          },
+          {
+            "key": "B",
+            "text": "大模型的参数权重"
+          },
+          {
+            "key": "C",
+            "text": "用户的浏览器历史"
+          },
+          {
+            "key": "D",
+            "text": "操作系统的注册表"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RAG 的“检索”通常是从外部知识库中查找信息，比如企业文档、产品手册、网页资料等。大模型的参数权重是模型内部知识，不是检索对象；浏览器历史和注册表与 RAG 的典型知识来源无关。",
+        "knowledge_point": "RAG 知识来源",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 RAG 相比直接使用大模型生成答案的优势？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "可以引用外部最新资料，减少过时信息"
+          },
+          {
+            "key": "B",
+            "text": "能降低模型胡编乱造（幻觉）的概率"
+          },
+          {
+            "key": "C",
+            "text": "完全不需要大模型参与生成"
+          },
+          {
+            "key": "D",
+            "text": "答案可以附带来源，方便核实"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "RAG 通过引入外部检索结果，可以让答案更贴近最新资料（A），减少模型凭空编造（B），并且通常可以标注引用来源（D）。但 RAG 仍然需要大模型来组织语言生成答案，并不是完全不用大模型（C 错误）。",
+        "knowledge_point": "RAG 优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "RAG 系统在生成答案时，会把检索到的相关内容作为参考信息提供给大模型。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "这是 RAG 的核心做法：先检索出与问题相关的文档片段，再把这些片段和用户问题一起放进提示词中，让大模型参考这些内容来生成答案。这样答案更有依据，也更准确。",
+        "knowledge_point": "RAG 核心机制",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3766,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

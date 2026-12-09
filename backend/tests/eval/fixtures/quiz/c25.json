@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c25",
+    "topic": "手写一个 LRU 缓存",
+    "count": 5,
+    "difficulty": "hard",
+    "tags": [
+      "code",
+      "algorithm"
+    ]
+  },
+  "output": {
+    "title": "手写 LRU 缓存",
+    "summary": "本次题库围绕 LRU（最近最少使用）缓存的手写实现，涵盖核心数据结构、淘汰机制、时间复杂度以及边界条件，帮助初学者深入理解 LRU 缓存的设计与编码细节。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 Java 中手写一个高效的 LRU 缓存（要求 get 和 put 操作平均时间复杂度为 O(1)），最合适的数据结构组合是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "数组 + 线性查找"
+          },
+          {
+            "key": "B",
+            "text": "哈希表 + 双向链表"
+          },
+          {
+            "key": "C",
+            "text": "哈希表 + 单向链表"
+          },
+          {
+            "key": "D",
+            "text": "二叉搜索树 + 队列"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "哈希表可以让我们在 O(1) 时间内通过 key 找到对应的节点；双向链表可以让我们在 O(1) 时间内把节点移动到链表头部（表示最近使用），也能在 O(1) 时间内删除链表尾部的节点（淘汰最久未使用的）。单向链表无法在 O(1) 时间内删除任意节点（因为需要前驱指针），所以必须用双向链表。数组和二叉搜索树都无法同时满足 O(1) 的查找和更新顺序。",
+        "knowledge_point": "LRU 缓存的数据结构选择",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 LRU 缓存中，当缓存容量已满且需要插入一个新 key 时，应该淘汰哪个节点？",
+        "options": [
+          {
+            "key": "A",
+            "text": "链表头部的节点（最近使用的节点）"
+          },
+          {
+            "key": "B",
+            "text": "链表尾部的节点（最久未使用的节点）"
+          },
+          {
+            "key": "C",
+            "text": "随机选择一个节点"
+          },
+          {
+            "key": "D",
+            "text": "哈希表中第一个插入的节点"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "LRU 是 Least Recently Used 的缩写，意思是“最近最少使用”。当缓存满了，要淘汰最久没有被访问过的数据，也就是链表尾部的节点。链表头部通常放最近访问的节点，尾部放最久未访问的节点。随机淘汰或按插入顺序淘汰都不是 LRU 的策略。",
+        "knowledge_point": "LRU 淘汰策略",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在实现 LRU 缓存时，使用“哨兵节点”（dummy head 和 dummy tail）的主要好处是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "减少内存占用"
+          },
+          {
+            "key": "B",
+            "text": "避免在插入和删除节点时处理头尾的空指针边界情况，简化代码"
+          },
+          {
+            "key": "C",
+            "text": "提高哈希表的查找速度"
+          },
+          {
+            "key": "D",
+            "text": "让链表变成循环链表，方便遍历"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "哨兵节点是虚拟的头节点和尾节点，它们不存储实际数据。有了它们，在链表头部插入、删除尾部节点时，就不需要单独判断链表是否为空、是否是头节点或尾节点，代码更简洁，也不容易出错。哨兵节点不会减少内存占用，也不会影响哈希表查找速度，更不是为了变成循环链表。",
+        "knowledge_point": "哨兵节点在 LRU 中的作用",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于手写 LRU 缓存的实现，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "每次调用 get(key) 时，如果 key 存在，需要将该节点移动到链表头部"
+          },
+          {
+            "key": "B",
+            "text": "每次调用 put(key, value) 时，如果 key 已存在，需要更新 value 并将该节点移动到链表头部"
+          },
+          {
+            "key": "C",
+            "text": "当缓存容量为 0 时，put 操作应该直接返回，不存储任何数据"
+          },
+          {
+            "key": "D",
+            "text": "哈希表中存储的 value 可以直接是节点的值，不需要存储节点引用"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A 正确：get 操作访问了某个 key，说明它最近被使用了，所以要移到链表头部。B 正确：put 更新已有 key 时，也相当于一次访问，需要移到头部。C 正确：容量为 0 时无法存储任何数据，put 应该直接返回，否则会出错。D 错误：哈希表通常存储 key 到链表节点的引用，这样可以通过 key 快速找到节点，进而 O(1) 地移动或删除节点；如果只存值，就无法操作链表。",
+        "knowledge_point": "LRU 的 get 和 put 操作细节",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 LRU 缓存中，如果使用哈希表 + 双向链表实现，那么 get 和 put 操作的时间复杂度都是 O(1)。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。哈希表可以在 O(1) 时间内根据 key 找到节点；双向链表可以在 O(1) 时间内把节点移到头部或删除尾部节点。因此 get 和 put 都能在常数时间内完成，满足高效缓存的要求。",
+        "knowledge_point": "LRU 缓存的时间复杂度",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 8811,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c26",
+    "topic": "用 SQL 查出第二高的薪水",
+    "count": 3,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "sql"
+    ]
+  },
+  "output": {
+    "title": "SQL 查询第二高薪水",
+    "summary": "本次题库围绕使用 SQL 查询第二高薪水这一常见面试题，涵盖基本思路、子查询、LIMIT/OFFSET、去重与空值处理等核心知识点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 SQL 中，要查询表中第二高的薪水（假设薪水有重复值），以下哪种写法最直接且能正确处理重复值？",
+        "options": [
+          {
+            "key": "A",
+            "text": "SELECT salary FROM employee ORDER BY salary DESC LIMIT 1 OFFSET 1;"
+          },
+          {
+            "key": "B",
+            "text": "SELECT MAX(salary) FROM employee WHERE salary < (SELECT MAX(salary) FROM employee);"
+          },
+          {
+            "key": "C",
+            "text": "SELECT salary FROM employee ORDER BY salary ASC LIMIT 1 OFFSET 1;"
+          },
+          {
+            "key": "D",
+            "text": "SELECT salary FROM employee WHERE salary = (SELECT MAX(salary) FROM employee);"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "选项 B 使用子查询先找到最高薪水，然后在外层查询中找小于最高薪水的最大值，这样即使有重复的最高薪水，也能正确得到第二高的薪水（去重后的第二高）。选项 A 使用 LIMIT 1 OFFSET 1 会跳过第一行，但如果最高薪水有重复，第二行可能还是最高薪水，结果错误。选项 C 是升序排列，取的是第二低薪水。选项 D 查询的是最高薪水本身。",
+        "knowledge_point": "子查询与聚合函数",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "关于查询第二高薪水，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "如果表中没有第二高的薪水（例如只有一条记录或所有薪水相同），查询应返回 NULL。"
+          },
+          {
+            "key": "B",
+            "text": "使用 LIMIT 1 OFFSET 1 时，如果薪水有重复，需要先对薪水去重（DISTINCT）再排序。"
+          },
+          {
+            "key": "C",
+            "text": "使用子查询 WHERE salary < (SELECT MAX(salary) FROM employee) 可以自动处理重复值，无需额外去重。"
+          },
+          {
+            "key": "D",
+            "text": "查询第二高薪水时，必须使用窗口函数 ROW_NUMBER() 才能实现。"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A 正确：如果没有第二高薪水，标准做法是返回 NULL，可以用 IFNULL 或类似函数处理。B 正确：LIMIT 1 OFFSET 1 直接取第二行，如果最高薪水有重复，第二行可能还是最高薪水，所以需要先 DISTINCT 去重再排序。C 正确：子查询方法通过 salary < 最高薪水 过滤掉最高薪水，再取最大值，自然去重。D 错误：窗口函数可以实现，但不是必须的，子查询和 LIMIT 也能实现。",
+        "knowledge_point": "去重与空值处理",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "使用 SQL 查询第二高薪水时，如果表中所有员工的薪水都相同，那么查询结果应该返回该薪水值。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。如果所有薪水都相同，那么实际上没有“第二高”的薪水（因为最高薪水就是唯一值）。按照常见题目要求，此时应返回 NULL。例如使用子查询方法：SELECT MAX(salary) FROM employee WHERE salary < (SELECT MAX(salary) FROM employee)，由于没有薪水小于最高薪水，子查询结果为空，MAX 返回 NULL。",
+        "knowledge_point": "空值处理与边界情况",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4046,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

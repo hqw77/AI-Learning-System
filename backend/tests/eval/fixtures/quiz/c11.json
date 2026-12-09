@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c11",
+    "topic": "CAP 理论与一致性取舍",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "concept",
+      "distributed"
+    ]
+  },
+  "output": {
+    "title": "CAP 理论与一致性取舍",
+    "summary": "本组题目围绕 CAP 理论的基本概念、一致性模型及实际应用中的取舍展开，帮助初学者理解分布式系统中的核心权衡。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "CAP 理论中的三个字母分别代表什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一致性（Consistency）、可用性（Availability）、分区容错性（Partition tolerance）"
+          },
+          {
+            "key": "B",
+            "text": "并发性（Concurrency）、原子性（Atomicity）、持久性（Durability）"
+          },
+          {
+            "key": "C",
+            "text": "一致性（Consistency）、准确性（Accuracy）、性能（Performance）"
+          },
+          {
+            "key": "D",
+            "text": "可用性（Availability）、分区容错性（Partition tolerance）、可扩展性（Scalability）"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "CAP 理论由 Eric Brewer 提出，指出分布式系统最多只能同时满足一致性（Consistency）、可用性（Availability）和分区容错性（Partition tolerance）中的两个。选项 A 正确。",
+        "knowledge_point": "CAP 理论定义",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在分布式系统中，当网络分区发生时，系统通常需要在一致性和可用性之间做出选择。以下哪种系统更倾向于保证一致性（CP）？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cassandra"
+          },
+          {
+            "key": "B",
+            "text": "DynamoDB"
+          },
+          {
+            "key": "C",
+            "text": "ZooKeeper"
+          },
+          {
+            "key": "D",
+            "text": "Riak"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "ZooKeeper 是一个典型的 CP 系统，它在网络分区时优先保证一致性，可能牺牲可用性。Cassandra、DynamoDB 和 Riak 通常被归类为 AP 系统（优先可用性）。",
+        "knowledge_point": "CAP 实际应用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下关于 BASE 理论的描述，哪一项是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "BASE 理论强调强一致性和高可用性"
+          },
+          {
+            "key": "B",
+            "text": "BASE 理论是 CAP 理论中 AP 的延伸，包括基本可用、软状态和最终一致性"
+          },
+          {
+            "key": "C",
+            "text": "BASE 理论要求系统在任何时刻都必须保持数据一致"
+          },
+          {
+            "key": "D",
+            "text": "BASE 理论完全否定 CAP 理论"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "BASE 理论是对 CAP 中 AP 的延伸，包含基本可用（Basically Available）、软状态（Soft state）和最终一致性（Eventually consistent）。它不要求强一致性，而是允许系统在一段时间内不一致，但最终达到一致。",
+        "knowledge_point": "BASE 理论",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些属于常见的一致性模型？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "强一致性"
+          },
+          {
+            "key": "B",
+            "text": "弱一致性"
+          },
+          {
+            "key": "C",
+            "text": "最终一致性"
+          },
+          {
+            "key": "D",
+            "text": "随机一致性"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "常见的一致性模型包括强一致性、弱一致性和最终一致性。随机一致性不是标准术语。强一致性要求任何时刻所有节点数据一致；弱一致性不保证何时一致；最终一致性保证经过一段时间后数据最终一致。",
+        "knowledge_point": "一致性模型",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在分布式系统中，由于网络分区不可避免，因此通常需要在一致性和可用性之间进行权衡。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。CAP 理论指出，在网络分区发生时，系统无法同时保证一致性和可用性，因此必须根据业务需求进行取舍。例如，金融系统可能选择 CP，而社交网络可能选择 AP。",
+        "knowledge_point": "CAP 权衡",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3984,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

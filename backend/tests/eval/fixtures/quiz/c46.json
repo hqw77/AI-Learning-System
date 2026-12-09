@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c46",
+    "topic": "CSS Flex 布局的核心概念",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "difficulty",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "CSS Flex 布局核心概念",
+    "summary": "本次题库围绕 CSS Flex 布局的基础知识，包括容器与项目、主轴与交叉轴、常用属性等，帮助初学者快速掌握 Flex 布局的核心概念。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 Flex 布局中，想要让一个元素成为 Flex 容器，应该设置哪个 CSS 属性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "display: flex;"
+          },
+          {
+            "key": "B",
+            "text": "position: flex;"
+          },
+          {
+            "key": "C",
+            "text": "flex: container;"
+          },
+          {
+            "key": "D",
+            "text": "layout: flex;"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "给元素设置 display: flex; 后，该元素就变成了 Flex 容器，它的直接子元素会自动成为 Flex 项目。其他选项都不是正确的 CSS 属性值。",
+        "knowledge_point": "Flex 容器的定义",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "Flex 布局中，默认的主轴方向是哪个？",
+        "options": [
+          {
+            "key": "A",
+            "text": "水平方向（从左到右）"
+          },
+          {
+            "key": "B",
+            "text": "垂直方向（从上到下）"
+          },
+          {
+            "key": "C",
+            "text": "水平方向（从右到左）"
+          },
+          {
+            "key": "D",
+            "text": "垂直方向（从下到上）"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "Flex 容器默认的 flex-direction 是 row，也就是主轴为水平方向，项目从左到右排列。交叉轴则与主轴垂直。",
+        "knowledge_point": "主轴与交叉轴",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪个属性用于控制 Flex 项目在主轴上的对齐方式？",
+        "options": [
+          {
+            "key": "A",
+            "text": "align-items"
+          },
+          {
+            "key": "B",
+            "text": "justify-content"
+          },
+          {
+            "key": "C",
+            "text": "align-content"
+          },
+          {
+            "key": "D",
+            "text": "flex-wrap"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "justify-content 属性控制 Flex 项目在主轴上的对齐方式，比如居中、两端对齐等。align-items 控制交叉轴上的对齐，flex-wrap 控制是否换行。",
+        "knowledge_point": "主轴对齐属性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些属性是设置在 Flex 容器上的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "flex-direction"
+          },
+          {
+            "key": "B",
+            "text": "justify-content"
+          },
+          {
+            "key": "C",
+            "text": "align-items"
+          },
+          {
+            "key": "D",
+            "text": "flex-grow"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "flex-direction、justify-content、align-items 都是设置在 Flex 容器上的属性，用来控制项目的排列方向和对齐方式。flex-grow 是设置在 Flex 项目上的属性，用来控制项目的放大比例。",
+        "knowledge_point": "容器属性与项目属性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 Flex 布局中，flex-wrap 属性用于控制 Flex 项目是否换行。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "flex-wrap 属性确实用于控制 Flex 项目是否换行。默认值是 nowrap（不换行），设置为 wrap 后项目会在主轴方向排不下时换行。",
+        "knowledge_point": "flex-wrap 属性",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2889,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

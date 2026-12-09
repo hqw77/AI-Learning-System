@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c40",
+    "topic": "Explain JWT vs session-based auth",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "JWT 与基于会话的认证",
+    "summary": "本次题库围绕 JWT（JSON Web Token）和基于会话（session）的认证方式展开，帮助初学者理解两者的核心概念、区别、优缺点以及适用场景。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在基于会话（session）的认证中，服务器通常如何识别已登录的用户？",
+        "options": [
+          {
+            "key": "A",
+            "text": "通过用户每次请求携带的签名令牌"
+          },
+          {
+            "key": "B",
+            "text": "通过服务器端存储的会话 ID，并与客户端 Cookie 中的会话 ID 匹配"
+          },
+          {
+            "key": "C",
+            "text": "通过用户密码的哈希值"
+          },
+          {
+            "key": "D",
+            "text": "通过用户的 IP 地址和浏览器指纹"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "基于会话的认证中，用户登录后服务器会创建一个会话（session），将会话数据保存在服务器端（内存、数据库等），并将会话 ID 通过 Cookie 发给客户端。之后客户端每次请求都会带上这个会话 ID，服务器根据它查找对应的会话数据来识别用户。",
+        "knowledge_point": "基于会话的认证原理",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "JWT（JSON Web Token）通常由哪三部分组成？",
+        "options": [
+          {
+            "key": "A",
+            "text": "头部（Header）、载荷（Payload）、签名（Signature）"
+          },
+          {
+            "key": "B",
+            "text": "用户名、密码、验证码"
+          },
+          {
+            "key": "C",
+            "text": "公钥、私钥、证书"
+          },
+          {
+            "key": "D",
+            "text": "会话 ID、过期时间、用户角色"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "JWT 由三部分组成：头部（Header）描述令牌类型和签名算法；载荷（Payload）包含声明（claims），比如用户 ID、过期时间等；签名（Signature）用于验证令牌未被篡改。这三部分用点号连接成一个字符串。",
+        "knowledge_point": "JWT 的结构",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下关于 JWT 和基于会话认证的对比，哪一项是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "JWT 是有状态的，服务器必须存储每个用户的会话数据"
+          },
+          {
+            "key": "B",
+            "text": "基于会话的认证是无状态的，服务器不需要存储任何用户信息"
+          },
+          {
+            "key": "C",
+            "text": "JWT 通常是无状态的，服务器不需要存储会话数据，但令牌一旦签发在过期前难以撤销"
+          },
+          {
+            "key": "D",
+            "text": "基于会话的认证中，客户端需要自己验证会话 ID 的签名"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "JWT 的一个主要特点是无状态：服务器不需要保存会话数据，只需验证令牌的签名即可。但这也带来一个问题：令牌签发后，在过期之前很难主动撤销（除非引入黑名单等额外机制）。基于会话的认证则是有状态的，服务器需要存储会话数据，但可以随时删除会话来实现注销。",
+        "knowledge_point": "JWT 与 Session 的核心区别",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 JWT 认证方式可能带来的挑战或缺点？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "令牌一旦签发，在过期前难以主动撤销"
+          },
+          {
+            "key": "B",
+            "text": "令牌体积可能较大，增加请求开销"
+          },
+          {
+            "key": "C",
+            "text": "服务器必须为每个用户存储会话数据"
+          },
+          {
+            "key": "D",
+            "text": "如果令牌泄露，攻击者可在有效期内冒充用户"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "JWT 是无状态的，服务器不存储会话，所以 C 是错误的。JWT 的主要挑战包括：难以主动撤销（A）、令牌可能较大（B）、泄露后可在有效期内被滥用（D）。这些是使用 JWT 时需要注意的安全和性能问题。",
+        "knowledge_point": "JWT 的优缺点",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在基于会话的认证中，服务器可以随时删除会话数据来使用户立即退出登录。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。基于会话的认证中，会话数据存储在服务器端，服务器可以随时删除对应的会话记录，这样即使用户的 Cookie 中还有会话 ID，也无法再通过验证，从而实现立即退出登录。这也是会话认证的一个优点。",
+        "knowledge_point": "基于会话的认证的注销机制",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4250,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

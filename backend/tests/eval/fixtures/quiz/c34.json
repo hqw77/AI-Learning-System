@@ -1,0 +1,167 @@
+{
+  "case": {
+    "id": "c34",
+    "topic": "事务",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "short",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "数据库事务基础",
+    "summary": "本组题目围绕数据库事务的核心概念展开，包括事务的定义、ACID特性、并发问题及隔离级别，帮助初学者快速掌握事务的基本知识。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "数据库事务的英文缩写是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Transaction"
+          },
+          {
+            "key": "B",
+            "text": "Transmission"
+          },
+          {
+            "key": "C",
+            "text": "Transfer"
+          },
+          {
+            "key": "D",
+            "text": "Transform"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "事务的英文是 Transaction，通常缩写为 TX 或 Txn。它代表一组不可分割的数据库操作序列。",
+        "knowledge_point": "事务定义",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪个不是事务的 ACID 特性之一？",
+        "options": [
+          {
+            "key": "A",
+            "text": "原子性（Atomicity）"
+          },
+          {
+            "key": "B",
+            "text": "一致性（Consistency）"
+          },
+          {
+            "key": "C",
+            "text": "隔离性（Isolation）"
+          },
+          {
+            "key": "D",
+            "text": "并发性（Concurrency）"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "ACID 代表原子性、一致性、隔离性和持久性（Durability）。并发性不是 ACID 特性，而是数据库需要处理的一种场景。",
+        "knowledge_point": "ACID特性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "事务的原子性（Atomicity）是指什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "事务中的所有操作要么全部成功，要么全部失败回滚"
+          },
+          {
+            "key": "B",
+            "text": "事务执行后数据必须保持一致状态"
+          },
+          {
+            "key": "C",
+            "text": "事务之间互不干扰"
+          },
+          {
+            "key": "D",
+            "text": "事务一旦提交，结果永久保存"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "原子性强调事务是一个不可分割的工作单元，里面的操作要么都做，要么都不做。如果中途出错，已经做的部分会被撤销（回滚）。",
+        "knowledge_point": "原子性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些属于数据库事务的 ACID 特性？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "原子性（Atomicity）"
+          },
+          {
+            "key": "B",
+            "text": "一致性（Consistency）"
+          },
+          {
+            "key": "C",
+            "text": "隔离性（Isolation）"
+          },
+          {
+            "key": "D",
+            "text": "持久性（Durability）"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "ACID 是事务的四个基本特性：原子性、一致性、隔离性和持久性。它们共同保证事务处理的可靠性。",
+        "knowledge_point": "ACID特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "事务的隔离性（Isolation）是指一个事务的执行不能被其他事务干扰，即一个事务内部的操作及使用的数据对并发的其他事务是隔离的。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "隔离性确实是指并发执行的事务之间互不干扰，每个事务都感觉不到其他事务在并发执行。这通常通过锁或 MVCC 等机制实现。",
+        "knowledge_point": "隔离性",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3453,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

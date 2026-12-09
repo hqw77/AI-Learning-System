@@ -1,0 +1,167 @@
+{
+  "case": {
+    "id": "c01",
+    "topic": "JWT 的结构与签名验证",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "concept",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "JWT 的结构与签名验证",
+    "summary": "本组题目围绕 JWT 的三段式结构、各部分作用以及签名验证的基本原理展开，帮助初学者掌握 JWT 的核心概念和常见安全要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "一个标准的 JWT 由几个部分组成？",
+        "options": [
+          {
+            "key": "A",
+            "text": "2 个部分"
+          },
+          {
+            "key": "B",
+            "text": "3 个部分"
+          },
+          {
+            "key": "C",
+            "text": "4 个部分"
+          },
+          {
+            "key": "D",
+            "text": "5 个部分"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "JWT 由三个部分组成，分别是头部（Header）、载荷（Payload）和签名（Signature），各部分之间用英文句点“.”连接。所以一个 JWT 看起来像 xxx.yyy.zzz 这样的三段式字符串。",
+        "knowledge_point": "JWT 的基本结构",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "JWT 的头部（Header）通常包含以下哪项信息？",
+        "options": [
+          {
+            "key": "A",
+            "text": "用户的密码"
+          },
+          {
+            "key": "B",
+            "text": "签名算法类型和令牌类型"
+          },
+          {
+            "key": "C",
+            "text": "用户的全部个人信息"
+          },
+          {
+            "key": "D",
+            "text": "数据库连接地址"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "JWT 头部一般是一个 JSON 对象，常见字段有 alg（表示签名使用的算法，如 HS256）和 typ（表示令牌类型，通常是 JWT）。头部不包含密码或数据库地址等敏感信息。",
+        "knowledge_point": "JWT 头部（Header）",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "关于 JWT 的签名（Signature）的作用，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "对载荷内容进行加密，防止别人看到"
+          },
+          {
+            "key": "B",
+            "text": "用于验证令牌是否被篡改，并确认签发者身份"
+          },
+          {
+            "key": "C",
+            "text": "压缩 JWT 的长度"
+          },
+          {
+            "key": "D",
+            "text": "存储用户的登录密码"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "签名的主要作用是防篡改和验证签发者。服务器用密钥对头部和载荷计算签名，接收方收到 JWT 后重新计算并比对签名，如果内容被改动过，签名就对不上。注意签名不是加密，载荷默认只是 Base64Url 编码，并不是密文。",
+        "knowledge_point": "JWT 签名的作用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下关于 JWT 载荷（Payload）的说法，哪些是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "载荷通常包含声明（claims），如用户 ID、过期时间等"
+          },
+          {
+            "key": "B",
+            "text": "载荷默认是 Base64Url 编码的，不是加密的"
+          },
+          {
+            "key": "C",
+            "text": "任何人都可以解码载荷并看到其中的内容"
+          },
+          {
+            "key": "D",
+            "text": "载荷中应该避免放置密码等敏感信息"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "载荷用来存放声明信息，比如用户标识、过期时间等。它默认只做 Base64Url 编码，并没有加密，所以拿到 JWT 的人都可以解码查看内容。因此不要把密码、身份证号等敏感信息直接放进载荷里。",
+        "knowledge_point": "JWT 载荷（Payload）",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "JWT 的签名验证只需要使用公钥，不需要任何密钥参与。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "这个说法是错误的。签名验证需要密钥参与：如果使用 HMAC 类算法（如 HS256），验证时要用同一个共享密钥；如果使用非对称算法（如 RS256），签发方用私钥签名，验证方用公钥验证。所以并不是“不需要任何密钥”。",
+        "knowledge_point": "JWT 签名验证",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 5078,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

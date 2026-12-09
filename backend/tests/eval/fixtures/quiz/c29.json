@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c29",
+    "topic": "FastAPI 的依赖注入怎么用",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "backend"
+    ]
+  },
+  "output": {
+    "title": "FastAPI 依赖注入入门",
+    "summary": "本组题目围绕 FastAPI 依赖注入的基本用法、常见场景和注意事项展开，帮助初学者快速掌握 Depends 的使用方式。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 FastAPI 中，声明一个依赖项最常用的方式是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 Depends 函数包裹依赖函数"
+          },
+          {
+            "key": "B",
+            "text": "使用 @inject 装饰器"
+          },
+          {
+            "key": "C",
+            "text": "使用 require() 函数"
+          },
+          {
+            "key": "D",
+            "text": "使用 @autowired 装饰器"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "FastAPI 内置了 Depends，用来告诉框架“这个参数需要先调用某个函数获取值”。比如 def read_item(item_id: int, db=Depends(get_db))，FastAPI 会先执行 get_db()，再把结果传给 db。其他选项不是 FastAPI 的标准用法。",
+        "knowledge_point": "Depends 基本用法",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "下面哪个场景最适合使用 FastAPI 的依赖注入？",
+        "options": [
+          {
+            "key": "A",
+            "text": "在路由函数里直接写数据库连接代码"
+          },
+          {
+            "key": "B",
+            "text": "多个路由都需要获取当前登录用户信息"
+          },
+          {
+            "key": "C",
+            "text": "定义 Pydantic 模型字段类型"
+          },
+          {
+            "key": "D",
+            "text": "配置 Uvicorn 启动参数"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "依赖注入的核心价值是复用和分离关注点。如果多个路由都要获取当前用户，就可以写一个 get_current_user 依赖函数，然后在各个路由里用 Depends(get_current_user) 引用，避免重复代码。A 会导致代码重复且难维护；C 是数据校验；D 是服务器启动配置，都与依赖注入无关。",
+        "knowledge_point": "依赖注入适用场景",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "关于 FastAPI 依赖注入，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "依赖函数可以继续依赖其他依赖函数，形成依赖链"
+          },
+          {
+            "key": "B",
+            "text": "依赖项可以用于路径操作函数，也可以用于其他依赖项"
+          },
+          {
+            "key": "C",
+            "text": "使用 Depends 后，依赖函数的返回值会自动写入响应体"
+          },
+          {
+            "key": "D",
+            "text": "依赖函数可以接收请求参数，比如查询参数、路径参数"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "A 正确：依赖可以嵌套，比如 get_current_user 依赖 get_db。B 正确：Depends 既可以用在路由函数参数上，也可以用在另一个依赖函数的参数上。D 正确：依赖函数和普通路由函数一样，可以声明查询参数、路径参数等，FastAPI 会自动解析。C 错误：依赖函数的返回值是传给使用它的函数，不会自动变成响应内容。",
+        "knowledge_point": "依赖注入特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "在 FastAPI 中，使用 Depends 声明的依赖函数，每次请求都会重新执行一次。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "默认情况下，FastAPI 会在每次请求处理时执行依赖函数，所以像获取数据库会话、当前用户这类依赖，每次请求都会重新调用。如果希望同一请求内多次使用同一个依赖只执行一次，可以使用 use_cache=True（默认就是开启的），但跨请求不会缓存。",
+        "knowledge_point": "依赖执行时机与缓存",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4250,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

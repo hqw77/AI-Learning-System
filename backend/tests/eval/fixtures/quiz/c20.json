@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c20",
+    "topic": "MySQL 9 相比 8.0 的主要变化",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "MySQL 9 相比 8.0 的主要变化",
+    "summary": "本组题目围绕 MySQL 9 相比 8.0 的主要变化展开，涵盖版本类型、新特性、移除功能等核心知识点，帮助初学者快速了解升级要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "MySQL 9 的发布类型是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "长期支持版（LTS）"
+          },
+          {
+            "key": "B",
+            "text": "创新版（Innovation）"
+          },
+          {
+            "key": "C",
+            "text": "预览版（Preview）"
+          },
+          {
+            "key": "D",
+            "text": "测试版（Beta）"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "MySQL 9 是创新版（Innovation Release），不是长期支持版。创新版会快速引入新功能，但支持周期较短；长期支持版（如 8.0）则更稳定，支持时间更长。",
+        "knowledge_point": "MySQL 版本发布模型",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些是 MySQL 9 中新增或增强的特性？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "支持 JavaScript 存储程序"
+          },
+          {
+            "key": "B",
+            "text": "新增 VECTOR 数据类型"
+          },
+          {
+            "key": "C",
+            "text": "移除 mysql_native_password 认证插件"
+          },
+          {
+            "key": "D",
+            "text": "默认存储引擎改为 MyISAM"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "MySQL 9 新增了 JavaScript 存储程序（可以用 JavaScript 写存储过程等），并引入了 VECTOR 数据类型（用于存储向量，支持 AI 相关应用）。同时，mysql_native_password 认证插件被移除。默认存储引擎仍然是 InnoDB，不是 MyISAM。",
+        "knowledge_point": "MySQL 9 新特性与移除功能",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "MySQL 9 中仍然可以使用 mysql_native_password 认证插件。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。MySQL 9 移除了 mysql_native_password 认证插件，默认使用 caching_sha2_password。如果从旧版本升级，需要确保账户使用支持的认证插件。",
+        "knowledge_point": "MySQL 9 移除的功能",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2937,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

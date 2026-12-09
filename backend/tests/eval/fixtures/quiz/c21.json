@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c21",
+    "topic": "最近一年 React 官方推荐的状态管理方案",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "React 官方推荐的状态管理方案（近一年）",
+    "summary": "本题库围绕 React 官方近年来推荐的状态管理实践，涵盖内置 Hook、Context、状态提升以及外部状态库的选择原则，帮助初学者建立正确的状态管理认知。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 React 官方文档中，对于组件内部简单状态（如输入框的值），最推荐使用哪种方式管理？",
+        "options": [
+          {
+            "key": "A",
+            "text": "useState Hook"
+          },
+          {
+            "key": "B",
+            "text": "Redux Toolkit"
+          },
+          {
+            "key": "C",
+            "text": "MobX"
+          },
+          {
+            "key": "D",
+            "text": "全局变量"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "React 官方推荐优先使用内置的 useState Hook 来管理组件内部的简单状态。Redux、MobX 等外部库适合更复杂或跨组件的状态共享场景，而全局变量无法触发组件重新渲染，不推荐使用。",
+        "knowledge_point": "useState 基础",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "根据 React 官方文档，以下哪些场景适合考虑使用外部状态管理库（如 Redux Toolkit、Zustand 等）？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "多个组件需要共享同一份状态，且组件层级较深"
+          },
+          {
+            "key": "B",
+            "text": "状态更新逻辑复杂，需要集中管理和追踪"
+          },
+          {
+            "key": "C",
+            "text": "单个组件内部的计数器状态"
+          },
+          {
+            "key": "D",
+            "text": "需要将状态持久化到本地存储或服务端"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "React 官方指出，当状态需要跨组件共享、更新逻辑复杂、或需要持久化时，可以考虑引入外部状态管理库。而单个组件内部的简单状态（如计数器）用 useState 即可，不需要外部库。",
+        "knowledge_point": "状态管理库的适用场景",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "React 官方推荐在应用一开始就使用 Redux 来管理所有状态，即使是最简单的本地状态。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "React 官方并不推荐一开始就引入 Redux 管理所有状态。官方建议先使用内置的 useState、useReducer 和 Context 等方案，只有当应用规模变大、状态共享和更新逻辑变得复杂时，再考虑引入外部状态管理库。",
+        "knowledge_point": "状态管理选型原则",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4546,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

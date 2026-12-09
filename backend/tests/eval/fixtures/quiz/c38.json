@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c38",
+    "topic": "阅读下面这段材料，围绕前端性能优化出一套题：\n前端性能首先取决于加载阶段。关键渲染路径上的资源越少越好：把 CSS 内联到首屏、把非关键 JS 标记为 defer 或 async、用 preconnect 提前建立连接、用字体子集化减少字体体积。图片是现代页面体积的大头，应当使用 WebP 或 AVIF，配合 srcset 与 sizes 做响应式加载，首屏之外的图片使用 loading=lazy 延迟加载。构建层面，代码分割把不常用的路由与组件拆成独立 chunk，配合预取策略在空闲时加载。运行时性能关注长任务与布局抖动：避免在动画中使用会触发布局的属性，使用 transform 与 opacity 做合成动画；大量列表使用虚拟滚动；事件处理使用防抖节流降低频率。性能指标上，LCP 衡量最大内容渲染时间，CLS 衡量布局稳定性，INP 衡量交互响应，三者共同构成 Core Web Vitals。",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "long",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "前端性能优化入门",
+    "summary": "本套题围绕前端性能优化的核心要点展开，涵盖加载阶段优化、图片处理、构建策略、运行时性能以及核心性能指标，适合初学者巩固基础知识。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "以下哪种做法最有助于减少关键渲染路径上的阻塞资源？",
+        "options": [
+          {
+            "key": "A",
+            "text": "将首屏 CSS 内联到 HTML 中"
+          },
+          {
+            "key": "B",
+            "text": "把所有 JavaScript 放在 head 中同步加载"
+          },
+          {
+            "key": "C",
+            "text": "使用大量外部字体文件"
+          },
+          {
+            "key": "D",
+            "text": "首屏图片不使用懒加载"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "关键渲染路径上的资源越少，页面就能越快开始渲染。把首屏必需的 CSS 直接内联到 HTML 中，可以避免额外请求阻塞渲染。同步加载 JS 会阻塞解析，外部字体过多会增加请求，首屏图片懒加载反而可能延迟首屏内容显示。",
+        "knowledge_point": "关键渲染路径优化",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "关于图片优化，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "所有图片都应使用 loading=lazy 延迟加载"
+          },
+          {
+            "key": "B",
+            "text": "使用 WebP 或 AVIF 格式通常比 JPEG/PNG 体积更小"
+          },
+          {
+            "key": "C",
+            "text": "srcset 和 sizes 只能用于桌面端"
+          },
+          {
+            "key": "D",
+            "text": "字体子集化是为了减少图片体积"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "WebP 和 AVIF 是更现代的图片格式，通常能在保证质量的同时显著减小体积。首屏图片不应懒加载，否则可能延迟 LCP；srcset 和 sizes 是响应式图片技术，与设备无关；字体子集化是减少字体文件体积，不是图片。",
+        "knowledge_point": "图片优化",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪个指标用于衡量页面的布局稳定性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "LCP"
+          },
+          {
+            "key": "B",
+            "text": "INP"
+          },
+          {
+            "key": "C",
+            "text": "CLS"
+          },
+          {
+            "key": "D",
+            "text": "FCP"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "CLS（Cumulative Layout Shift）累积布局偏移，用来衡量页面加载过程中布局的稳定性。LCP 衡量最大内容渲染时间，INP 衡量交互响应，FCP 衡量首次内容绘制。三者中 LCP、CLS、INP 共同构成 Core Web Vitals。",
+        "knowledge_point": "Core Web Vitals",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些做法有助于提升运行时性能？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 transform 和 opacity 实现动画"
+          },
+          {
+            "key": "B",
+            "text": "对大量列表使用虚拟滚动"
+          },
+          {
+            "key": "C",
+            "text": "在动画中频繁修改 width 和 height"
+          },
+          {
+            "key": "D",
+            "text": "使用防抖和节流降低事件处理频率"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "transform 和 opacity 不会触发布局，适合做合成动画；虚拟滚动只渲染可视区域内的列表项，能大幅减少 DOM 数量；防抖节流可以降低高频事件的执行次数。频繁修改 width 和 height 会触发布局抖动，应避免。",
+        "knowledge_point": "运行时性能优化",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "代码分割可以将不常用的路由和组件拆分成独立的 chunk，从而减小初始加载体积。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "代码分割是构建层面的优化手段，它把不常用的代码拆成独立文件，让首屏只加载必要的部分，从而减小初始加载体积。配合预取策略，还可以在浏览器空闲时提前加载后续可能用到的 chunk。",
+        "knowledge_point": "代码分割与构建优化",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3718,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

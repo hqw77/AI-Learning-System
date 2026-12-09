@@ -1,0 +1,107 @@
+{
+  "case": {
+    "id": "c15",
+    "topic": "死锁的四个必要条件",
+    "count": 3,
+    "difficulty": "easy",
+    "tags": [
+      "concept",
+      "os"
+    ]
+  },
+  "output": {
+    "title": "死锁的四个必要条件",
+    "summary": "本组题目帮助初学者理解死锁的四个必要条件：互斥、占有并等待、不可剥夺、循环等待。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "死锁的四个必要条件中，哪一个是指资源一次只能被一个进程使用？",
+        "options": [
+          {
+            "key": "A",
+            "text": "互斥条件"
+          },
+          {
+            "key": "B",
+            "text": "占有并等待条件"
+          },
+          {
+            "key": "C",
+            "text": "不可剥夺条件"
+          },
+          {
+            "key": "D",
+            "text": "循环等待条件"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "互斥条件是指一个资源在同一时间只能被一个进程占用。如果多个进程可以同时使用同一个资源，就不会因为争抢这个资源而死锁。",
+        "knowledge_point": "互斥条件",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些属于死锁的四个必要条件？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "互斥条件"
+          },
+          {
+            "key": "B",
+            "text": "占有并等待条件"
+          },
+          {
+            "key": "C",
+            "text": "不可剥夺条件"
+          },
+          {
+            "key": "D",
+            "text": "循环等待条件"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "死锁的四个必要条件就是互斥、占有并等待、不可剥夺和循环等待。这四个条件同时成立时，系统才可能发生死锁；只要破坏其中任意一个条件，就能预防死锁。",
+        "knowledge_point": "死锁的四个必要条件",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "死锁的四个必要条件只要有一个不满足，死锁就不会发生。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "死锁的四个必要条件是“必须同时满足”才会发生死锁。因此，只要破坏其中任意一个条件，死锁就不可能发生。这也是预防死锁的基本思路。",
+        "knowledge_point": "死锁必要条件的性质",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 1843,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

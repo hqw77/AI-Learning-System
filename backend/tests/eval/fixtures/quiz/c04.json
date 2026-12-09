@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c04",
+    "topic": "事务的四种隔离级别与脏读幻读",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "事务的四种隔离级别与脏读幻读",
+    "summary": "本组题目围绕数据库事务的四种隔离级别（读未提交、读已提交、可重复读、串行化）以及脏读、不可重复读、幻读等并发问题展开，帮助初学者理解不同隔离级别如何解决或避免这些读现象。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "以下哪种隔离级别可以避免脏读，但允许不可重复读和幻读发生？",
+        "options": [
+          {
+            "key": "A",
+            "text": "读未提交（Read Uncommitted）"
+          },
+          {
+            "key": "B",
+            "text": "读已提交（Read Committed）"
+          },
+          {
+            "key": "C",
+            "text": "可重复读（Repeatable Read）"
+          },
+          {
+            "key": "D",
+            "text": "串行化（Serializable）"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "读已提交（Read Committed）保证一个事务只能读到另一个事务已经提交的数据，因此避免了脏读。但它不能保证同一事务内多次读取同一数据结果一致，所以可能出现不可重复读；同时，其他事务插入新数据并提交后，本事务再次查询可能看到新行，即幻读。读未提交会脏读；可重复读避免脏读和不可重复读（标准定义下幻读仍可能）；串行化避免所有问题。",
+        "knowledge_point": "隔离级别与脏读",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在“可重复读”（Repeatable Read）隔离级别下，一个事务第一次读取某行数据后，另一个事务修改了该行并提交，第一个事务再次读取该行时，通常会看到什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "看到另一个事务修改后的新值"
+          },
+          {
+            "key": "B",
+            "text": "看到另一个事务修改前的旧值"
+          },
+          {
+            "key": "C",
+            "text": "看到另一个事务未提交的值"
+          },
+          {
+            "key": "D",
+            "text": "读取失败并报错"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "可重复读（Repeatable Read）保证在同一个事务内，多次读取同一行数据的结果是一致的。因此，即使另一个事务修改并提交了该行，第一个事务再次读取时仍然看到自己第一次读取时的旧值（通过多版本并发控制实现）。这避免了不可重复读。",
+        "knowledge_point": "可重复读与不可重复读",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下关于“幻读”的描述，哪一项是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "幻读是指同一事务内两次读取同一行数据，结果不一致"
+          },
+          {
+            "key": "B",
+            "text": "幻读是指一个事务读取到了另一个事务未提交的数据"
+          },
+          {
+            "key": "C",
+            "text": "幻读是指一个事务按相同条件多次查询，由于其他事务插入或删除数据，导致结果集行数发生变化"
+          },
+          {
+            "key": "D",
+            "text": "幻读只在“读未提交”隔离级别下发生"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "幻读关注的是“结果集”的变化：同一个事务按相同条件多次查询，如果其他事务插入或删除了满足条件的行并提交，那么每次查询得到的行数可能不同，就像出现了幻觉。选项A描述的是不可重复读；选项B描述的是脏读；幻读在多个隔离级别下都可能发生，并非只在读未提交下。",
+        "knowledge_point": "幻读的定义",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些隔离级别可以避免“脏读”？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "读未提交（Read Uncommitted）"
+          },
+          {
+            "key": "B",
+            "text": "读已提交（Read Committed）"
+          },
+          {
+            "key": "C",
+            "text": "可重复读（Repeatable Read）"
+          },
+          {
+            "key": "D",
+            "text": "串行化（Serializable）"
+          }
+        ],
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "脏读是指读到了其他事务未提交的数据。读已提交、可重复读和串行化都要求只能读取已提交的数据，因此都能避免脏读。只有读未提交允许读取未提交的数据，所以不能避免脏读。",
+        "knowledge_point": "隔离级别与脏读",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在标准的 SQL 隔离级别定义中，“串行化”（Serializable）是最高隔离级别，可以避免脏读、不可重复读和幻读。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "串行化（Serializable）通过强制事务串行执行（或使用等价机制）来避免所有并发问题，包括脏读、不可重复读和幻读。它是标准中隔离级别最高的，但并发性能也最低。",
+        "knowledge_point": "串行化隔离级别",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4468,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}

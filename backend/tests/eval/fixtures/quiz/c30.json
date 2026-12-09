@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c30",
+    "topic": "Dockerfile 多阶段构建怎么写",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "infra"
+    ]
+  },
+  "output": {
+    "title": "Dockerfile 多阶段构建",
+    "summary": "本次题库围绕 Dockerfile 多阶段构建的核心概念、语法和最佳实践展开，帮助初学者掌握如何编写高效、精简的镜像构建文件。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 Dockerfile 多阶段构建中，用于标记构建阶段开始的关键字是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FROM ... AS <阶段名>"
+          },
+          {
+            "key": "B",
+            "text": "STAGE <阶段名>"
+          },
+          {
+            "key": "C",
+            "text": "BUILD <阶段名>"
+          },
+          {
+            "key": "D",
+            "text": "PHASE <阶段名>"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "多阶段构建通过在 FROM 指令后使用 AS 关键字为阶段命名，例如 FROM golang:1.20 AS builder。这样后续可以通过 --from=<阶段名> 引用该阶段的产物。",
+        "knowledge_point": "多阶段构建语法",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪个指令可以将前一个构建阶段中的文件复制到当前阶段？",
+        "options": [
+          {
+            "key": "A",
+            "text": "COPY --from=<阶段名> <源路径> <目标路径>"
+          },
+          {
+            "key": "B",
+            "text": "ADD --stage=<阶段名> <源路径> <目标路径>"
+          },
+          {
+            "key": "C",
+            "text": "COPY --stage=<阶段名> <源路径> <目标路径>"
+          },
+          {
+            "key": "D",
+            "text": "FROM --copy=<阶段名> <源路径> <目标路径>"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "COPY 指令配合 --from 参数可以从前面的构建阶段（或外部镜像）复制文件到当前阶段。例如 COPY --from=builder /app/main /app/main。",
+        "knowledge_point": "阶段间文件复制",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "关于 Dockerfile 多阶段构建，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "最终镜像只包含最后一个阶段的内容，除非显式复制其他阶段的文件"
+          },
+          {
+            "key": "B",
+            "text": "每个 FROM 指令都会开始一个新的构建阶段"
+          },
+          {
+            "key": "C",
+            "text": "多阶段构建可以显著减小最终镜像的体积"
+          },
+          {
+            "key": "D",
+            "text": "多阶段构建要求所有阶段必须基于同一个基础镜像"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "多阶段构建中，每个 FROM 开启一个新阶段，最终镜像默认只保留最后一个阶段的内容，因此可以只复制需要的产物，从而减小镜像体积。各阶段可以使用不同的基础镜像，没有强制要求相同。",
+        "knowledge_point": "多阶段构建原理与优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "在多阶段构建中，可以使用 --from=0 来引用第一个构建阶段。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "除了使用阶段名，还可以用数字索引引用阶段，索引从 0 开始，--from=0 表示第一个 FROM 阶段。但为了可读性，推荐使用 AS 命名阶段。",
+        "knowledge_point": "阶段引用方式",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 5516,
+  "recorded_at": "2026-12-10T05:17:56",
+  "model": "deepseek-chat"
+}
