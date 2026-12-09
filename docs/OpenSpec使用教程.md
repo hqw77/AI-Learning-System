@@ -1,129 +1,208 @@
-# OpenSpec 使用教程（超简单版）
+# OpenSpec 使用教程（DeepSeek Harness 版）
 
-> 用 OpenSpec 给「AI 闯关学习系统」项目扩展功能，傻子都能懂的 3 步教程。
-
----
-
-## OpenSpec 是什么？（一句话）
-
-OpenSpec 是一个帮你和 AI **先商量好要做什么，再动手写代码** 的工具。它会自动生成需求文档、设计方案和任务清单，让 AI 编码更靠谱。
+> 在 DeepSeek Harness（DSH）里用 OpenSpec 给「AI 闯关学习系统」做需求驱动的开发。
+> 重点：**DSH 没有 `/opsx:*` 斜杠命令**，你是用自然语言 + 技能名驱动，CLI 负责校验与归档。
 
 ---
 
-## 第一步：安装和初始化
+## 一、一句话理解
 
-### 1. 安装 OpenSpec（全局安装一次就行）
-
-```bash
-npm install -g @fission-ai/openspec@latest
-```
-
-### 2. 在项目里初始化
-
-```bash
-cd /path/to/ai-learn
-openspec init --tools github-copilot
-```
-
-> 运行后会提示你选择配置，**一路回车选默认就行**。
->
-> `--tools github-copilot` 表示你用的是 VS Code 里的 GitHub Copilot。如果你还用 Cursor 可以写 `--tools github-copilot,cursor`。
-
-初始化完成后，项目里会多出一个 `openspec/` 文件夹：
+OpenSpec = 先和你把「要做什么」写成规格，再让 AI 按规格写代码。
 
 ```
-openspec/
-├── specs/          ← 存放系统现有行为的规格说明
-├── changes/        ← 存放每次要改的需求（一个功能一个文件夹）
-└── config.yaml     ← 配置文件
+openspec/specs/            系统今天的行为（正式文档）
+openspec/changes/<名字>/   一次待做的改动（提案 → 规格 → 设计 → 任务）
+```
+
+代码写完、验证通过后归档，改动才会合进 `specs/`。
+
+---
+
+## 二、本仓库现状（已初始化，不用再装）
+
+| 项 | 状态 |
+| --- | --- |
+| CLI | `@fission-ai/openspec` **2.3.0**，全局已安装 |
+| 初始化 | `openspec init --tools dsh --scope project` 已执行 |
+| DSH 技能 | `.agents/skills/` 下 **6 个**：`openspec`、`openspec-propose`、`openspec-apply-change`、`openspec-archive-change`、`openspec-explore`、`openspec-sync-specs` |
+| 配置 | `openspec/config.yaml`（schema: spec-driven） |
+| 已有能力 | `knowledge-base-documents`、`knowledge-base-quiz-generation`（旧格式，见文末说明） |
+
+如果你换了一台机器，重新装上只要两条命令：
+
+```powershell
+npm install -g @fission-ai/openspec
+cd D:\github_repository\AI-learning-system
+openspec init --tools dsh --scope project
+```
+
+> ⚠️ 注意：`init` 迁移到 v2 时会**删除** `.github/prompts/opsx-*.md` 和 `.github/skills/openspec-*`。如果你还要在 VS Code Copilot 里用旧命令，先把这 8 个文件备份出来。
+
+---
+
+## 三、在 DSH 里怎么「发命令」
+
+没有斜杠命令，三种说法都能触发，效果一样：
+
+| 你说 | 会发生什么 |
+| --- | --- |
+| 「用 `openspec-propose` 帮我加一个错题本功能」 | 直接调用对应技能 |
+| 「openspec propose 错题本功能」 | `openspec` 技能负责路由到 propose |
+| 「我想加个错题本，先出方案」 | 我自己按 OpenSpec 规则选 propose |
+
+一句话建议：**提需求时把名字带上**（propose / apply / archive），最不容易走偏。
+
+---
+
+## 四、三步流程（在 DSH 里的实际操作）
+
+### 第 1 步：propose（出方案）
+
+你说：
+
+> 用 openspec-propose 做「错题本」：记录答错的题目，支持复习和移除。
+
+我会做这些事（你只需要审文件）：
+
+```powershell
+openspec new change "add-wrong-answer-book"        # 建变更目录
+openspec instructions proposal --change "..." --json   # 按 schema 取模板
+openspec status --change "..." --json                   # 看产物依赖顺序
+openspec instructions specs --change "..." --json
+openspec instructions design --change "..." --json
+openspec instructions tasks --change "..." --json
+```
+
+产出：
+
+```
+openspec/changes/add-wrong-answer-book/
+├── .openspec.yaml
+├── proposal.md                    为什么做、做什么、涉及哪些能力
+├── specs/wrong-answer-book/spec.md 需求 + WHEN/THEN 场景（新格式必须有 Purpose）
+├── design.md                      技术决策、风险、迁移与回滚
+└── tasks.md                       带 checkbox 的任务清单
+```
+
+你可以直接改这些 md，改完说「继续」。
+
+### 第 2 步：apply（按任务写代码）
+
+你说：
+
+> apply 这个变更
+
+我会：
+
+1. 读 `tasks.md`，按顺序实现；
+2. 每完成一条就把 `- [ ]` 改成 `- [x]`；
+3. 跑对应的验证命令（测试、接口、构建）；
+4. 遇到与规格冲突的地方**停下来问你**，不擅自改需求。
+
+### 第 3 步：archive（归档）
+
+你说：
+
+> archive 这个变更
+
+```powershell
+openspec archive add-wrong-answer-book
+```
+
+归档会把 delta 规格合进 `openspec/specs/`，并把变更目录移到 `changes/archive/`。
+
+---
+
+## 五、真实案例：本仓库刚做完的一次
+
+变更：`add-eval-repeated-runs`（评测支持重复运行与基线对比）
+
+| 步骤 | 结果 |
+| --- | --- |
+| `openspec new change` | 建目录，proposal 就绪 |
+| 写 `proposal.md` | 22 行：Why / What Changes / 新增能力 `quiz-evaluation` / Impact |
+| 写 `specs/quiz-evaluation/spec.md` | 42 行：6 条需求 + 11 个 WHEN/THEN 场景 |
+| 写 `design.md` | 73 行：D1 存档分组、D3 flaky 三分、D4 阈值对比、风险与回滚 |
+| 写 `tasks.md` | 13 个任务，每条都带验证方式 |
+| 校验 | `openspec validate add-eval-repeated-runs --strict` → **valid** |
+
+可复制的检查命令：
+
+```powershell
+openspec status --change "add-eval-repeated-runs"
+openspec validate add-eval-repeated-runs --strict
+openspec show add-eval-repeated-runs
 ```
 
 ---
 
-## 第二步：提出一个新功能（核心操作！）
+## 六、CLI 速查（在 DSH 终端里跑）
 
-在 VS Code 的 Copilot Chat 中，输入：
+| 命令 | 用途 |
+| --- | --- |
+| `openspec list` | 列出进行中的变更 |
+| `openspec list --specs` | 列出已有能力 |
+| `openspec show <变更名>` | 看某个变更/规格的详情 |
+| `openspec validate <变更名> --strict` | 校验格式（建议每次都加 `--strict`） |
+| `openspec status --change <变更名>` | 看 4 个产物完成进度 |
+| `openspec view` | 交互式看板 |
+| `openspec archive <变更名>` | 归档并合并 spec |
+| `openspec doctor` | 检查 OpenSpec 根健康度 |
 
-```
-/opsx:propose 增加用户学习数据统计看板
-```
-
-> 💡 `/opsx:propose` 后面跟你想做的功能描述，用中文就行。
-
-**AI 会自动帮你生成一整套文档：**
-
-```
-openspec/changes/增加用户学习数据统计看板/
-├── proposal.md     ← 为什么做、做什么（需求提案）
-├── specs/          ← 具体的需求规格
-├── design.md       ← 怎么做（技术设计）
-└── tasks.md        ← 任务清单（带 checkbox）
-```
-
-你可以检查这些文件，觉得不对就直接修改，改完再继续。
+> PowerShell 下这些命令会把进度信息写到 stderr，看起来像红色报错，**其实是正常输出**，看最后一行结论即可。
 
 ---
 
-## 第三步：让 AI 干活 + 归档
+## 七、和网上旧教程的对照
 
-### 3a. 让 AI 按任务清单写代码
-
-```
-/opsx:apply
-```
-
-AI 会按照 `tasks.md` 里的任务一个一个完成。
-
-### 3b. 完成后归档
-
-```
-/opsx:archive
-```
-
-归档后，这次改动的规格会合并进 `openspec/specs/`，成为项目的正式文档。
+| 旧教程（Copilot / Claude Code） | DSH 里的做法 |
+| --- | --- |
+| `/opsx:propose 需求` | 「用 openspec-propose 做：需求」 |
+| `/opsx:apply` | 「apply 这个变更」 |
+| `/opsx:archive` | 「archive 这个变更」 |
+| `.github/prompts/opsx-*.md` | `.agents/skills/openspec-*/SKILL.md` |
+| 斜杠命令补全 | 技能目录（DSH 自动加载） |
 
 ---
 
-## 完整流程总结
+## 八、常见问题
 
-```
-/opsx:propose "你想做的功能"   →   检查生成的文档   →   /opsx:apply   →   /opsx:archive
-         提需求                    人工确认              AI 编码           归档
+**1. `openspec validate --all` 报错说缺 Purpose？**
+仓库里 2 个旧规格是 2026 年旧格式（没有 `## Purpose` / `## Requirements`），`--all` 会一直红。校验单个变更即可：`openspec validate <变更名> --strict`。要修旧规格是另一件事，别混进新变更。
+
+**2. 技能列表里没有 openspec？**
+确认 `.agents/skills/` 存在，且当前会话是新的（技能在会话启动时加载）。
+
+**3. 想多几个工作流（new/continue/ff/verify/onboard/bulk-archive）？**
+
+```powershell
+openspec config profile
 ```
 
-**就这 3 个命令，循环用就行了。**
+**4. 想去掉遥测提示？**
+
+```powershell
+$env:OPENSPEC_TELEMETRY = "0"
+```
+
+**5. 变更目录要不要提交 git？**
+建议实现完成后和代码一起提交；只想留痕也可以先单独提交 `openspec/changes/<名字>/`。
+
+**6. 能不能跳过写规格？**
+纯重构/文档类改动可以在 `.openspec.yaml` 里设 `skip_specs: true`，`openspec validate` 会放行。但涉及行为变化的功能，必须有 spec。
 
 ---
 
-## 实战举例
+## 九、推荐的日常节奏
 
-以下是本项目可以用 OpenSpec 扩展的功能示例：
-
-| 功能 | 命令 |
-|------|------|
-| 增加排行榜 | `/opsx:propose 增加用户答题排行榜功能` |
-| 支持视频输入 | `/opsx:propose 支持用户输入视频链接自动生成题目` |
-| 错题本 | `/opsx:propose 增加错题本功能，记录用户答错的题目` |
-| 学习提醒 | `/opsx:propose 增加每日学习提醒推送功能` |
-| 多人对战 | `/opsx:propose 增加好友PK答题对战模式` |
-
----
-
-## 常用 CLI 命令速查
-
-```bash
-openspec list              # 查看当前进行中的功能
-openspec show <功能名>      # 查看某个功能的详情
-openspec validate <功能名>  # 检查规格格式是否正确
-openspec view              # 打开交互式看板
-openspec update            # 更新 OpenSpec 到最新配置
+```
+想清楚（explore，可选）
+   ↓
+propose：我写 4 个文件 → 你审 → 改到你满意
+   ↓
+apply：按 tasks.md 实现，边做边勾选，边跑验证
+   ↓
+archive：合并 spec，变更移入 archive
 ```
 
----
-
-## 注意事项
-
-1. **Node.js 版本要求 ≥ 20.19.0**，运行 `node -v` 检查
-2. 生成的文档不满意可以随时手动改，改完再 `/opsx:apply`
-3. 推荐用高推理能力的模型（如 Claude Opus、GPT-5 系列）效果更好
-4. 每次开始新功能前，建议清理一下聊天上下文，保持 AI 的注意力集中
+**一个任务只走一套流程**：需求与规格用 OpenSpec；实现纪律（TDD、根因调试）交给 Superpowers 或你自己，两者不要同时开 plan。
