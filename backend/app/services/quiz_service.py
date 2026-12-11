@@ -225,12 +225,19 @@ async def _run_quiz_task(
         )
 
 
-async def get_quiz_task_status(task_id: str) -> QuizTaskStatusResponse:
-    """按 task_id 查状态; 未校验归属--知道 task_id 就能读别人结果(已知限制). """
+async def get_quiz_task_status(
+    task_id: str, user_id: Optional[int] = None
+) -> Optional[QuizTaskStatusResponse]:
+    """按 task_id 查状态; 任务属于某用户时只允许本人读取, 他人一律当作不存在."""
 
     row = await task_repository.get_task(task_id)
     if row is None:
-        raise QuizGenerationError("任务不存在")
+        return None
+
+    # 不区分「不存在」与「无权访问」, 避免用 task_id 枚举别人的任务
+    owner = row.get("user_id")
+    if owner is not None and owner != user_id:
+        return None
 
     result = None
     # 只有状态为 completed 且存在结果时, 才反序列化成 Pydantic 模型返回给前端

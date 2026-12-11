@@ -37,7 +37,12 @@ async def quiz_generate_async(
 
 
 @router.get("/task/{task_id}", response_model=ApiResponse)
-async def quiz_task_status(task_id: str):
-    """轮询任务状态: 纯读库, 不触发任务也不改状态, 前端重试无副作用."""
-    result = await get_quiz_task_status(task_id)
+async def quiz_task_status(
+    task_id: str,
+    user_id: Optional[int] = Depends(get_optional_user),
+):
+    """轮询任务状态: 纯读库不改状态; 只允许创建者本人读取, 他人按不存在处理."""
+    result = await get_quiz_task_status(task_id, user_id=user_id)
+    if result is None:
+        return ApiResponse.error(code=4004, message="任务不存在")
     return ApiResponse.success(data=result.model_dump())

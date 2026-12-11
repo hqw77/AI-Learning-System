@@ -320,15 +320,10 @@ class TestReportWithOptionalAuth:
             new_callable=AsyncMock,
             return_value=mock_output,
         ), patch(
-            "app.services.report_service.quiz_repository.save_answer_record",
+            "app.services.report_service.quiz_repository.save_report_bundle",
             new_callable=AsyncMock,
-        ) as mock_save_ar, patch(
-            "app.services.report_service.quiz_repository.save_report",
-            new_callable=AsyncMock,
-        ) as mock_save_rp, patch(
-            "app.services.report_service.user_repository.add_user_xp",
-            new_callable=AsyncMock,
-        ) as mock_add_xp:
+            return_value=True,
+        ) as mock_bundle:
             transport = ASGITransport(app=app)
             async with AsyncClient(transport=transport, base_url="http://test") as client:
                 resp = await client.post(
@@ -337,7 +332,9 @@ class TestReportWithOptionalAuth:
                     headers=auth_header,
                 )
             assert resp.status_code == 200
-            mock_save_ar.assert_called_once()
-            mock_save_rp.assert_called_once()
+            mock_bundle.assert_called_once()
+            kwargs = mock_bundle.call_args.kwargs
             # XP = 10 + correct_count * 2 = 10 + 4 * 2 = 18
-            mock_add_xp.assert_called_once_with(1, 18)
+            assert kwargs["xp_gain"] == 18
+            assert kwargs["user_id"] == 1
+            assert kwargs["quiz_id"] == sample_report_request["quiz_id"]

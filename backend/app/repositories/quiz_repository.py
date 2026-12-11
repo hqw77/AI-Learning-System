@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Optional
 
+import aiomysql
 import structlog
 
 from app.core.db import get_mysql_pool
@@ -84,6 +85,72 @@ async def save_report(
                     json.dumps(report_json, ensure_ascii=False),
                 ),
             )
+
+
+async def save_report_bundle(
+    *,
+    user_id: int,
+    quiz_id: str,
+    records_json: list,
+    total_questions: int,
+    correct_count: int,
+    accuracy: float,
+    report_json: dict,
+    xp_gain: int,
+) -> bool:
+    """一个事务内写完 答题记录 + 报告 + 经验值, 返回是否为首次结算.
+
+    幂等: 两个 INSERT 走 ON DUPLICATE KEY UPDATE, 重复提交只覆盖不报错;
+    只有 reports 里原本不存在这条记录时才加 XP, 所以重复点「生成报告」不会白送经验值.
+    """
+    pool = get_mysql_pool()
+    if pool is None:
+        return False
+
+    async with pool.acquire() as conn:
+        await conn.begin()
+        try:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                await cur.execute(
+                    "SELECT id FROM reports WHERE quiz_id = %s FOR UPDATE", (quiz_id,)
+                )
+                settled_before = await cur.fetchone() is not None
+
+                await cur.execute(
+                    "INSERT INTO answer_records "
+                    "(quiz_id, user_id, records_json, total_questions, correct_count, accuracy) "
+                    "VALUES (%s, %s, %s, %s, %s, %s) "
+                    "ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), "
+                    "records_json = VALUES(records_json), "
+                    "total_questions = VALUES(total_questions), "
+                    "correct_count = VALUES(correct_count), "
+                    "accuracy = VALUES(accuracy)",
+                    (
+                        quiz_id,
+                        user_id,
+                        json.dumps(records_json, ensure_ascii=False),
+                        total_questions,
+                        correct_count,
+                        accuracy,
+                    ),
+                )
+                await cur.execute(
+                    "INSERT INTO reports (quiz_id, user_id, report_json) VALUES (%s, %s, %s) "
+                    "ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), "
+                    "report_json = VALUES(report_json)",
+                    (quiz_id, user_id, json.dumps(report_json, ensure_ascii=False)),
+                )
+
+                if not settled_before:
+                    await cur.execute(
+                        "UPDATE users SET total_xp = total_xp + %s WHERE id = %s",
+                        (xp_gain, user_id),
+                    )
+            await conn.commit()
+            return not settled_before
+        except Exception:
+            await conn.rollback()
+            raise
 
 
 async def get_user_quiz_count(user_id: int) -> int:

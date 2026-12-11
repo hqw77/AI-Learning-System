@@ -8,7 +8,7 @@ from app.core.exceptions import ReportGenerationError
 from app.llm.report_chain import generate_report
 from app.models.report import ReportGenerateRequest, ReportGenerateResponse
 from app.services.scoring_service import compute_score_summary
-from app.repositories import quiz_repository, user_repository
+from app.repositories import quiz_repository
 
 logger = structlog.get_logger()
 
@@ -36,24 +36,23 @@ async def handle_report_generate(
 
     # 游客也能看报告, 只是不落库: 没历史, 也不加 XP
     if user_id is not None:
+        xp_gain = 10 + score_summary["correct"] * 2
         try:
-            # 三步写库没有事务: 中途失败会留下半套数据(有答题记录没报告), 取舍是保报告可用
-            await quiz_repository.save_answer_record(
-                quiz_id=req.quiz_id,
+            # 一个事务写三张表; 重复提交只覆盖, 不会重复加 XP
+            settled = await quiz_repository.save_report_bundle(
                 user_id=user_id,
+                quiz_id=req.quiz_id,
                 records_json=[r.model_dump() for r in req.answer_records],
                 total_questions=score_summary["total"],
                 correct_count=score_summary["correct"],
                 accuracy=score_summary["accuracy"],
-            )
-            await quiz_repository.save_report(
-                quiz_id=req.quiz_id,
-                user_id=user_id,
                 report_json=report_output.model_dump(),
+                xp_gain=xp_gain,
             )
-            xp_gain = 10 + score_summary["correct"] * 2
-            await user_repository.add_user_xp(user_id, xp_gain)
+            if not settled:
+                logger.info("report_already_settled", quiz_id=req.quiz_id, user_id=user_id)
         except Exception as e:
+            # 落库失败不影响用户看报告; 事务保证不会留下半套数据
             logger.error("report_persist_failed", error=str(e))
 
     return ReportGenerateResponse(

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Optional
 
+import aiomysql
 import structlog
 
 from app.core.db import get_mysql_pool
@@ -61,7 +62,7 @@ async def get_task(task_id: str) -> Optional[dict]:
     async with pool.acquire() as conn:
         async with conn.cursor(aiomysql.DictCursor) as cur:
             await cur.execute(
-                "SELECT task_id, status, result_json, error_message FROM quiz_tasks WHERE task_id = %s",
+                "SELECT task_id, user_id, status, result_json, error_message FROM quiz_tasks WHERE task_id = %s",
                 (task_id,),
             )
             row = await cur.fetchone()
@@ -69,8 +70,3 @@ async def get_task(task_id: str) -> Optional[dict]:
                 if isinstance(row["result_json"], str):
                     row["result_json"] = json.loads(row["result_json"])
             return row
-
-
-# 这行 import 本该在文件顶部: 第 67 行已经用了 aiomysql.DictCursor, 之所以没炸,
-# 是因为模块导入发生在函数调用之前; 本次只改注释不动代码, 建议后续把它移上去
-import aiomysql
