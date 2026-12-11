@@ -1,0 +1,107 @@
+{
+  "case": {
+    "id": "c15",
+    "topic": "死锁的四个必要条件",
+    "count": 3,
+    "difficulty": "easy",
+    "tags": [
+      "concept",
+      "os"
+    ]
+  },
+  "output": {
+    "title": "死锁的四个必要条件",
+    "summary": "本次题库围绕死锁的四个必要条件展开，帮助初学者理解死锁产生的原因和条件。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "死锁的四个必要条件中，哪一个是指一个进程已经占有了至少一个资源，同时又申请其他资源，而该资源已被其他进程占有？",
+        "options": [
+          {
+            "key": "A",
+            "text": "互斥条件"
+          },
+          {
+            "key": "B",
+            "text": "请求与保持条件"
+          },
+          {
+            "key": "C",
+            "text": "不可剥夺条件"
+          },
+          {
+            "key": "D",
+            "text": "循环等待条件"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "请求与保持条件（也叫占有并等待）是指进程已经占有了至少一个资源，但又提出了新的资源请求，而该资源已被其他进程占有，此时请求进程阻塞，但又对自己已获得的资源保持不放。",
+        "knowledge_point": "死锁的四个必要条件",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些属于死锁的四个必要条件？",
+        "options": [
+          {
+            "key": "A",
+            "text": "互斥条件"
+          },
+          {
+            "key": "B",
+            "text": "请求与保持条件"
+          },
+          {
+            "key": "C",
+            "text": "不可剥夺条件"
+          },
+          {
+            "key": "D",
+            "text": "循环等待条件"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "死锁的四个必要条件分别是：互斥条件、请求与保持条件、不可剥夺条件和循环等待条件。这四个条件同时满足时，才可能发生死锁。",
+        "knowledge_point": "死锁的四个必要条件",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "死锁的四个必要条件是互斥条件、请求与保持条件、不可剥夺条件和循环等待条件。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "死锁的四个必要条件确实是互斥条件、请求与保持条件、不可剥夺条件和循环等待条件。这四个条件同时成立时，系统才可能发生死锁。",
+        "knowledge_point": "死锁的四个必要条件",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 1875,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

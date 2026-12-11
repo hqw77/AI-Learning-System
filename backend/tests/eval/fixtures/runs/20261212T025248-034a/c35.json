@@ -1,0 +1,167 @@
+{
+  "case": {
+    "id": "c35",
+    "topic": "RAG",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "short",
+      "ai"
+    ]
+  },
+  "output": {
+    "title": "RAG（检索增强生成）入门",
+    "summary": "本组题目围绕 RAG 的基本概念、工作流程、关键组件和常见应用场景展开，帮助初学者快速理解检索增强生成的核心思想。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "RAG 的全称是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Retrieval-Augmented Generation"
+          },
+          {
+            "key": "B",
+            "text": "Random-Access Generation"
+          },
+          {
+            "key": "C",
+            "text": "Recursive Attention Graph"
+          },
+          {
+            "key": "D",
+            "text": "Reinforced Answer Generation"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RAG 是 Retrieval-Augmented Generation 的缩写，中文常译为“检索增强生成”。它的核心思路是：在让大模型回答问题之前，先从外部知识库中检索出相关内容，再把这些内容交给模型参考，从而生成更准确、更有依据的答案。",
+        "knowledge_point": "RAG 基本概念",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 RAG 的典型流程中，检索器（Retriever）的主要作用是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "根据用户问题从知识库中找出相关文档片段"
+          },
+          {
+            "key": "B",
+            "text": "把用户问题翻译成多种语言"
+          },
+          {
+            "key": "C",
+            "text": "直接生成最终答案，不需要大模型参与"
+          },
+          {
+            "key": "D",
+            "text": "训练一个新的神经网络模型"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "检索器负责“找资料”。它会把用户的问题转换成查询，然后在知识库（比如文档向量库）中搜索最相关的片段。找到这些片段后，再交给生成器（通常是大语言模型）来组织答案。所以检索器不负责直接生成答案，也不负责翻译或训练模型。",
+        "knowledge_point": "RAG 工作流程",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪一项最可能是 RAG 相比“只用大模型直接回答”的优势？",
+        "options": [
+          {
+            "key": "A",
+            "text": "可以减少模型编造事实的情况，让答案更有依据"
+          },
+          {
+            "key": "B",
+            "text": "可以让模型完全不需要任何训练数据"
+          },
+          {
+            "key": "C",
+            "text": "可以保证模型永远不会出错"
+          },
+          {
+            "key": "D",
+            "text": "可以让模型运行速度不受任何因素影响"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RAG 通过引入外部知识库中的真实资料，让模型在回答时有“参考书”可查，因此能降低胡编乱造（幻觉）的概率，答案也更容易追溯来源。但它并不能保证百分百正确，也不能让模型完全不需要训练数据，更不会让速度不受任何因素影响。",
+        "knowledge_point": "RAG 的优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些属于 RAG 系统常见的组成部分？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "文档切分（Chunking）"
+          },
+          {
+            "key": "B",
+            "text": "向量化/嵌入模型（Embedding Model）"
+          },
+          {
+            "key": "C",
+            "text": "向量数据库（Vector Database）"
+          },
+          {
+            "key": "D",
+            "text": "生成答案的大语言模型（LLM）"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "一个典型的 RAG 系统通常包括：先把文档切分成小块（Chunking），再用嵌入模型把文本变成向量，存进向量数据库；用户提问时，检索出相关片段，最后交给大语言模型生成答案。这四个选项都是 RAG 中常见的环节或组件。",
+        "knowledge_point": "RAG 系统组成",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "RAG 中的“检索”环节只能检索文本，不能检索图片或其他类型的数据。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "这个说法是错误的。虽然很多入门示例以文本检索为主，但 RAG 的检索对象并不限于文本。实际应用中也可以检索图片、表格、音频等多媒体内容，只要能把它们转换成可检索的形式（比如向量）即可。所以“只能检索文本”过于绝对。",
+        "knowledge_point": "RAG 检索范围",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4015,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

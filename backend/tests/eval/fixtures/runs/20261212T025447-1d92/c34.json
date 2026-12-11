@@ -1,0 +1,167 @@
+{
+  "case": {
+    "id": "c34",
+    "topic": "事务",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "short",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "数据库事务基础",
+    "summary": "本次题库围绕数据库事务的核心概念展开，包括事务的定义、ACID特性、并发问题及隔离级别，适合初学者巩固基础知识。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "数据库事务的英文缩写是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Transaction"
+          },
+          {
+            "key": "B",
+            "text": "Transmission"
+          },
+          {
+            "key": "C",
+            "text": "Transfer"
+          },
+          {
+            "key": "D",
+            "text": "Transform"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "事务的英文是 Transaction，通常缩写为 TX 或 Txn。它代表一组不可分割的数据库操作。",
+        "knowledge_point": "事务定义",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪个不是事务的 ACID 特性之一？",
+        "options": [
+          {
+            "key": "A",
+            "text": "原子性（Atomicity）"
+          },
+          {
+            "key": "B",
+            "text": "一致性（Consistency）"
+          },
+          {
+            "key": "C",
+            "text": "隔离性（Isolation）"
+          },
+          {
+            "key": "D",
+            "text": "可扩展性（Scalability）"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "ACID 代表原子性、一致性、隔离性和持久性（Durability）。可扩展性不是事务的特性。",
+        "knowledge_point": "ACID特性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "当一个事务读取了另一个未提交事务修改的数据，这种现象称为什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "脏读（Dirty Read）"
+          },
+          {
+            "key": "B",
+            "text": "不可重复读（Non-repeatable Read）"
+          },
+          {
+            "key": "C",
+            "text": "幻读（Phantom Read）"
+          },
+          {
+            "key": "D",
+            "text": "丢失更新（Lost Update）"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "脏读是指一个事务读取了另一个事务尚未提交的数据。如果那个事务回滚，读到的数据就是无效的。",
+        "knowledge_point": "并发问题",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些属于事务的 ACID 特性？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "原子性（Atomicity）"
+          },
+          {
+            "key": "B",
+            "text": "一致性（Consistency）"
+          },
+          {
+            "key": "C",
+            "text": "隔离性（Isolation）"
+          },
+          {
+            "key": "D",
+            "text": "持久性（Durability）"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "ACID 是事务的四个基本特性：原子性、一致性、隔离性和持久性。它们共同保证事务的可靠执行。",
+        "knowledge_point": "ACID特性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "事务的隔离性可以完全避免所有并发问题。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "隔离性有不同的级别，不同级别能避免的并发问题不同。例如，读未提交级别无法避免脏读，而可串行化级别虽然能避免所有问题，但性能开销大。因此隔离性并不能完全避免所有并发问题，需要根据场景权衡。",
+        "knowledge_point": "隔离级别",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3078,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

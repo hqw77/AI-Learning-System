@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c38",
+    "topic": "阅读下面这段材料，围绕前端性能优化出一套题：\n前端性能首先取决于加载阶段。关键渲染路径上的资源越少越好：把 CSS 内联到首屏、把非关键 JS 标记为 defer 或 async、用 preconnect 提前建立连接、用字体子集化减少字体体积。图片是现代页面体积的大头，应当使用 WebP 或 AVIF，配合 srcset 与 sizes 做响应式加载，首屏之外的图片使用 loading=lazy 延迟加载。构建层面，代码分割把不常用的路由与组件拆成独立 chunk，配合预取策略在空闲时加载。运行时性能关注长任务与布局抖动：避免在动画中使用会触发布局的属性，使用 transform 与 opacity 做合成动画；大量列表使用虚拟滚动；事件处理使用防抖节流降低频率。性能指标上，LCP 衡量最大内容渲染时间，CLS 衡量布局稳定性，INP 衡量交互响应，三者共同构成 Core Web Vitals。",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "long",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "前端性能优化入门",
+    "summary": "围绕加载阶段、图片优化、构建策略、运行时性能与核心指标，帮助初学者掌握前端性能优化的关键做法。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "关于关键渲染路径上的资源处理，下列做法最符合材料建议的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "把所有 CSS 和 JS 都内联到 HTML 中，减少请求数"
+          },
+          {
+            "key": "B",
+            "text": "把首屏 CSS 内联，非关键 JS 使用 defer 或 async"
+          },
+          {
+            "key": "C",
+            "text": "把所有 JS 都放在 head 中同步加载，确保尽早执行"
+          },
+          {
+            "key": "D",
+            "text": "使用 preconnect 代替所有资源加载"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "材料指出关键渲染路径上的资源越少越好：首屏 CSS 可以内联，非关键 JS 用 defer 或 async 避免阻塞渲染。把所有资源都内联或同步加载反而可能拖慢首屏。preconnect 只是提前建立连接，不能代替资源加载。",
+        "knowledge_point": "关键渲染路径",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "图片是现代页面体积的大头。下列哪组做法最符合材料中的图片优化建议？",
+        "options": [
+          {
+            "key": "A",
+            "text": "统一使用 PNG，并给所有图片加上 loading=lazy"
+          },
+          {
+            "key": "B",
+            "text": "使用 WebP 或 AVIF，配合 srcset 与 sizes 做响应式加载，首屏外图片延迟加载"
+          },
+          {
+            "key": "C",
+            "text": "只使用一张超大高清图，保证所有屏幕都清晰"
+          },
+          {
+            "key": "D",
+            "text": "用 CSS 背景图替代所有 img 标签，避免加载问题"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "材料建议图片使用 WebP 或 AVIF 减小体积，配合 srcset 与 sizes 根据屏幕选择合适尺寸，首屏之外的图片用 loading=lazy 延迟加载。统一 PNG 或一张超大图都会增加体积，CSS 背景图也不是万能替代方案。",
+        "knowledge_point": "图片优化",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "关于运行时性能，下列哪种动画实现方式更符合材料建议？",
+        "options": [
+          {
+            "key": "A",
+            "text": "动画中频繁修改 width、height、top、left 等会触发布局的属性"
+          },
+          {
+            "key": "B",
+            "text": "使用 transform 与 opacity 做合成动画，避免触发布局"
+          },
+          {
+            "key": "C",
+            "text": "所有列表都一次性渲染全部 DOM，保证滚动流畅"
+          },
+          {
+            "key": "D",
+            "text": "事件处理不加防抖节流，确保响应及时"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "材料指出运行时性能要关注长任务与布局抖动：避免在动画中使用会触发布局的属性，使用 transform 与 opacity 做合成动画；大量列表使用虚拟滚动；事件处理使用防抖节流降低频率。因此 B 正确。",
+        "knowledge_point": "运行时性能与动画",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "根据材料，下列哪些属于 Core Web Vitals 的指标？",
+        "options": [
+          {
+            "key": "A",
+            "text": "LCP，衡量最大内容渲染时间"
+          },
+          {
+            "key": "B",
+            "text": "CLS，衡量布局稳定性"
+          },
+          {
+            "key": "C",
+            "text": "INP，衡量交互响应"
+          },
+          {
+            "key": "D",
+            "text": "FPS，衡量每秒帧数"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "材料明确提到 LCP 衡量最大内容渲染时间，CLS 衡量布局稳定性，INP 衡量交互响应，三者共同构成 Core Web Vitals。FPS 是帧率指标，但不属于材料所说的 Core Web Vitals。",
+        "knowledge_point": "Core Web Vitals",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "构建层面，代码分割可以把不常用的路由与组件拆成独立 chunk，并配合预取策略在空闲时加载。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "材料指出构建层面应使用代码分割，把不常用的路由与组件拆成独立 chunk，配合预取策略在空闲时加载。这样可以减少首屏需要加载的代码量，提升加载性能。",
+        "knowledge_point": "代码分割与预取",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3734,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

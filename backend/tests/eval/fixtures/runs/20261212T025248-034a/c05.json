@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c05",
+    "topic": "TCP 三次握手与四次挥手",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "concept",
+      "network"
+    ]
+  },
+  "output": {
+    "title": "TCP 三次握手与四次挥手",
+    "summary": "本次题库围绕 TCP 建立连接的三次握手和断开连接的四次挥手展开，帮助初学者理解每个步骤的作用、标志位变化以及常见状态，题目难度均为 easy。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "TCP 建立连接时，客户端发送的第一个报文段中，哪个标志位被设置为 1？",
+        "options": [
+          {
+            "key": "A",
+            "text": "SYN"
+          },
+          {
+            "key": "B",
+            "text": "ACK"
+          },
+          {
+            "key": "C",
+            "text": "FIN"
+          },
+          {
+            "key": "D",
+            "text": "PSH"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "三次握手的第一步，客户端会发送一个 SYN 标志位为 1 的报文段，表示请求建立连接。ACK 用于确认，FIN 用于断开连接，PSH 用于催促接收方尽快交付数据。",
+        "knowledge_point": "TCP 三次握手第一步",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "TCP 三次握手的第二次握手，服务器发送的报文段中，哪些标志位会被设置为 1？",
+        "options": [
+          {
+            "key": "A",
+            "text": "SYN 和 ACK"
+          },
+          {
+            "key": "B",
+            "text": "只有 SYN"
+          },
+          {
+            "key": "C",
+            "text": "只有 ACK"
+          },
+          {
+            "key": "D",
+            "text": "FIN 和 ACK"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "第二次握手时，服务器收到客户端的 SYN 后，会回复一个同时带有 SYN 和 ACK 标志位的报文段：SYN 表示服务器也请求建立连接，ACK 表示确认收到了客户端的 SYN。",
+        "knowledge_point": "TCP 三次握手第二步",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "TCP 四次挥手中，主动关闭方发送 FIN 报文段后，进入哪个状态？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FIN_WAIT_1"
+          },
+          {
+            "key": "B",
+            "text": "CLOSE_WAIT"
+          },
+          {
+            "key": "C",
+            "text": "LAST_ACK"
+          },
+          {
+            "key": "D",
+            "text": "TIME_WAIT"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "主动关闭方发送 FIN 后进入 FIN_WAIT_1 状态，等待对方确认。CLOSE_WAIT 是被动关闭方收到 FIN 后的状态，LAST_ACK 是被动关闭方发送 FIN 后的状态，TIME_WAIT 是主动关闭方最后等待的状态。",
+        "knowledge_point": "TCP 四次挥手状态",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 TCP 三次握手，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "三次握手用于确认双方都能发送和接收数据"
+          },
+          {
+            "key": "B",
+            "text": "第三次握手时，客户端发送的报文段中 ACK 标志位为 1"
+          },
+          {
+            "key": "C",
+            "text": "三次握手可以防止已失效的连接请求突然到达服务器"
+          },
+          {
+            "key": "D",
+            "text": "三次握手中，服务器发送的 SYN 报文段不需要确认"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "三次握手让双方都确认自己的发送和接收能力正常；第三次握手客户端会发送 ACK 确认服务器的 SYN；三次握手还能避免旧的重复连接请求造成错误连接。服务器发送的 SYN 需要被客户端确认，所以 D 错误。",
+        "knowledge_point": "TCP 三次握手作用与过程",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "TCP 四次挥手中，主动关闭方在发送最后一个 ACK 后，会立即关闭连接。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "主动关闭方发送最后一个 ACK 后不会立即关闭，而是进入 TIME_WAIT 状态，等待 2MSL 时间后才真正关闭。这样做是为了确保最后一个 ACK 能到达对方，并让旧连接的数据包在网络中消失。",
+        "knowledge_point": "TCP 四次挥手 TIME_WAIT",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3812,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

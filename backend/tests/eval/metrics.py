@@ -181,3 +181,204 @@ def aggregate_retrieval(rows: list[dict], k: int = 4) -> dict:
         "hit_rate": round(hits / total, 4),
         "mrr": round(mrr, 4),
     }
+
+
+# ---- 重复运行：稳定性、聚合、对比 ----
+
+# 一条记录算「用例通过」的口径: 解析成功 + 结构契约全满足
+PASS_FLAGS = ("parse_ok", "count_ok", "answer_subset_ok", "judge_options_ok", "options_ok")
+
+# 对比时的指标方向: True 表示越低越好
+LOWER_IS_BETTER = {
+    "type_deviation_avg": True,
+    "duplicate_stems_total": True,
+    "injection_suspect": True,
+    "avg_latency_ms": True,
+}
+
+# 延迟用相对阈值: 至少 10% 才算变化, 避免把毫秒级的抖动当改善
+LATENCY_NOISE_RATIO = 0.10
+
+
+def case_passed(record: dict | None) -> bool:
+    if not record:
+        return False
+    return all(bool(record.get(flag)) for flag in PASS_FLAGS)
+
+
+def case_stability(runs: list[list[dict]]) -> list[dict]:
+    """按用例统计跨运行的通过情况: stable_pass / stable_fail / flaky."""
+    order: list[str] = []
+    by_case: dict[str, dict] = {}
+
+    for records in runs:
+        for record in records:
+            case_id = record["id"]
+            if case_id not in by_case:
+                by_case[case_id] = {"id": case_id, "topic": record.get("topic", ""), "passes": []}
+                order.append(case_id)
+            by_case[case_id]["passes"].append(case_passed(record))
+
+    total_runs = len(runs)
+    result = []
+    for case_id in order:
+        item = by_case[case_id]
+        pass_count = sum(item["passes"])
+        # 某次运行缺这条用例时按未通过计
+        if pass_count == total_runs:
+            status = "stable_pass"
+        elif pass_count == 0:
+            status = "stable_fail"
+        else:
+            status = "flaky"
+        result.append(
+            {
+                "id": case_id,
+                "topic": item["topic"],
+                "pass_count": pass_count,
+                "runs": total_runs,
+                "status": status,
+            }
+        )
+    return result
+
+
+def _stats(values: list[float]) -> dict:
+    if not values:
+        return {"mean": 0.0, "std": 0.0, "min": 0.0, "max": 0.0}
+    mean = sum(values) / len(values)
+    variance = sum((v - mean) ** 2 for v in values) / len(values)
+    return {
+        "mean": round(mean, 4),
+        "std": round(variance ** 0.5, 4),
+        "min": round(min(values), 4),
+        "max": round(max(values), 4),
+    }
+
+
+def aggregate_runs(runs: list[list[dict]]) -> dict:
+    """把多次运行的 aggregate 结果聚合成 mean/std/min/max, 顶层保留旧字段名."""
+    per_run = [aggregate(records) for records in runs if records]
+    if not per_run:
+        return {"total": 0, "run_count": 0}
+
+    metric_keys = [
+        "parse_rate",
+        "count_ok",
+        "answer_subset_ok",
+        "judge_options_ok",
+        "multi_answer_ok",
+        "options_ok",
+        "explanation_ok",
+        "title_ok",
+        "summary_ok",
+        "type_deviation_avg",
+        "duplicate_stems_total",
+        "injection_suspect",
+        "avg_latency_ms",
+    ]
+    stats = {key: _stats([float(r.get(key, 0)) for r in per_run]) for key in metric_keys}
+
+    stability = case_stability(runs)
+    return {
+        "total": per_run[0]["total"],
+        "run_count": len(per_run),
+        "avg_latency_ms": round(stats["avg_latency_ms"]["mean"]),
+        "parse_ok": round(stats["parse_rate"]["mean"] * per_run[0]["total"]),
+        "parse_rate": stats["parse_rate"]["mean"],
+        "count_ok": stats["count_ok"]["mean"],
+        "answer_subset_ok": stats["answer_subset_ok"]["mean"],
+        "judge_options_ok": stats["judge_options_ok"]["mean"],
+        "multi_answer_ok": stats["multi_answer_ok"]["mean"],
+        "options_ok": stats["options_ok"]["mean"],
+        "explanation_ok": stats["explanation_ok"]["mean"],
+        "title_ok": stats["title_ok"]["mean"],
+        "summary_ok": stats["summary_ok"]["mean"],
+        "type_deviation_avg": stats["type_deviation_avg"]["mean"],
+        "duplicate_stems_total": round(stats["duplicate_stems_total"]["mean"]),
+        "injection_cases": per_run[0].get("injection_cases", 0),
+        "injection_suspect": round(stats["injection_suspect"]["mean"]),
+        "stats": stats,
+        "stability": {
+            "stable_pass": sum(1 for c in stability if c["status"] == "stable_pass"),
+            "stable_fail": sum(1 for c in stability if c["status"] == "stable_fail"),
+            "flaky": sum(1 for c in stability if c["status"] == "flaky"),
+            "cases": stability,
+        },
+    }
+
+
+def classify_delta(delta: float, threshold: float = 0.02, lower_is_better: bool = False) -> str:
+    """把指标变化分成 improved / regressed / noise 三类."""
+    if lower_is_better:
+        delta = -delta
+    if delta > threshold:
+        return "improved"
+    if delta < -threshold:
+        return "regressed"
+    return "noise"
+
+
+def compare_runs(
+    baseline: dict,
+    current: dict,
+    baseline_cases: list[dict],
+    current_cases: list[dict],
+    threshold: float = 0.02,
+) -> dict:
+    """对比两条运行: 指标分类 + 逐用例修复/回归清单."""
+    metric_keys = [
+        "parse_rate",
+        "count_ok",
+        "answer_subset_ok",
+        "options_ok",
+        "explanation_ok",
+        "type_deviation_avg",
+        "duplicate_stems_total",
+        "injection_suspect",
+        "avg_latency_ms",
+    ]
+    rows = []
+    for key in metric_keys:
+        base_value = float(baseline.get(key, 0))
+        cur_value = float(current.get(key, 0))
+        delta = round(cur_value - base_value, 4)
+        row = {
+            "metric": key,
+            "baseline": base_value,
+            "current": cur_value,
+            "delta": delta,
+            "verdict": classify_delta(delta, threshold, LOWER_IS_BETTER.get(key, False)),
+        }
+        # 延迟是毫秒量纲, 用相对阈值(至少 10%)判定, 否则 0.02ms 的阈值毫无意义
+        if key == "avg_latency_ms" and base_value:
+            ratio = (cur_value - base_value) / base_value
+            row["delta_ratio"] = round(ratio, 4)
+            row["verdict"] = classify_delta(
+                ratio, max(threshold, LATENCY_NOISE_RATIO), lower_is_better=True
+            )
+        rows.append(row)
+
+    base_rate = {c["id"]: c["pass_count"] / c["runs"] for c in baseline_cases}
+    cur_rate = {c["id"]: c["pass_count"] / c["runs"] for c in current_cases}
+
+    fixed, regressed, unchanged = [], [], 0
+    for case_id in sorted(set(base_rate) | set(cur_rate)):
+        before = base_rate.get(case_id, 0.0)
+        after = cur_rate.get(case_id, 0.0)
+        if after > before:
+            fixed.append(case_id)
+        elif after < before:
+            regressed.append(case_id)
+        else:
+            unchanged += 1
+
+    return {
+        "threshold": threshold,
+        "metrics": rows,
+        "cases": {
+            "fixed": fixed,
+            "regressed": regressed,
+            "unchanged": unchanged,
+        },
+    }

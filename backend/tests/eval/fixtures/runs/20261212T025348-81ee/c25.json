@@ -1,0 +1,165 @@
+{
+  "case": {
+    "id": "c25",
+    "topic": "手写一个 LRU 缓存",
+    "count": 5,
+    "difficulty": "hard",
+    "tags": [
+      "code",
+      "algorithm"
+    ]
+  },
+  "output": {
+    "title": "手写 LRU 缓存",
+    "summary": "本次题库围绕 LRU（最近最少使用）缓存的手写实现，涵盖核心数据结构、操作流程、边界条件与复杂度分析，帮助初学者掌握高频面试题。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "手写 LRU 缓存时，通常组合使用哪两种数据结构来实现 O(1) 的 get 和 put 操作？",
+        "options": [
+          {
+            "key": "A",
+            "text": "数组 + 栈"
+          },
+          {
+            "key": "B",
+            "text": "哈希表 + 双向链表"
+          },
+          {
+            "key": "C",
+            "text": "哈希表 + 单向链表"
+          },
+          {
+            "key": "D",
+            "text": "二叉搜索树 + 队列"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "哈希表用于 O(1) 时间根据 key 找到对应的缓存节点；双向链表用于维护访问顺序，并且能在 O(1) 时间内把节点移动到链表头部或删除尾部节点。单向链表删除某个节点时需要前驱节点，无法直接 O(1) 删除，所以必须用双向链表。",
+        "knowledge_point": "LRU 核心数据结构",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 LRU 缓存中，执行 get(key) 操作并命中缓存后，正确的后续动作是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "什么都不做，直接返回 value"
+          },
+          {
+            "key": "B",
+            "text": "将该节点移动到链表尾部（最近最少使用端）"
+          },
+          {
+            "key": "C",
+            "text": "将该节点移动到链表头部（最近使用端）"
+          },
+          {
+            "key": "D",
+            "text": "从哈希表中删除该 key，再重新插入"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "LRU 的核心思想是“最近使用的数据留在缓存中”。get 命中说明该数据刚被访问，应标记为最近使用，所以要把对应节点移动到链表头部（最近使用端）。这样链表尾部自然就是最久未使用的数据，淘汰时从尾部删除即可。",
+        "knowledge_point": "get 操作与访问顺序更新",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "LRU 缓存容量为 2，依次执行 put(1,1)、put(2,2)、get(1)、put(3,3)。此时缓存中剩余的键是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "1 和 2"
+          },
+          {
+            "key": "B",
+            "text": "1 和 3"
+          },
+          {
+            "key": "C",
+            "text": "2 和 3"
+          },
+          {
+            "key": "D",
+            "text": "只有 3"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "put(1,1) 后缓存为 {1}；put(2,2) 后缓存为 {1,2}，1 是最久未使用；get(1) 命中后 1 变成最近使用，此时 2 是最久未使用；put(3,3) 时容量已满，淘汰最久未使用的 2，加入 3。最终剩余 1 和 3。",
+        "knowledge_point": "LRU 淘汰流程",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于手写 LRU 缓存的实现细节，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用虚拟头节点和虚拟尾节点可以简化链表边界操作，避免处理空链表或单节点链表的特殊判断"
+          },
+          {
+            "key": "B",
+            "text": "put 操作更新已存在的 key 时，除了更新 value，还需要把该节点移动到链表头部"
+          },
+          {
+            "key": "C",
+            "text": "淘汰节点时，应该删除链表头部节点，因为头部是最近最少使用的节点"
+          },
+          {
+            "key": "D",
+            "text": "哈希表中存储的 value 可以直接是缓存值，不需要存储链表节点引用"
+          }
+        ],
+        "answer": [
+          "A",
+          "B"
+        ],
+        "explanation": "A 正确：虚拟头尾节点（哨兵）能让插入和删除操作统一，不用写一堆 if 判断边界。B 正确：put 更新已有 key 也属于一次“访问”，应把节点移到头部。C 错误：头部是最近使用端，淘汰应删除尾部节点。D 错误：哈希表需要存储链表节点引用，才能在 O(1) 时间内把节点从链表中移动或删除；只存 value 无法定位链表节点。",
+        "knowledge_point": "LRU 实现细节与边界处理",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 LRU 缓存中，如果 put 操作写入一个已存在的 key，缓存容量不会增加，但该 key 会变成最近使用的数据。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "put 已存在的 key 属于更新操作，不会新增节点，所以容量不变；同时这次写入相当于一次访问，应把该节点移动到链表头部，使其成为最近使用的数据。这是 LRU 中很容易被忽略的细节。",
+        "knowledge_point": "put 更新已存在 key 的处理",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4780,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

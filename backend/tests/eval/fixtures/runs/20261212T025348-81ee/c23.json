@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c23",
+    "topic": "NIST 后量子密码标准的进展",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "NIST后量子密码标准的进展",
+    "summary": "本次题库围绕NIST后量子密码标准化进程，涵盖已发布标准、算法类型、迁移建议等核心知识点，帮助初学者快速了解后量子密码的现状与要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "NIST在2024年8月正式发布了首批后量子密码标准，以下哪一项不是首批发布的标准？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FIPS 203（基于格的密钥封装机制ML-KEM）"
+          },
+          {
+            "key": "B",
+            "text": "FIPS 204（基于格的数字签名ML-DSA）"
+          },
+          {
+            "key": "C",
+            "text": "FIPS 205（基于哈希的数字签名SLH-DSA）"
+          },
+          {
+            "key": "D",
+            "text": "FIPS 206（基于编码的密钥封装机制）"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "NIST于2024年8月发布了三项后量子密码标准：FIPS 203（ML-KEM）、FIPS 204（ML-DSA）和FIPS 205（SLH-DSA）。FIPS 206（基于编码的密钥封装机制）并非首批发布的标准，目前仍在制定中。因此选项D不正确。",
+        "knowledge_point": "NIST后量子密码标准发布情况",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "关于NIST后量子密码标准，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "ML-KEM（FIPS 203）是一种密钥封装机制，用于密钥交换"
+          },
+          {
+            "key": "B",
+            "text": "ML-DSA（FIPS 204）是一种数字签名算法，基于格密码"
+          },
+          {
+            "key": "C",
+            "text": "SLH-DSA（FIPS 205）是一种基于哈希的数字签名算法"
+          },
+          {
+            "key": "D",
+            "text": "NIST建议立即将所有系统迁移到后量子密码算法"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "ML-KEM是密钥封装机制，用于建立共享密钥；ML-DSA是基于格的数字签名；SLH-DSA是基于哈希的数字签名。NIST建议组织开始规划和准备迁移，但并非要求立即全部迁移，因为需要考虑兼容性和风险。因此D错误。",
+        "knowledge_point": "后量子密码算法类型与迁移策略",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "NIST后量子密码标准中的ML-KEM算法是基于编码理论的。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "ML-KEM（FIPS 203）是基于格密码的密钥封装机制，而不是基于编码理论。基于编码理论的密码方案（如Classic McEliece）是NIST后量子密码标准化过程中的候选算法之一，但未被选入首批标准。因此该说法错误。",
+        "knowledge_point": "ML-KEM的数学基础",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2702,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

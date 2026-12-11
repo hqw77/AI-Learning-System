@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c12",
+    "topic": "HTTPS 的握手过程",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "HTTPS 的握手过程",
+    "summary": "本次题库围绕 HTTPS 握手过程展开，涵盖握手的基本步骤、密钥交换、证书验证等核心概念，帮助初学者理解 HTTPS 如何建立安全连接。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 HTTPS 握手过程中，客户端首先发送什么消息来发起握手？",
+        "options": [
+          {
+            "key": "A",
+            "text": "ClientHello"
+          },
+          {
+            "key": "B",
+            "text": "ServerHello"
+          },
+          {
+            "key": "C",
+            "text": "Certificate"
+          },
+          {
+            "key": "D",
+            "text": "Finished"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "HTTPS 握手的第一步是客户端向服务器发送 ClientHello 消息，其中包含客户端支持的 TLS 版本、加密套件列表和一个随机数等信息。服务器收到后会回复 ServerHello。",
+        "knowledge_point": "握手流程",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "服务器在 HTTPS 握手中发送证书的主要目的是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "证明服务器的身份"
+          },
+          {
+            "key": "B",
+            "text": "加密客户端数据"
+          },
+          {
+            "key": "C",
+            "text": "生成会话密钥"
+          },
+          {
+            "key": "D",
+            "text": "压缩传输数据"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "服务器发送数字证书是为了向客户端证明自己的身份。证书由受信任的证书颁发机构（CA）签发，客户端可以通过验证证书来确认服务器是合法的，防止中间人攻击。",
+        "knowledge_point": "证书验证",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在 TLS 1.2 的握手过程中，客户端使用什么来加密预主密钥（Pre-Master Secret）并发送给服务器？",
+        "options": [
+          {
+            "key": "A",
+            "text": "服务器的公钥"
+          },
+          {
+            "key": "B",
+            "text": "服务器的私钥"
+          },
+          {
+            "key": "C",
+            "text": "客户端的公钥"
+          },
+          {
+            "key": "D",
+            "text": "对称密钥"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "在 TLS 1.2 中，客户端生成预主密钥后，使用服务器证书中的公钥进行加密，然后发送给服务器。服务器用自己的私钥解密得到预主密钥，之后双方基于预主密钥生成会话密钥。",
+        "knowledge_point": "密钥交换",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 HTTPS 握手过程中会发生的步骤？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端验证服务器证书"
+          },
+          {
+            "key": "B",
+            "text": "双方协商加密套件"
+          },
+          {
+            "key": "C",
+            "text": "客户端使用服务器公钥加密数据"
+          },
+          {
+            "key": "D",
+            "text": "双方生成相同的会话密钥"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "HTTPS 握手包括：客户端验证服务器证书（A）、双方协商加密套件（B）、生成会话密钥（D）。而客户端使用服务器公钥加密数据通常发生在密钥交换阶段（如 TLS 1.2 中加密预主密钥），但并非所有握手过程都直接加密应用数据，且选项 C 表述不够准确，因此不选。",
+        "knowledge_point": "握手流程",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "HTTPS 握手过程中，客户端和服务器最终会使用非对称加密来传输所有的应用数据。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。HTTPS 握手阶段使用非对称加密来安全地交换密钥，但握手完成后，双方会使用协商出的对称密钥来加密应用数据，因为对称加密效率更高。",
+        "knowledge_point": "加密方式",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3688,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

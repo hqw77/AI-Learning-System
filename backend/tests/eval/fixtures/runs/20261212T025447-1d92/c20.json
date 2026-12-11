@@ -1,0 +1,105 @@
+{
+  "case": {
+    "id": "c20",
+    "topic": "MySQL 9 相比 8.0 的主要变化",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "MySQL 9 相比 8.0 的主要变化",
+    "summary": "本次题库围绕 MySQL 9 相比 8.0 的主要变化，涵盖版本发布模式、默认认证插件、JSON 功能增强、性能改进以及移除的旧特性等核心知识点，帮助初学者快速了解新版本的关键差异。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "MySQL 9 在版本发布模式上相比 8.0 的一个显著变化是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "MySQL 9 只发布长期支持版本（LTS）"
+          },
+          {
+            "key": "B",
+            "text": "MySQL 9 采用创新版本（Innovation）和长期支持版本（LTS）并行的发布模式"
+          },
+          {
+            "key": "C",
+            "text": "MySQL 9 不再区分版本类型，所有版本功能相同"
+          },
+          {
+            "key": "D",
+            "text": "MySQL 9 只发布创新版本，不再提供长期支持版本"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "MySQL 从 8.0 之后引入了新的版本发布模式：创新版本（Innovation）大约每季度发布一次，包含最新功能；长期支持版本（LTS）大约每两年发布一次，注重稳定性。MySQL 9 属于创新版本系列，而 8.4 是 LTS 版本。因此选项 B 正确。",
+        "knowledge_point": "MySQL 版本发布模式",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些是 MySQL 9 相比 8.0 的新增或增强特性？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "支持 JavaScript 存储程序（JavaScript stored programs）"
+          },
+          {
+            "key": "B",
+            "text": "默认认证插件改为 caching_sha2_password"
+          },
+          {
+            "key": "C",
+            "text": "JSON 功能增强，例如支持 JSON 模式验证"
+          },
+          {
+            "key": "D",
+            "text": "移除 mysql_native_password 认证插件"
+          }
+        ],
+        "answer": [
+          "A",
+          "C"
+        ],
+        "explanation": "MySQL 9 引入了 JavaScript 存储程序（企业版功能），并增强了 JSON 功能，例如支持 JSON 模式验证（JSON_SCHEMA_VALID）。默认认证插件改为 caching_sha2_password 是 MySQL 8.0 的变化，不是 MySQL 9 的新增特性；移除 mysql_native_password 插件也是 MySQL 8.0 后期（8.0.34 开始弃用，8.4 移除）的变化。因此正确选项是 A 和 C。",
+        "knowledge_point": "MySQL 9 新特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "MySQL 9 完全移除了对 JSON 数据类型的支持。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "MySQL 9 并没有移除 JSON 数据类型，相反，它继续增强 JSON 功能，例如增加了 JSON 模式验证等。JSON 类型在 MySQL 5.7 中引入，并在后续版本中不断改进。因此该说法错误。",
+        "knowledge_point": "JSON 功能",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3453,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

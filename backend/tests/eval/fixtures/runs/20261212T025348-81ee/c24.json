@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c24",
+    "topic": "Python 装饰器的实现原理",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "code",
+      "python"
+    ]
+  },
+  "output": {
+    "title": "Python 装饰器的实现原理",
+    "summary": "本组题目围绕 Python 装饰器的核心概念展开，包括函数是一等对象、闭包、装饰器语法糖、带参数的装饰器以及常见使用场景，帮助初学者理解装饰器如何在不修改原函数代码的情况下增强函数功能。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Python 装饰器能够实现的基础前提是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "函数可以作为参数传递，也可以作为返回值返回"
+          },
+          {
+            "key": "B",
+            "text": "Python 必须使用面向对象编程"
+          },
+          {
+            "key": "C",
+            "text": "函数名必须以双下划线开头"
+          },
+          {
+            "key": "D",
+            "text": "装饰器只能用于类，不能用于函数"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "在 Python 中，函数是“一等对象”，可以像普通变量一样被赋值、作为参数传递、作为返回值返回。装饰器本质上就是一个接收函数并返回新函数的高阶函数，所以这个特性是装饰器能够实现的基础。",
+        "knowledge_point": "函数是一等对象",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "下面关于装饰器语法 @decorator 的说法，正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "@decorator 等价于 func = decorator(func)"
+          },
+          {
+            "key": "B",
+            "text": "@decorator 会直接修改原函数的源代码"
+          },
+          {
+            "key": "C",
+            "text": "@decorator 只能放在函数定义的第一行之前"
+          },
+          {
+            "key": "D",
+            "text": "@decorator 会让原函数立即执行一次"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "@decorator 是 Python 提供的语法糖。写在函数定义上方时，解释器会把下面的函数对象传给 decorator，并用返回的新函数重新绑定原函数名，效果等同于 func = decorator(func)。它不会修改原函数源代码，也不会自动执行函数。",
+        "knowledge_point": "装饰器语法糖",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "一个最简单的装饰器通常由哪两部分组成？",
+        "options": [
+          {
+            "key": "A",
+            "text": "外层函数接收原函数，内层函数包装原函数并返回内层函数"
+          },
+          {
+            "key": "B",
+            "text": "一个类和一个全局变量"
+          },
+          {
+            "key": "C",
+            "text": "两个互不相关的普通函数"
+          },
+          {
+            "key": "D",
+            "text": "一个循环和一个条件判断"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "简单装饰器的典型结构是：外层函数接收被装饰的函数作为参数，内部定义一个 wrapper 函数（通常用 *args, **kwargs 接收任意参数），在 wrapper 中调用原函数并添加额外逻辑，最后外层函数返回 wrapper。这样就形成了闭包。",
+        "knowledge_point": "装饰器的基本结构",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于带参数的装饰器，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "带参数的装饰器通常需要多一层函数嵌套"
+          },
+          {
+            "key": "B",
+            "text": "带参数的装饰器可以在使用时传入配置，例如 @repeat(3)"
+          },
+          {
+            "key": "C",
+            "text": "带参数的装饰器不需要返回函数，直接返回字符串即可"
+          },
+          {
+            "key": "D",
+            "text": "带参数的装饰器最终仍然要返回一个可以接收原函数的装饰器"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "带参数的装饰器一般写成三层结构：最外层接收装饰器参数，中间层接收原函数，最内层包装原函数。使用 @repeat(3) 时，先执行 repeat(3) 得到一个装饰器，再用这个装饰器去装饰函数。它最终必须返回一个可调用对象来接收原函数，而不是直接返回字符串。",
+        "knowledge_point": "带参数的装饰器",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "使用装饰器后，原函数的名字和文档字符串默认会保持不变。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "装饰器返回的通常是 wrapper 函数，如果不做处理，原函数的 __name__、__doc__ 等元信息会被 wrapper 覆盖。可以使用 functools.wraps 装饰 wrapper 来保留原函数的元信息。所以默认情况下并不会保持不变。",
+        "knowledge_point": "functools.wraps 与元信息",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4453,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

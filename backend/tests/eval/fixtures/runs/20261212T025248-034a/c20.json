@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c20",
+    "topic": "MySQL 9 相比 8.0 的主要变化",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "MySQL 9 相比 8.0 的主要变化",
+    "summary": "本组题目围绕 MySQL 9 相比 8.0 的主要变化，涵盖版本定位、新特性与升级注意事项，帮助初学者快速掌握关键差异。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "关于 MySQL 9 的版本定位，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "MySQL 9 是长期支持（LTS）版本，适合生产环境长期使用"
+          },
+          {
+            "key": "B",
+            "text": "MySQL 9 是创新版本（Innovation Release），包含新特性，但不建议直接用于关键生产环境"
+          },
+          {
+            "key": "C",
+            "text": "MySQL 9 是 MySQL 8.0 的补丁版本，仅修复安全漏洞"
+          },
+          {
+            "key": "D",
+            "text": "MySQL 9 是 MySQL 5.7 的替代版本，功能与 5.7 完全一致"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "MySQL 9 属于创新版本（Innovation Release），主要用来快速引入新功能，生命周期较短；而长期支持版本（LTS）如 8.0 更适合生产环境长期稳定运行。因此选 B。",
+        "knowledge_point": "MySQL 版本发布模型",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些属于 MySQL 9 相比 8.0 的新增或增强特性？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "支持 JavaScript 存储程序（JavaScript Stored Programs）"
+          },
+          {
+            "key": "B",
+            "text": "新增 VECTOR 数据类型，用于存储向量数据"
+          },
+          {
+            "key": "C",
+            "text": "默认存储引擎从 InnoDB 改为 MyISAM"
+          },
+          {
+            "key": "D",
+            "text": "支持 EXPLAIN ANALYZE 的 JSON 输出格式"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "MySQL 9 引入了 JavaScript 存储程序、VECTOR 数据类型以及 EXPLAIN ANALYZE 的 JSON 输出等新特性。默认存储引擎仍然是 InnoDB，并没有改为 MyISAM，所以 C 错误。",
+        "knowledge_point": "MySQL 9 新特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "MySQL 9 可以直接从 MySQL 8.0 原地升级，且升级后所有旧功能和行为都完全保持不变。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "MySQL 9 支持从 8.0 升级，但作为创新版本，它可能移除或弃用一些旧功能，行为也可能发生变化。升级前需要阅读官方升级说明并做好测试，不能认为所有旧功能和行为都完全不变。因此该说法错误。",
+        "knowledge_point": "MySQL 升级注意事项",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2796,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

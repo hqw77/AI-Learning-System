@@ -1,0 +1,144 @@
+{
+  "case": {
+    "id": "c06",
+    "topic": "Docker 镜像分层与构建缓存",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "infra"
+    ]
+  },
+  "output": {
+    "title": "Docker 镜像分层与构建缓存",
+    "summary": "本次题库围绕 Docker 镜像分层机制与构建缓存原理展开，帮助初学者理解镜像如何分层、缓存如何生效以及如何优化构建过程。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "关于 Docker 镜像分层，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "镜像中的每一层都是只读的，容器启动时会在最上层添加一个可写层"
+          },
+          {
+            "key": "B",
+            "text": "镜像中的每一层都是可读写的，容器可以直接修改任意层"
+          },
+          {
+            "key": "C",
+            "text": "镜像只有一层，所有文件都存放在同一层中"
+          },
+          {
+            "key": "D",
+            "text": "镜像分层只对容器运行时有影响，对构建过程没有影响"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "Docker 镜像由多个只读层叠加而成，容器启动时会在镜像最上层添加一个可写层（容器层）。容器对文件系统的修改都发生在可写层，不会影响下面的只读层。这种设计让镜像可以共享和复用，也提高了存储和传输效率。",
+        "knowledge_point": "镜像分层机制",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 Dockerfile 中，以下哪种写法最有利于利用构建缓存？",
+        "options": [
+          {
+            "key": "A",
+            "text": "把经常变化的指令（如 COPY 源代码）放在 Dockerfile 前面"
+          },
+          {
+            "key": "B",
+            "text": "把不经常变化的指令（如安装系统依赖）放在 Dockerfile 前面"
+          },
+          {
+            "key": "C",
+            "text": "把所有指令合并成一条 RUN 指令，避免分层"
+          },
+          {
+            "key": "D",
+            "text": "每次构建都使用 --no-cache 参数"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Docker 构建缓存是按层逐层匹配的：如果某一层发生变化，它后面的所有层缓存都会失效。因此，应该把不经常变化的指令（如安装依赖）放在前面，把经常变化的指令（如复制源代码）放在后面，这样修改代码时不会导致前面的依赖层缓存失效，从而加快构建速度。",
+        "knowledge_point": "构建缓存优化",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "执行 docker build 时，如果某一层指令对应的缓存失效，Docker 会如何处理后续层？",
+        "options": [
+          {
+            "key": "A",
+            "text": "后续层仍然可以使用缓存，不受影响"
+          },
+          {
+            "key": "B",
+            "text": "后续层全部重新构建，不再使用缓存"
+          },
+          {
+            "key": "C",
+            "text": "只有与失效层直接相邻的下一层重新构建"
+          },
+          {
+            "key": "D",
+            "text": "Docker 会报错并终止构建"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Docker 的构建缓存是链式生效的。一旦某一层的缓存失效（例如该层指令或上下文内容发生变化），Docker 会重新执行该层，并且它之后的所有层都无法再使用旧缓存，必须重新构建。这就是为什么把易变指令放在后面能减少缓存失效的范围。",
+        "knowledge_point": "构建缓存机制",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些做法有助于减少 Docker 镜像体积或提升构建效率？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用多阶段构建，只把最终需要的文件复制到运行镜像中"
+          },
+          {
+            "key": "B",
+            "text": "在 RUN 指令中合并多个命令，并及时清理临时文件"
+          },
+          {
+            "key": "C",
+            "text": "把源代码和依赖安装放在同一层，方便缓存"
+          },
+          {
+            "key": "D",
+            "text": "选择更小的基础镜像（如 alpine）"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "多阶段构建（A）可以把编译环境和运行环境分离，只保留运行所需文件；合并 RUN 命令并及时清理（B）能减少层数和无用文件；选择小基础镜像（D）直接减小体积。而把源代码和依赖安装放在同一层（C）会导致每次修改代码都使依赖安装层缓存失效，反而降低构建效率，因此不是好做法。",
+        "knowledge_point": "镜像优化与缓存策略",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4172,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

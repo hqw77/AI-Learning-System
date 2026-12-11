@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c45",
+    "topic": "分布式事务的两阶段提交",
+    "count": 5,
+    "difficulty": "hard",
+    "tags": [
+      "difficulty",
+      "distributed"
+    ]
+  },
+  "output": {
+    "title": "分布式事务的两阶段提交",
+    "summary": "本组题目围绕分布式事务的两阶段提交（2PC）协议展开，涵盖其角色、流程、异常处理、优缺点及与其他方案对比，帮助初学者深入理解2PC的核心机制与适用场景。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在二阶段提交协议（2PC）中，协调者（Coordinator）在准备阶段（Phase 1）向所有参与者发送 prepare 消息后，参与者执行本地事务但尚未提交，此时参与者处于什么状态？",
+        "options": [
+          {
+            "key": "A",
+            "text": "已提交（Committed）"
+          },
+          {
+            "key": "B",
+            "text": "可以提交（Prepared）"
+          },
+          {
+            "key": "C",
+            "text": "已回滚（Rolled back）"
+          },
+          {
+            "key": "D",
+            "text": "空闲（Idle）"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "在准备阶段，参与者收到 prepare 请求后，会执行本地事务操作（如写日志、锁资源），但不提交，而是进入“可以提交”（Prepared）状态，等待协调者的最终决定。如果参与者成功执行并准备好提交，就向协调者回复 Yes；否则回复 No。",
+        "knowledge_point": "2PC 准备阶段参与者状态",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "关于两阶段提交协议（2PC）的缺点，以下描述最准确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "2PC 性能高，但实现复杂"
+          },
+          {
+            "key": "B",
+            "text": "2PC 是最终一致性协议，无法保证强一致性"
+          },
+          {
+            "key": "C",
+            "text": "2PC 存在同步阻塞问题，且协调者单点故障可能导致参与者长期阻塞"
+          },
+          {
+            "key": "D",
+            "text": "2PC 只适用于同构数据库，不支持异构系统"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "2PC 的主要缺点包括：同步阻塞（参与者在等待协调者指令时资源被锁定）、协调者单点故障（协调者宕机可能导致参与者一直等待）、数据不一致（在极端情况下，部分参与者收到提交指令而另一部分未收到）。2PC 是强一致性协议，并非最终一致性；它也不要求同构数据库。",
+        "knowledge_point": "2PC 的缺点",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在2PC的第二阶段（提交阶段），如果协调者决定全局回滚，它会向所有参与者发送什么消息？",
+        "options": [
+          {
+            "key": "A",
+            "text": "commit"
+          },
+          {
+            "key": "B",
+            "text": "rollback"
+          },
+          {
+            "key": "C",
+            "text": "prepare"
+          },
+          {
+            "key": "D",
+            "text": "abort"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "在提交阶段，协调者根据所有参与者的投票结果决定全局提交或全局回滚。如果决定回滚，协调者会向所有参与者发送 rollback 消息，参与者收到后执行回滚操作并释放资源。commit 是提交消息，prepare 是准备阶段的消息，abort 不是2PC标准消息。",
+        "knowledge_point": "2PC 提交阶段决策",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是两阶段提交协议（2PC）可能面临的问题？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "同步阻塞导致性能下降"
+          },
+          {
+            "key": "B",
+            "text": "协调者单点故障"
+          },
+          {
+            "key": "C",
+            "text": "网络分区时可能出现数据不一致"
+          },
+          {
+            "key": "D",
+            "text": "无法保证事务的原子性"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "2PC 的典型问题包括：同步阻塞（参与者在等待协调者指令时锁定资源）、协调者单点故障（协调者宕机导致参与者无法决策）、网络分区可能导致部分参与者提交而部分回滚，造成数据不一致。但2PC本身就是为了保证原子性而设计的，在无故障情况下能保证原子性，因此D不正确。",
+        "knowledge_point": "2PC 的典型问题",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在二阶段提交协议中，如果协调者在第二阶段发送 commit 消息后宕机，已经收到 commit 消息的参与者会提交事务，而未收到 commit 消息的参与者会一直阻塞等待，这可能导致数据不一致。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "这是2PC的一个经典问题。协调者在发送 commit 后宕机，部分参与者可能收到 commit 并提交，而另一部分参与者未收到消息，会一直处于阻塞状态等待协调者恢复。如果协调者最终恢复并决定回滚（但已经提交的参与者无法回滚），就会导致数据不一致。因此该说法正确。",
+        "knowledge_point": "2PC 协调者故障与数据不一致",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4687,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

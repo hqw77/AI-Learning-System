@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c06",
+    "topic": "Docker 镜像分层与构建缓存",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "infra"
+    ]
+  },
+  "output": {
+    "title": "Docker 镜像分层与构建缓存",
+    "summary": "本次题库围绕 Docker 镜像的分层机制和构建缓存原理展开，帮助初学者理解镜像如何由层组成、构建缓存如何工作以及如何优化构建过程。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Docker 镜像是由什么组成的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一个单一的大文件"
+          },
+          {
+            "key": "B",
+            "text": "多个只读层叠加而成"
+          },
+          {
+            "key": "C",
+            "text": "多个可写层叠加而成"
+          },
+          {
+            "key": "D",
+            "text": "一个压缩包"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Docker 镜像由多个只读层（layer）叠加而成，每一层代表镜像构建过程中的一个步骤。这种分层设计使得镜像可以复用层，节省存储空间和传输时间。",
+        "knowledge_point": "镜像分层结构",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 Dockerfile 中，以下哪条指令的变化最可能导致后续所有层的缓存失效？",
+        "options": [
+          {
+            "key": "A",
+            "text": "在文件末尾添加一条 RUN 指令"
+          },
+          {
+            "key": "B",
+            "text": "修改文件开头的 FROM 指令"
+          },
+          {
+            "key": "C",
+            "text": "修改文件中间的 COPY 指令"
+          },
+          {
+            "key": "D",
+            "text": "修改文件末尾的 CMD 指令"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Docker 构建缓存是逐层匹配的。如果某一层的指令或上下文发生变化，该层及其之后的所有层缓存都会失效。修改开头的 FROM 指令会影响后续所有层，因此最可能导致全部缓存失效。",
+        "knowledge_point": "构建缓存机制",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "以下哪些做法有助于充分利用 Docker 构建缓存，加快镜像构建速度？",
+        "options": [
+          {
+            "key": "A",
+            "text": "将不经常变化的指令放在 Dockerfile 前面"
+          },
+          {
+            "key": "B",
+            "text": "将经常变化的指令放在 Dockerfile 后面"
+          },
+          {
+            "key": "C",
+            "text": "每次构建都使用 --no-cache 选项"
+          },
+          {
+            "key": "D",
+            "text": "合并多个 RUN 指令以减少层数"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "将不常变化的指令前置、常变化的指令后置，可以最大化缓存命中。合并 RUN 指令能减少层数，但需注意合并后若其中部分变化会导致整个层缓存失效。使用 --no-cache 会强制禁用缓存，反而降低构建速度。",
+        "knowledge_point": "构建缓存优化",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "Docker 镜像的每一层都是只读的，容器启动时会在镜像顶部添加一个可写层。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "Docker 镜像由多个只读层组成，当容器运行时，Docker 会在镜像的最上层添加一个可写层（容器层），所有对容器的修改都发生在这个可写层中，而镜像层保持不变。",
+        "knowledge_point": "镜像分层与容器可写层",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3110,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

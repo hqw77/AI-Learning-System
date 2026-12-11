@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c46",
+    "topic": "CSS Flex 布局的核心概念",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "difficulty",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "CSS Flex 布局核心概念",
+    "summary": "本组题目围绕 Flex 布局的基础知识展开，包括容器与项目、主轴与交叉轴、常用属性及对齐方式，适合初学者快速检验学习效果。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 Flex 布局中，想要让一个元素变成 Flex 容器，应该给它的 display 属性设置什么值？",
+        "options": [
+          {
+            "key": "A",
+            "text": "block"
+          },
+          {
+            "key": "B",
+            "text": "flex"
+          },
+          {
+            "key": "C",
+            "text": "inline"
+          },
+          {
+            "key": "D",
+            "text": "none"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "给元素设置 display: flex; 后，这个元素就变成了 Flex 容器，它的直接子元素会自动成为 Flex 项目。block 是普通块级显示，inline 是行内显示，none 会隐藏元素。",
+        "knowledge_point": "Flex 容器的创建",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "Flex 布局中，justify-content 属性主要用来控制什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "项目在交叉轴上的对齐方式"
+          },
+          {
+            "key": "B",
+            "text": "项目在主轴上的对齐方式"
+          },
+          {
+            "key": "C",
+            "text": "项目是否换行"
+          },
+          {
+            "key": "D",
+            "text": "项目的排列顺序"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "justify-content 控制 Flex 项目在主轴方向上的对齐和分布方式，比如居中、两端对齐等。交叉轴上的对齐由 align-items 控制，是否换行由 flex-wrap 控制。",
+        "knowledge_point": "主轴对齐 justify-content",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪个属性可以设置 Flex 项目在交叉轴上的对齐方式？",
+        "options": [
+          {
+            "key": "A",
+            "text": "justify-content"
+          },
+          {
+            "key": "B",
+            "text": "flex-direction"
+          },
+          {
+            "key": "C",
+            "text": "align-items"
+          },
+          {
+            "key": "D",
+            "text": "flex-wrap"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "align-items 用于设置 Flex 项目在交叉轴上的对齐方式，例如居中、拉伸、顶部对齐等。justify-content 管主轴，flex-direction 决定主轴方向，flex-wrap 控制是否换行。",
+        "knowledge_point": "交叉轴对齐 align-items",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 Flex 布局，以下说法正确的有哪些？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "Flex 容器的主轴方向可以通过 flex-direction 改变"
+          },
+          {
+            "key": "B",
+            "text": "Flex 项目默认不会换行，除非设置 flex-wrap"
+          },
+          {
+            "key": "C",
+            "text": "justify-content 可以控制项目在交叉轴上的对齐"
+          },
+          {
+            "key": "D",
+            "text": "display: flex 会让直接子元素成为 Flex 项目"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "flex-direction 可以改变主轴方向；默认 flex-wrap 是 nowrap，即不换行；display: flex 会让直接子元素成为 Flex 项目。justify-content 控制的是主轴对齐，不是交叉轴，所以 C 错误。",
+        "knowledge_point": "Flex 基本属性综合",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 Flex 布局中，主轴的方向永远是水平从左到右。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "主轴方向不是固定的，默认是水平从左到右，但可以通过 flex-direction 改成从右到左、从上到下或从下到上。所以这句话是错误的。",
+        "knowledge_point": "主轴与 flex-direction",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2969,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c31",
+    "topic": "TCP",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "short",
+      "network"
+    ]
+  },
+  "output": {
+    "title": "TCP 基础入门",
+    "summary": "围绕 TCP 的核心概念、连接建立、可靠传输与流量控制等基础知识，帮助初学者快速掌握 TCP 的关键要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "TCP 协议工作在 OSI 参考模型的哪一层？",
+        "options": [
+          {
+            "key": "A",
+            "text": "应用层"
+          },
+          {
+            "key": "B",
+            "text": "传输层"
+          },
+          {
+            "key": "C",
+            "text": "网络层"
+          },
+          {
+            "key": "D",
+            "text": "数据链路层"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "TCP 是传输层协议，主要负责在不可靠的网络之上提供可靠的、面向连接的数据传输服务。应用层的代表协议有 HTTP、FTP 等；网络层的代表协议有 IP；数据链路层负责相邻节点之间的数据传输。",
+        "knowledge_point": "TCP 所属层次",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "TCP 建立连接时使用的“三次握手”过程中，客户端发送的第一个报文段中的标志位是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "SYN=1，ACK=0"
+          },
+          {
+            "key": "B",
+            "text": "SYN=1，ACK=1"
+          },
+          {
+            "key": "C",
+            "text": "SYN=0，ACK=1"
+          },
+          {
+            "key": "D",
+            "text": "FIN=1，ACK=0"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "三次握手的第一个报文由客户端发送，其中 SYN 标志位置 1，表示请求建立连接，此时 ACK 标志位为 0。服务器收到后回复 SYN=1、ACK=1 的报文，最后客户端再发送 ACK=1 的报文确认。",
+        "knowledge_point": "TCP 三次握手",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "TCP 协议通过什么机制来保证数据可靠传输？",
+        "options": [
+          {
+            "key": "A",
+            "text": "仅依靠 IP 层重传"
+          },
+          {
+            "key": "B",
+            "text": "序列号、确认应答和重传机制"
+          },
+          {
+            "key": "C",
+            "text": "广播确认"
+          },
+          {
+            "key": "D",
+            "text": "不需要任何机制，网络本身可靠"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "TCP 为每个字节编号（序列号），接收方收到数据后返回确认应答（ACK），如果发送方在一定时间内没有收到确认，就会重传数据。这些机制共同保证了数据可靠、有序地到达。",
+        "knowledge_point": "TCP 可靠传输机制",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 TCP 协议的特点？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "面向连接"
+          },
+          {
+            "key": "B",
+            "text": "提供可靠传输"
+          },
+          {
+            "key": "C",
+            "text": "无连接、不可靠"
+          },
+          {
+            "key": "D",
+            "text": "基于字节流"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "TCP 是面向连接的协议，通信前需要建立连接；它通过序列号、确认和重传等机制提供可靠传输；并且 TCP 把数据看作无结构的字节流。无连接、不可靠是 UDP 的特点，所以 C 选项错误。",
+        "knowledge_point": "TCP 协议特点",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "TCP 的流量控制是通过滑动窗口机制实现的。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "TCP 使用滑动窗口进行流量控制。接收方通过窗口字段告诉发送方自己还能接收多少数据，发送方根据这个窗口大小调整发送速度，从而避免接收方被大量数据淹没。",
+        "knowledge_point": "TCP 流量控制",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3655,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

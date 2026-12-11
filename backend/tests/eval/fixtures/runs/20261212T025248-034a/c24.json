@@ -1,0 +1,165 @@
+{
+  "case": {
+    "id": "c24",
+    "topic": "Python 装饰器的实现原理",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "code",
+      "python"
+    ]
+  },
+  "output": {
+    "title": "Python 装饰器的实现原理",
+    "summary": "本组题目围绕 Python 装饰器的核心概念、实现机制和常见用法展开，帮助初学者理解装饰器如何工作以及如何正确使用。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Python 装饰器本质上是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一种修改函数源代码的语法糖"
+          },
+          {
+            "key": "B",
+            "text": "一个接受函数作为参数并返回新函数的可调用对象"
+          },
+          {
+            "key": "C",
+            "text": "一种特殊的类，只能用于类方法"
+          },
+          {
+            "key": "D",
+            "text": "Python 解释器内置的编译优化指令"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "装饰器本质上是一个可调用对象（通常是函数），它接受一个函数作为参数，并返回一个新的函数（或原函数）。使用 @decorator 语法只是把 func = decorator(func) 这种写法变得更简洁，并不会修改原函数的源代码。",
+        "knowledge_point": "装饰器的本质",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "执行以下代码后，调用 say_hello() 的输出是什么？\n\ndef my_decorator(func):\n    def wrapper():\n        print(\"Before\")\n        func()\n        print(\"After\")\n    return wrapper\n\n@my_decorator\ndef say_hello():\n    print(\"Hello\")\n\nsay_hello()",
+        "options": [
+          {
+            "key": "A",
+            "text": "Hello"
+          },
+          {
+            "key": "B",
+            "text": "Before\\nHello\\nAfter"
+          },
+          {
+            "key": "C",
+            "text": "Before\\nAfter\\nHello"
+          },
+          {
+            "key": "D",
+            "text": "报错，因为 wrapper 没有参数"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "@my_decorator 等价于 say_hello = my_decorator(say_hello)。my_decorator 返回 wrapper 函数，所以调用 say_hello() 实际执行 wrapper()，依次打印 Before、调用原函数打印 Hello、再打印 After。",
+        "knowledge_point": "装饰器的执行流程",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "为了让装饰器能正确装饰带任意参数的函数，wrapper 函数通常应该怎么写？",
+        "options": [
+          {
+            "key": "A",
+            "text": "def wrapper(): ..."
+          },
+          {
+            "key": "B",
+            "text": "def wrapper(*args, **kwargs): ..."
+          },
+          {
+            "key": "C",
+            "text": "def wrapper(func): ..."
+          },
+          {
+            "key": "D",
+            "text": "def wrapper(self): ..."
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "使用 *args 和 **kwargs 可以让 wrapper 接收任意位置参数和关键字参数，从而适配被装饰函数的各种参数形式。如果 wrapper 不写参数，装饰带参数的函数时就会报错。",
+        "knowledge_point": "装饰器参数传递",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 Python 装饰器，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "@decorator 语法等价于 func = decorator(func)"
+          },
+          {
+            "key": "B",
+            "text": "装饰器可以叠加使用，多个装饰器按从上到下的顺序依次应用"
+          },
+          {
+            "key": "C",
+            "text": "使用 functools.wraps 可以保留原函数的名称和文档字符串"
+          },
+          {
+            "key": "D",
+            "text": "装饰器只能用于函数，不能用于类"
+          }
+        ],
+        "answer": [
+          "A",
+          "C"
+        ],
+        "explanation": "A 正确：@decorator 就是 func = decorator(func) 的简写。C 正确：functools.wraps 用于把原函数的元信息（如 __name__、__doc__）复制到 wrapper 上。B 错误：多个装饰器叠加时，最靠近函数的装饰器先应用，然后由外向内依次应用。D 错误：装饰器也可以用于类，类本身也是可调用对象。",
+        "knowledge_point": "装饰器语法与常见工具",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "装饰器在定义被装饰函数时就会执行，而不是在调用被装饰函数时才执行。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。当 Python 执行到 @decorator 这一行时，就会立即调用 decorator(func)，并用返回值替换原函数名。也就是说，装饰器本身在函数定义阶段就执行了；而被装饰函数内部的代码，仍然要等到调用时才执行。",
+        "knowledge_point": "装饰器的执行时机",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3921,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c25",
+    "topic": "手写一个 LRU 缓存",
+    "count": 5,
+    "difficulty": "hard",
+    "tags": [
+      "code",
+      "algorithm"
+    ]
+  },
+  "output": {
+    "title": "手写 LRU 缓存",
+    "summary": "本次题库围绕 LRU（最近最少使用）缓存的手写实现，重点考察核心数据结构组合、淘汰机制、操作复杂度以及常见实现细节，适合初学者巩固理解。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在常见的手写 LRU 缓存实现中，为了同时保证 get 和 put 操作的平均时间复杂度为 O(1)，通常组合使用哪两种数据结构？",
+        "options": [
+          {
+            "key": "A",
+            "text": "数组 + 栈"
+          },
+          {
+            "key": "B",
+            "text": "哈希表 + 双向链表"
+          },
+          {
+            "key": "C",
+            "text": "哈希表 + 单链表"
+          },
+          {
+            "key": "D",
+            "text": "队列 + 二叉搜索树"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "哈希表负责 O(1) 查找节点，双向链表负责维护访问顺序并支持 O(1) 删除和插入节点。单链表删除节点需要前驱，无法 O(1) 完成；数组和栈也无法高效支持任意位置删除。",
+        "knowledge_point": "LRU 核心数据结构组合",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "使用“哈希表 + 双向链表”实现 LRU 缓存时，通常将最近访问的节点放在链表的哪个位置？",
+        "options": [
+          {
+            "key": "A",
+            "text": "链表头部（或靠近头部的一端）"
+          },
+          {
+            "key": "B",
+            "text": "链表尾部（或靠近尾部的一端）"
+          },
+          {
+            "key": "C",
+            "text": "链表中间任意位置"
+          },
+          {
+            "key": "D",
+            "text": "哈希表内部自动排序"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "常见做法是把最近访问的节点移到链表头部，最久未使用的节点留在尾部。当缓存满时，直接删除尾部节点即可完成淘汰。",
+        "knowledge_point": "LRU 访问顺序维护",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在 LRU 缓存中执行 put(key, value) 操作时，如果 key 已经存在，正确的处理方式是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "直接忽略，不更新值也不调整顺序"
+          },
+          {
+            "key": "B",
+            "text": "更新对应的 value，并将该节点移动到最近使用的位置"
+          },
+          {
+            "key": "C",
+            "text": "删除旧节点，再插入一个新节点到最久未使用的位置"
+          },
+          {
+            "key": "D",
+            "text": "抛出异常，因为 key 不能重复"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "put 已存在的 key 时，既要更新值，也要把该节点标记为最近使用（通常移到链表头部），否则访问顺序会出错。",
+        "knowledge_point": "put 操作已存在 key 的处理",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于手写 LRU 缓存的实现细节，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用双向链表是为了在 O(1) 时间内删除任意已知节点"
+          },
+          {
+            "key": "B",
+            "text": "哈希表的 value 通常存储指向双向链表节点的引用（或迭代器）"
+          },
+          {
+            "key": "C",
+            "text": "当缓存容量满且需要插入新 key 时，应淘汰链表尾部（最久未使用）的节点"
+          },
+          {
+            "key": "D",
+            "text": "get 操作命中后，不需要调整节点在链表中的位置"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A、B、C 都是正确实现要点。D 错误：get 命中后必须把节点移到最近使用的位置，否则 LRU 顺序会失效。",
+        "knowledge_point": "LRU 实现细节与操作语义",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 LRU 缓存中，如果 get 操作访问的 key 不存在，除了返回未命中结果外，通常不需要改变缓存中任何节点的顺序。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "get 未命中时没有访问到任何已有节点，因此不需要调整顺序。只有命中时才需要把对应节点移到最近使用的位置。",
+        "knowledge_point": "get 未命中的行为",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3905,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

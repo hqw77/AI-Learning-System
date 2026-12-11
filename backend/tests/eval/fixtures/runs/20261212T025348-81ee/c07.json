@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c07",
+    "topic": "Redis 的 RDB 与 AOF 持久化区别",
+    "count": 4,
+    "difficulty": "mixed",
+    "tags": [
+      "concept",
+      "cache"
+    ]
+  },
+  "output": {
+    "title": "Redis 的 RDB 与 AOF 持久化区别",
+    "summary": "本次题库围绕 Redis 两种持久化方式 RDB 和 AOF 的核心区别、优缺点及适用场景展开，帮助初学者掌握持久化机制的基本概念。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Redis 的 RDB 持久化方式是指什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "将内存中的数据以快照形式保存到磁盘"
+          },
+          {
+            "key": "B",
+            "text": "将每条写命令追加到日志文件中"
+          },
+          {
+            "key": "C",
+            "text": "将数据同步到从节点"
+          },
+          {
+            "key": "D",
+            "text": "将数据写入数据库表"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RDB 是 Redis 的一种持久化方式，它会在指定的时间间隔内将内存中的数据集快照写入磁盘，生成一个压缩的二进制文件（通常叫 dump.rdb）。这种方式适合备份和灾难恢复，但可能会丢失最后一次快照之后的数据。",
+        "knowledge_point": "RDB 持久化概念",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "关于 AOF 持久化，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "AOF 文件记录的是数据快照"
+          },
+          {
+            "key": "B",
+            "text": "AOF 默认关闭，需要手动开启"
+          },
+          {
+            "key": "C",
+            "text": "AOF 文件通常比 RDB 文件小很多"
+          },
+          {
+            "key": "D",
+            "text": "AOF 恢复速度通常比 RDB 快"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "AOF（Append Only File）持久化默认是关闭的，需要在配置文件中开启。它记录的是写命令，而不是数据快照。AOF 文件通常比 RDB 文件大，因为记录了所有写操作。恢复时，Redis 需要重新执行所有命令，所以恢复速度通常比 RDB 慢。",
+        "knowledge_point": "AOF 持久化概念",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "以下哪些是 RDB 持久化的优点？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "RDB 文件是紧凑的二进制文件，适合备份"
+          },
+          {
+            "key": "B",
+            "text": "RDB 恢复数据的速度比 AOF 快"
+          },
+          {
+            "key": "C",
+            "text": "RDB 可以做到实时持久化，几乎不丢数据"
+          },
+          {
+            "key": "D",
+            "text": "RDB 对 Redis 性能影响小，因为它是子进程完成的"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "RDB 的优点包括：生成的文件紧凑，适合备份和传输；恢复大数据集时速度比 AOF 快；持久化时通过 fork 子进程完成，对主进程性能影响较小。但 RDB 无法做到实时持久化，在两次快照之间如果 Redis 宕机，会丢失这段时间的数据，所以 C 是错误的。",
+        "knowledge_point": "RDB 优缺点",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "AOF 持久化方式下，Redis 重启时会优先使用 AOF 文件来恢复数据。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "当 Redis 同时开启了 RDB 和 AOF 持久化时，重启后会优先使用 AOF 文件来恢复数据，因为 AOF 文件通常包含更完整的数据（记录所有写命令），数据丢失的风险更小。",
+        "knowledge_point": "AOF 与 RDB 的恢复优先级",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3483,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c32",
+    "topic": "索引",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "short",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "数据库索引基础",
+    "summary": "本次题库围绕数据库索引的核心概念、类型、使用场景与注意事项展开，帮助初学者快速掌握索引的基本知识。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在关系型数据库中，索引的主要作用是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "提高数据查询的速度"
+          },
+          {
+            "key": "B",
+            "text": "保证数据的完整性"
+          },
+          {
+            "key": "C",
+            "text": "减少数据占用的存储空间"
+          },
+          {
+            "key": "D",
+            "text": "实现数据的备份与恢复"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "索引就像一本书的目录，能帮助数据库快速定位到需要的数据行，从而加快查询速度。它不直接保证数据完整性（那是约束的作用），也不减少存储空间（反而可能增加），更不负责备份恢复。",
+        "knowledge_point": "索引的作用",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪种索引结构最常见于MySQL的InnoDB存储引擎？",
+        "options": [
+          {
+            "key": "A",
+            "text": "哈希索引"
+          },
+          {
+            "key": "B",
+            "text": "B+树索引"
+          },
+          {
+            "key": "C",
+            "text": "位图索引"
+          },
+          {
+            "key": "D",
+            "text": "R树索引"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "InnoDB默认使用B+树索引。B+树能很好地支持范围查询和排序，是关系型数据库中最常用的索引结构。哈希索引通常用于内存表，位图索引适合低基数列，R树用于空间数据。",
+        "knowledge_point": "索引的数据结构",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在创建索引时，以下哪一项通常不是考虑的因素？",
+        "options": [
+          {
+            "key": "A",
+            "text": "列的选择性（不同值的比例）"
+          },
+          {
+            "key": "B",
+            "text": "查询中经常使用的列"
+          },
+          {
+            "key": "C",
+            "text": "表的存储引擎类型"
+          },
+          {
+            "key": "D",
+            "text": "表中数据行的物理存储顺序"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "创建索引时，我们通常关注列的选择性（越高越好）、是否常用于查询条件、以及存储引擎的支持情况。数据行的物理存储顺序由数据库自动管理，不是创建索引时直接考虑的因素。",
+        "knowledge_point": "索引的设计原则",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下关于索引的说法，哪些是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "索引可以加快查询速度，但会增加插入、更新和删除的开销"
+          },
+          {
+            "key": "B",
+            "text": "唯一索引可以保证列值的唯一性"
+          },
+          {
+            "key": "C",
+            "text": "聚集索引的叶子节点直接存储数据行"
+          },
+          {
+            "key": "D",
+            "text": "索引越多，数据库性能一定越好"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A正确：索引加速查询但维护索引需要额外开销；B正确：唯一索引强制列值不重复；C正确：聚集索引的叶子节点就是数据页，直接存放数据行；D错误：索引过多会降低写性能并占用更多空间，并非越多越好。",
+        "knowledge_point": "索引的优缺点与类型",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在WHERE子句中对索引列使用函数（如UPPER(column)）通常不会影响索引的使用。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。对索引列使用函数会导致索引失效，因为数据库无法直接使用索引来匹配函数计算后的值。例如WHERE UPPER(name) = 'ABC'可能无法使用name列上的索引。应尽量避免在索引列上使用函数。",
+        "knowledge_point": "索引失效场景",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3781,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

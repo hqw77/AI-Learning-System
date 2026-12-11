@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c24",
+    "topic": "Python 装饰器的实现原理",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "code",
+      "python"
+    ]
+  },
+  "output": {
+    "title": "Python 装饰器的实现原理",
+    "summary": "本组题目围绕 Python 装饰器的核心机制展开，包括函数作为一等对象、闭包、装饰器语法糖、带参数装饰器以及 functools.wraps 的作用，帮助初学者理解装饰器如何在不修改原函数代码的情况下增强功能。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Python 装饰器本质上是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一个修改函数源代码的宏"
+          },
+          {
+            "key": "B",
+            "text": "一个接收函数并返回新函数的可调用对象"
+          },
+          {
+            "key": "C",
+            "text": "一个只能用于类的特殊方法"
+          },
+          {
+            "key": "D",
+            "text": "一个编译器指令，在运行时替换函数体"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "装饰器本质上是一个可调用对象（通常是函数），它接收一个函数作为参数，并返回一个新的函数（或可调用对象）。它不会修改原函数的源代码，而是在运行时用新函数替换原函数名指向的对象。",
+        "knowledge_point": "装饰器的本质",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "下面代码中，@my_decorator 等价于哪种写法？\n\ndef my_decorator(func):\n    def wrapper():\n        print('before')\n        func()\n        print('after')\n    return wrapper\n\n@my_decorator\ndef say_hi():\n    print('hi')",
+        "options": [
+          {
+            "key": "A",
+            "text": "say_hi = my_decorator(say_hi)"
+          },
+          {
+            "key": "B",
+            "text": "my_decorator = say_hi(my_decorator)"
+          },
+          {
+            "key": "C",
+            "text": "say_hi = my_decorator()"
+          },
+          {
+            "key": "D",
+            "text": "my_decorator(say_hi) 但不重新赋值"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "@my_decorator 是语法糖，等价于 say_hi = my_decorator(say_hi)。也就是说，把原来的 say_hi 函数传给 my_decorator，再把返回的新函数重新赋值给 say_hi。",
+        "knowledge_point": "装饰器语法糖",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "使用 functools.wraps 的主要目的是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "让装饰器运行得更快"
+          },
+          {
+            "key": "B",
+            "text": "保留被装饰函数的元信息，如 __name__ 和 __doc__"
+          },
+          {
+            "key": "C",
+            "text": "自动为被装饰函数添加参数"
+          },
+          {
+            "key": "D",
+            "text": "防止装饰器被多次调用"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "装饰器返回的 wrapper 函数会覆盖原函数的名字和文档字符串。functools.wraps 可以把原函数的 __name__、__doc__ 等元信息复制到 wrapper 上，方便调试和文档生成。",
+        "knowledge_point": "functools.wraps",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 Python 装饰器，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "函数在 Python 中是一等对象，可以作为参数传递和作为返回值返回"
+          },
+          {
+            "key": "B",
+            "text": "装饰器只能装饰函数，不能装饰类"
+          },
+          {
+            "key": "C",
+            "text": "闭包是理解装饰器的重要基础"
+          },
+          {
+            "key": "D",
+            "text": "带参数的装饰器通常需要三层函数嵌套"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "A 正确：Python 函数是一等对象，这是装饰器能工作的前提。B 错误：装饰器也可以装饰类。C 正确：装饰器内部通常使用闭包来记住原函数。D 正确：带参数的装饰器一般写成三层：最外层接收装饰器参数，中间层接收函数，最内层是 wrapper。",
+        "knowledge_point": "装饰器基础与带参数装饰器",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "装饰器会在定义被装饰函数时立即执行外层装饰器函数，并用返回的新函数替换原函数名。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。当 Python 执行到 @decorator 时，会立即调用 decorator(原函数)，并把返回值重新绑定到原函数名。之后调用原函数名，实际调用的是装饰器返回的新函数。",
+        "knowledge_point": "装饰器执行时机",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4015,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

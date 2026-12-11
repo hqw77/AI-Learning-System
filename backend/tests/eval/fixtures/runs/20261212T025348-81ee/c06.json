@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c06",
+    "topic": "Docker 镜像分层与构建缓存",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "infra"
+    ]
+  },
+  "output": {
+    "title": "Docker 镜像分层与构建缓存",
+    "summary": "本次题库围绕 Docker 镜像的分层机制和构建缓存原理，帮助初学者理解镜像如何由多层组成、构建缓存如何工作以及如何优化构建过程。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Docker 镜像是由多个层（layer）组成的，下列关于镜像分层的说法中，正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "每个层都包含完整的文件系统，层与层之间相互独立"
+          },
+          {
+            "key": "B",
+            "text": "镜像层是只读的，容器启动时会在最上层添加一个可写层"
+          },
+          {
+            "key": "C",
+            "text": "镜像层可以被修改，修改后会直接覆盖原层"
+          },
+          {
+            "key": "D",
+            "text": "镜像层越多，镜像体积一定越小"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Docker 镜像由多个只读层叠加而成，容器运行时会在镜像最上面添加一个可写层（容器层），所有修改都发生在可写层，不会影响下面的只读层。选项 A 错误，因为每个层只包含与上一层的差异，不是完整文件系统；选项 C 错误，镜像层是只读的，不能直接修改；选项 D 错误，层越多通常镜像体积越大，但合理分层可以复用缓存。",
+        "knowledge_point": "Docker 镜像分层",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 Dockerfile 中，以下哪条指令的变化最可能导致后续所有构建缓存失效？",
+        "options": [
+          {
+            "key": "A",
+            "text": "COPY 指令复制一个经常变化的文件"
+          },
+          {
+            "key": "B",
+            "text": "LABEL 指令添加元数据"
+          },
+          {
+            "key": "C",
+            "text": "EXPOSE 指令声明端口"
+          },
+          {
+            "key": "D",
+            "text": "ENV 指令设置环境变量"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "Docker 构建缓存是基于指令和上下文内容计算的。如果 COPY 指令复制的文件内容发生变化，该层及其后续所有层的缓存都会失效。LABEL、EXPOSE、ENV 虽然也会影响缓存，但通常变化频率较低，且 COPY 复制经常变化的文件是导致缓存失效的常见原因。",
+        "knowledge_point": "构建缓存机制",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "以下哪些做法有助于充分利用 Docker 构建缓存，加快镜像构建速度？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "将不经常变化的指令（如安装依赖）放在 Dockerfile 的前面"
+          },
+          {
+            "key": "B",
+            "text": "将经常变化的指令（如复制源代码）放在 Dockerfile 的后面"
+          },
+          {
+            "key": "C",
+            "text": "每次构建都使用 --no-cache 参数"
+          },
+          {
+            "key": "D",
+            "text": "合理使用多阶段构建，减少最终镜像的层数"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "Docker 构建缓存是逐层匹配的，一旦某一层缓存失效，后续所有层都需要重新构建。因此，把不常变化的指令放在前面、常变化的放在后面，可以最大化缓存命中。多阶段构建可以减少最终镜像的层数和体积，也有助于缓存优化。使用 --no-cache 会强制忽略缓存，反而降低构建速度，所以 C 不正确。",
+        "knowledge_point": "构建缓存优化",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "Docker 镜像的每一层都是只读的，容器运行时会在镜像最上层添加一个可写层，所有对容器的修改都发生在可写层。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "这个说法是正确的。Docker 镜像由多个只读层组成，容器启动时会在最上面添加一个可写层（容器层）。对容器内文件系统的任何修改（如创建、删除、修改文件）都发生在可写层，不会改变底层的镜像层。这也是容器删除后数据丢失的原因之一。",
+        "knowledge_point": "镜像分层与容器可写层",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3953,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

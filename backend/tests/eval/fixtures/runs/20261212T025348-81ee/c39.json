@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c39",
+    "topic": "What is the CAP theorem",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "distributed"
+    ]
+  },
+  "output": {
+    "title": "CAP 定理入门",
+    "summary": "本组题目围绕 CAP 定理的基本概念、核心权衡以及实际应用，帮助初学者理解分布式系统中的一致性、可用性和分区容错性。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "CAP 定理中的三个字母分别代表什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Consistency（一致性）、Availability（可用性）、Partition tolerance（分区容错性）"
+          },
+          {
+            "key": "B",
+            "text": "Concurrency（并发性）、Atomicity（原子性）、Persistence（持久性）"
+          },
+          {
+            "key": "C",
+            "text": "Consistency（一致性）、Accuracy（准确性）、Performance（性能）"
+          },
+          {
+            "key": "D",
+            "text": "Capacity（容量）、Availability（可用性）、Partition（分区）"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "CAP 定理是分布式系统中的一个基本定理，三个字母分别代表一致性（Consistency）、可用性（Availability）和分区容错性（Partition tolerance）。初学者可以这样记：C 是一致，A 是可用，P 是分区容忍。",
+        "knowledge_point": "CAP 定理的定义",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "根据 CAP 定理，当网络分区发生时，分布式系统最多可以同时保证哪两个特性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一致性和可用性"
+          },
+          {
+            "key": "B",
+            "text": "一致性和分区容错性"
+          },
+          {
+            "key": "C",
+            "text": "可用性和分区容错性"
+          },
+          {
+            "key": "D",
+            "text": "三者都可以同时保证"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "CAP 定理指出，在分布式系统中，当网络分区（P）发生时，系统只能在一致性（C）和可用性（A）之间二选一。因此，最多只能同时保证两个特性。如果选择保证一致性，就可能牺牲可用性；如果选择保证可用性，就可能牺牲一致性。",
+        "knowledge_point": "CAP 的权衡",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪种系统通常更倾向于保证可用性和分区容错性（AP），而牺牲强一致性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "传统关系型数据库（如 MySQL 主从同步）"
+          },
+          {
+            "key": "B",
+            "text": "分布式键值存储（如 Cassandra、DynamoDB）"
+          },
+          {
+            "key": "C",
+            "text": "两阶段提交协议（2PC）"
+          },
+          {
+            "key": "D",
+            "text": "分布式锁服务（如 ZooKeeper）"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Cassandra、DynamoDB 等分布式键值存储通常被归类为 AP 系统，它们在网络分区时优先保证可用性，允许数据暂时不一致（最终一致性）。而传统关系型数据库主从同步、2PC 和 ZooKeeper 往往更偏向于保证一致性（CP）。",
+        "knowledge_point": "CAP 在实际系统中的应用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 CAP 定理，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "CAP 定理适用于分布式系统。"
+          },
+          {
+            "key": "B",
+            "text": "在网络分区不可避免的情况下，系统设计需要在一致性和可用性之间做出选择。"
+          },
+          {
+            "key": "C",
+            "text": "CAP 定理意味着任何分布式系统只能同时满足两个特性，第三个必须完全放弃。"
+          },
+          {
+            "key": "D",
+            "text": "实际系统往往不是非此即彼，而是根据业务需求在一致性和可用性之间进行不同程度的权衡。"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "CAP 定理确实适用于分布式系统（A 正确）。网络分区是分布式系统中不可避免的，因此设计时需要在 C 和 A 之间权衡（B 正确）。但 CAP 定理并不是说必须完全放弃第三个特性，实际系统往往是在不同程度上权衡，比如采用最终一致性（D 正确）。C 的说法过于绝对，实际系统可以灵活权衡，而不是完全放弃某一个特性。",
+        "knowledge_point": "CAP 定理的理解",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "CAP 定理表明，一个分布式系统可以同时完美地满足一致性、可用性和分区容错性。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。CAP 定理明确指出，在分布式系统中，当网络分区发生时，无法同时保证一致性、可用性和分区容错性这三者。系统设计者必须根据实际需求在一致性和可用性之间做出取舍。",
+        "knowledge_point": "CAP 定理的核心结论",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4234,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

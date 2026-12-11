@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c01",
+    "topic": "JWT 的结构与签名验证",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "concept",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "JWT 的结构与签名验证",
+    "summary": "本组题目围绕 JWT（JSON Web Token）的基本结构、各部分作用以及签名验证机制展开，帮助初学者掌握 JWT 的核心概念。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "JWT 由哪三部分组成？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Header、Payload、Signature"
+          },
+          {
+            "key": "B",
+            "text": "Header、Body、Footer"
+          },
+          {
+            "key": "C",
+            "text": "Token、Key、Secret"
+          },
+          {
+            "key": "D",
+            "text": "Algorithm、Data、Hash"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "JWT 的标准结构由三部分组成：头部（Header）、载荷（Payload）和签名（Signature）。它们之间用点号（.）连接，形成类似 xxxxx.yyyyy.zzzzz 的字符串。",
+        "knowledge_point": "JWT 结构",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "JWT 的 Payload 部分通常包含什么信息？",
+        "options": [
+          {
+            "key": "A",
+            "text": "签名算法和令牌类型"
+          },
+          {
+            "key": "B",
+            "text": "声明（Claims），如用户身份、过期时间等"
+          },
+          {
+            "key": "C",
+            "text": "加密后的用户密码"
+          },
+          {
+            "key": "D",
+            "text": "服务器的私钥"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Payload 是 JWT 中用来存放实际数据的地方，这些数据称为“声明”（Claims）。常见的声明包括用户 ID、角色、过期时间（exp）等。注意 Payload 只是 Base64Url 编码，并非加密，所以不要放敏感信息。",
+        "knowledge_point": "JWT Payload",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "JWT 的签名（Signature）的主要作用是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "对 Payload 进行加密，防止泄露"
+          },
+          {
+            "key": "B",
+            "text": "验证消息的完整性，确保 JWT 未被篡改"
+          },
+          {
+            "key": "C",
+            "text": "压缩 JWT 的大小"
+          },
+          {
+            "key": "D",
+            "text": "标识 JWT 的版本号"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "签名用于验证 JWT 的完整性。服务器使用密钥对 Header 和 Payload 进行签名，接收方通过验证签名来判断令牌是否被篡改。签名不负责加密，Payload 仍然是可读的。",
+        "knowledge_point": "JWT 签名作用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 JWT 的签名验证，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "验证签名时需要使用与签发时相同的密钥（对于 HMAC 算法）"
+          },
+          {
+            "key": "B",
+            "text": "签名验证可以确保 JWT 的 Header 和 Payload 没有被修改"
+          },
+          {
+            "key": "C",
+            "text": "JWT 的签名算法在 Header 中指定，验证方应信任 Header 中的算法字段"
+          },
+          {
+            "key": "D",
+            "text": "如果签名验证失败，应该拒绝该 JWT"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "A 正确：HMAC 算法使用同一个密钥进行签名和验证。B 正确：签名覆盖 Header 和 Payload，任何改动都会导致签名不匹配。C 错误：验证方不应盲目信任 Header 中的算法，应使用预先约定的算法，防止算法混淆攻击。D 正确：签名验证失败意味着令牌可能被篡改，必须拒绝。",
+        "knowledge_point": "JWT 签名验证",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "JWT 的 Payload 是加密的，因此可以安全地存放用户密码等敏感信息。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。JWT 的 Payload 只是经过 Base64Url 编码，并非加密，任何人都可以解码查看内容。因此不应在 Payload 中存放密码、密钥等敏感信息。如果需要加密，应使用 JWE（JSON Web Encryption）。",
+        "knowledge_point": "JWT 安全性",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4172,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

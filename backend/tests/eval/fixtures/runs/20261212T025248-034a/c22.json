@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c22",
+    "topic": "2026 年前端构建工具的主流选择",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "2026 年前端构建工具的主流选择",
+    "summary": "本组题目围绕 2026 年前端构建工具的主流选择展开，涵盖 Vite、webpack、Rspack、Turbopack 等工具的特点与适用场景，帮助初学者建立选型认知。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 2026 年的前端开发中，以下哪个构建工具通常被认为在开发阶段启动速度最快、体验最流畅？",
+        "options": [
+          {
+            "key": "A",
+            "text": "webpack"
+          },
+          {
+            "key": "B",
+            "text": "Vite"
+          },
+          {
+            "key": "C",
+            "text": "Gulp"
+          },
+          {
+            "key": "D",
+            "text": "Grunt"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Vite 利用浏览器原生 ES 模块和预构建依赖，开发服务器启动非常快，热更新也很迅速。webpack 功能强大但启动和构建相对较慢；Gulp 和 Grunt 是任务运行器，不是现代模块打包工具。因此 2026 年主流选择中，Vite 在开发体验上优势明显。",
+        "knowledge_point": "Vite 的特点与优势",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "关于 2026 年前端构建工具的主流选择，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vite 基于原生 ES 模块，开发时无需打包全部代码"
+          },
+          {
+            "key": "B",
+            "text": "webpack 生态成熟，插件和配置方案非常丰富"
+          },
+          {
+            "key": "C",
+            "text": "Rspack 使用 Rust 编写，旨在提供更快的构建速度"
+          },
+          {
+            "key": "D",
+            "text": "Turbopack 只能用于 React 项目，不能用于其他框架"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "Vite 利用浏览器原生 ES 模块，开发时按需编译，启动快；webpack 历史悠久，生态和插件非常丰富；Rspack 是用 Rust 实现的高性能打包工具，兼容 webpack 生态。Turbopack 虽然由 Vercel 推出并深度集成 Next.js，但并非只能用于 React 项目，因此 D 错误。",
+        "knowledge_point": "主流构建工具的特点对比",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "在 2026 年，webpack 已经完全被淘汰，不再有任何项目使用。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "webpack 虽然面临 Vite、Rspack 等新工具的竞争，但它生态成熟、功能强大，仍有大量存量项目和复杂场景在使用。2026 年的主流选择是多元的，webpack 并未被完全淘汰。",
+        "knowledge_point": "webpack 的现状与适用场景",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2718,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

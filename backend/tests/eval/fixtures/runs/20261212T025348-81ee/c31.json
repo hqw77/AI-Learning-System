@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c31",
+    "topic": "TCP",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "short",
+      "network"
+    ]
+  },
+  "output": {
+    "title": "TCP 基础入门",
+    "summary": "围绕 TCP 的基本概念、核心机制与常见应用，帮助初学者快速掌握传输控制协议的关键知识点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "TCP 协议位于 OSI 参考模型的哪一层？",
+        "options": [
+          {
+            "key": "A",
+            "text": "应用层"
+          },
+          {
+            "key": "B",
+            "text": "传输层"
+          },
+          {
+            "key": "C",
+            "text": "网络层"
+          },
+          {
+            "key": "D",
+            "text": "数据链路层"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "TCP 是传输控制协议，工作在传输层，主要负责为应用进程提供端到端的可靠数据传输服务。",
+        "knowledge_point": "TCP 所属层次",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "TCP 建立连接时通常需要经过几次握手？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一次"
+          },
+          {
+            "key": "B",
+            "text": "两次"
+          },
+          {
+            "key": "C",
+            "text": "三次"
+          },
+          {
+            "key": "D",
+            "text": "四次"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "TCP 使用三次握手建立连接，目的是让双方都确认对方的发送和接收能力正常，并同步初始序列号。",
+        "knowledge_point": "TCP 三次握手",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "下列哪个应用层协议默认使用 TCP 作为传输协议？",
+        "options": [
+          {
+            "key": "A",
+            "text": "HTTP"
+          },
+          {
+            "key": "B",
+            "text": "DNS"
+          },
+          {
+            "key": "C",
+            "text": "DHCP"
+          },
+          {
+            "key": "D",
+            "text": "TFTP"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "HTTP 默认使用 TCP 传输网页数据，以保证数据可靠到达。DNS、DHCP、TFTP 通常使用 UDP。",
+        "knowledge_point": "TCP 的常见应用",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 TCP 协议的特点？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "面向连接"
+          },
+          {
+            "key": "B",
+            "text": "可靠传输"
+          },
+          {
+            "key": "C",
+            "text": "无连接"
+          },
+          {
+            "key": "D",
+            "text": "提供流量控制"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "TCP 是面向连接的协议，通过确认、重传等机制实现可靠传输，并使用滑动窗口进行流量控制。无连接是 UDP 的特点。",
+        "knowledge_point": "TCP 的主要特点",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "TCP 协议提供的是不可靠的数据传输服务。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "TCP 通过序列号、确认应答、超时重传等机制保证数据可靠传输，因此说它提供不可靠服务是错误的。",
+        "knowledge_point": "TCP 的可靠性",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2514,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

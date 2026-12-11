@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c22",
+    "topic": "2026 年前端构建工具的主流选择",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "2026 年前端构建工具的主流选择",
+    "summary": "本组题目围绕 2026 年前端构建工具的主流选择，涵盖 Vite、Rspack、Turbopack 等工具的特点、适用场景及发展趋势，帮助初学者建立清晰的认知。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 2026 年的前端构建工具生态中，以下哪个工具通常被认为在开发阶段启动速度最快，并且基于原生 ES 模块实现按需编译？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Webpack"
+          },
+          {
+            "key": "B",
+            "text": "Vite"
+          },
+          {
+            "key": "C",
+            "text": "Gulp"
+          },
+          {
+            "key": "D",
+            "text": "Grunt"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Vite 利用浏览器原生 ES 模块支持，在开发时按需编译，因此启动速度非常快。Webpack 需要先打包再启动，Gulp 和 Grunt 是任务运行器，不是现代打包工具。",
+        "knowledge_point": "Vite 的核心特点",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些工具在 2026 年常被作为 Vite 的替代方案，用于大型项目或需要更好构建性能的场景？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "Rspack"
+          },
+          {
+            "key": "B",
+            "text": "Turbopack"
+          },
+          {
+            "key": "C",
+            "text": "Babel"
+          },
+          {
+            "key": "D",
+            "text": "esbuild"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "Rspack、Turbopack 和 esbuild 都是现代构建工具，常被用于替代或补充 Vite，以提升构建性能。Babel 是 JavaScript 编译器，主要用于语法转换，不是完整的构建工具。",
+        "knowledge_point": "主流构建工具对比",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "在 2026 年，Webpack 已经完全被淘汰，不再被任何项目使用。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "虽然 Vite 等工具增长迅速，但 Webpack 仍然在许多现有项目中使用，并未完全淘汰。技术选型需根据项目实际情况决定。",
+        "knowledge_point": "构建工具现状",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2219,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

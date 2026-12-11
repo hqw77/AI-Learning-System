@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c40",
+    "topic": "Explain JWT vs session-based auth",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "JWT 与基于会话的认证对比",
+    "summary": "本次题库围绕 JWT（JSON Web Token）和基于会话（Session）的认证方式展开，涵盖两者的基本概念、工作原理、优缺点以及适用场景，帮助初学者理解两种认证机制的核心区别。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在基于会话（Session）的认证中，服务器通常将什么信息存储在服务端？",
+        "options": [
+          {
+            "key": "A",
+            "text": "用户的密码明文"
+          },
+          {
+            "key": "B",
+            "text": "会话 ID 及其对应的用户状态"
+          },
+          {
+            "key": "C",
+            "text": "JWT 令牌的签名密钥"
+          },
+          {
+            "key": "D",
+            "text": "用户的浏览器指纹"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "基于会话的认证会在服务端保存会话数据（如用户 ID、登录状态等），并给客户端一个会话 ID（通常放在 Cookie 中）。客户端每次请求带上会话 ID，服务器根据它查找对应的会话信息。这样服务器可以随时让会话失效。",
+        "knowledge_point": "基于会话的认证原理",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "JWT 令牌通常由哪三部分组成？",
+        "options": [
+          {
+            "key": "A",
+            "text": "头部（Header）、载荷（Payload）、签名（Signature）"
+          },
+          {
+            "key": "B",
+            "text": "用户名、密码、验证码"
+          },
+          {
+            "key": "C",
+            "text": "会话 ID、过期时间、用户角色"
+          },
+          {
+            "key": "D",
+            "text": "公钥、私钥、证书"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "JWT 由三部分拼接而成：头部（说明令牌类型和签名算法）、载荷（存放用户信息和其他声明）、签名（用于验证令牌未被篡改）。三部分用点号连接，例如 xxxxx.yyyyy.zzzzz。",
+        "knowledge_point": "JWT 的结构",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪项是 JWT 认证方式的一个主要优点？",
+        "options": [
+          {
+            "key": "A",
+            "text": "服务器可以立即让任意一个 JWT 失效"
+          },
+          {
+            "key": "B",
+            "text": "JWT 天然支持跨域和分布式系统，无需在服务端存储会话"
+          },
+          {
+            "key": "C",
+            "text": "JWT 令牌体积比会话 ID 小，节省带宽"
+          },
+          {
+            "key": "D",
+            "text": "JWT 中的用户信息是加密的，无法被读取"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "JWT 是自包含的令牌，用户信息直接编码在令牌中，服务端只需验证签名即可，不需要存储会话状态。这使得 JWT 非常适合分布式系统和跨域场景。但要注意：JWT 默认只是签名而非加密，载荷内容可以被解码查看；而且服务端无法轻易让已签发的 JWT 立即失效（除非引入黑名单等额外机制）。",
+        "knowledge_point": "JWT 的优缺点",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 JWT 和基于会话的认证，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "基于会话的认证需要在服务端存储会话数据，而 JWT 通常不需要"
+          },
+          {
+            "key": "B",
+            "text": "JWT 的载荷（Payload）默认是加密的，所以可以安全存放敏感信息"
+          },
+          {
+            "key": "C",
+            "text": "基于会话的认证可以方便地让用户立即退出登录（使会话失效）"
+          },
+          {
+            "key": "D",
+            "text": "JWT 适合无状态的分布式系统，但需要注意令牌过期和撤销问题"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "A 正确：会话认证依赖服务端存储，JWT 是自包含的，通常无需存储。B 错误：JWT 的载荷只是 Base64 编码，并非加密，任何人都能解码查看，所以不要放密码等敏感信息。C 正确：服务端删除会话数据即可让用户立即退出。D 正确：JWT 的无状态特性适合分布式系统，但令牌一旦签发，在过期前很难撤销，需要额外机制（如黑名单）来处理。",
+        "knowledge_point": "JWT 与 Session 的对比",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在基于会话的认证中，如果服务器重启且没有持久化会话数据，用户可能需要重新登录。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "基于会话的认证把会话数据存在服务端内存或存储中。如果服务器重启且会话数据没有保存到数据库或外部存储（如 Redis），那么内存中的会话就会丢失，用户之前的会话 ID 就失效了，需要重新登录。这也是会话认证需要考虑持久化的原因之一。",
+        "knowledge_point": "基于会话的认证的局限性",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4765,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

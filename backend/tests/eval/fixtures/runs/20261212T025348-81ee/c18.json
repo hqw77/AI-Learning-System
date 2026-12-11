@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c18",
+    "topic": "Python 3.14 的新特性",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "python"
+    ]
+  },
+  "output": {
+    "title": "Python 3.14 新特性",
+    "summary": "本组题目围绕 Python 3.14 的主要新特性，包括模板字符串（t-strings）、延迟求值注解、多解释器支持、REPL 改进等，帮助初学者快速了解版本变化。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Python 3.14 引入了一种新的字符串字面量，可以在字符串中嵌入表达式并保留原始模板结构，这种字符串被称为？",
+        "options": [
+          {
+            "key": "A",
+            "text": "f-string（格式化字符串）"
+          },
+          {
+            "key": "B",
+            "text": "t-string（模板字符串）"
+          },
+          {
+            "key": "C",
+            "text": "r-string（原始字符串）"
+          },
+          {
+            "key": "D",
+            "text": "b-string（字节字符串）"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Python 3.14 新增了 t-string（模板字符串），使用 t 前缀。它和 f-string 类似可以嵌入表达式，但不会立即拼接成普通字符串，而是生成一个模板对象，方便开发者自定义处理逻辑，比如安全转义或模板渲染。f-string 是 Python 3.6 就有的，r-string 和 b-string 是更早的字符串前缀。",
+        "knowledge_point": "t-string 模板字符串",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "关于 Python 3.14 的新特性，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "注解（annotation）默认采用延迟求值，不再在定义时立即计算"
+          },
+          {
+            "key": "B",
+            "text": "标准库中新增了 concurrent.interpreters 模块，用于支持多解释器"
+          },
+          {
+            "key": "C",
+            "text": "REPL 支持语法高亮和更智能的自动补全"
+          },
+          {
+            "key": "D",
+            "text": "Python 3.14 完全移除了 GIL，所有代码都自动并行执行"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "Python 3.14 中注解默认延迟求值（PEP 649/749），定义时不会立即计算注解表达式；新增 concurrent.interpreters 模块，方便使用多个独立解释器；REPL 得到改进，支持语法高亮和更好的补全。D 选项错误：Python 3.14 并没有完全移除 GIL，自由线程（no-GIL）仍是实验性构建，并非默认行为。",
+        "knowledge_point": "Python 3.14 主要新特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "Python 3.14 中，函数注解在函数定义时会被立即求值并存储为实际对象。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。Python 3.14 默认采用延迟求值注解（PEP 649/749），注解表达式不会在函数定义时立即计算，而是在需要时（如访问 __annotations__）才求值。这样做可以减少启动开销，也避免前向引用问题。",
+        "knowledge_point": "延迟求值注解",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2937,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

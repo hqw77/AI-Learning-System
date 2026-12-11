@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c18",
+    "topic": "Python 3.14 的新特性",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "python"
+    ]
+  },
+  "output": {
+    "title": "Python 3.14 新特性",
+    "summary": "围绕 Python 3.14 的延迟注解求值、模板字符串、解释器改进与性能优化等新特性，帮助初学者快速了解版本变化。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Python 3.14 中，PEP 649 引入的注解延迟求值机制主要解决了什么问题？",
+        "options": [
+          {
+            "key": "A",
+            "text": "让类型注解在函数定义时立即求值，提高运行速度"
+          },
+          {
+            "key": "B",
+            "text": "让类型注解默认以延迟方式求值，减少导入时的开销并避免前向引用问题"
+          },
+          {
+            "key": "C",
+            "text": "强制所有注解必须是字符串，禁止使用真实类型"
+          },
+          {
+            "key": "D",
+            "text": "只在交互式解释器中启用注解，脚本中不生效"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "PEP 649 让注解默认延迟求值，也就是需要用到注解时才去计算。这样做可以减少模块导入时的计算开销，也能更自然地处理“先引用、后定义”的前向引用问题。它并不是强制注解变成字符串，也不是只在交互式环境生效。",
+        "knowledge_point": "PEP 649 注解延迟求值",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "关于 Python 3.14 的模板字符串（t-string，PEP 750），下列说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "t-string 使用 t 前缀，例如 t\"Hello {name}\""
+          },
+          {
+            "key": "B",
+            "text": "t-string 会直接返回普通字符串，和 f-string 完全一样"
+          },
+          {
+            "key": "C",
+            "text": "t-string 返回一个模板对象，可以保留静态文本和插值表达式的结构信息"
+          },
+          {
+            "key": "D",
+            "text": "t-string 可用于安全地处理用户输入、生成结构化文本等场景"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "t-string 用 t 前缀书写，但它不会像 f-string 那样直接拼成普通字符串，而是返回一个模板对象，里面保留了静态文本和插值表达式的结构。正因为能拿到结构信息，它适合做安全处理、结构化文本生成等任务。选项 B 说“和 f-string 完全一样”是不对的。",
+        "knowledge_point": "PEP 750 模板字符串",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "Python 3.14 中，标准库新增了 annotationlib 模块，用于以不同格式读取和检查注解。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "这是正确的。Python 3.14 配合 PEP 649 新增了 annotationlib 模块，提供工具来读取和检查注解，比如按值、按字符串或按前向引用格式获取注解。对初学者来说，可以把它理解成“专门用来查看注解信息的工具箱”。",
+        "knowledge_point": "annotationlib 模块",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3296,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c26",
+    "topic": "用 SQL 查出第二高的薪水",
+    "count": 3,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "sql"
+    ]
+  },
+  "output": {
+    "title": "SQL 查询第二高薪水",
+    "summary": "本次题库围绕使用 SQL 查询第二高薪水这一经典问题，涵盖基本思路、常见解法以及注意事项，帮助初学者掌握相关 SQL 技巧。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 SQL 中，要查询第二高的薪水，以下哪种方法最直接且能正确处理重复薪水的情况？",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 ORDER BY 薪水 DESC LIMIT 1 OFFSET 1"
+          },
+          {
+            "key": "B",
+            "text": "使用 MAX(薪水) 子查询 WHERE 薪水 < (SELECT MAX(薪水) FROM 表)"
+          },
+          {
+            "key": "C",
+            "text": "使用 DISTINCT 薪水 ORDER BY 薪水 DESC LIMIT 1 OFFSET 1"
+          },
+          {
+            "key": "D",
+            "text": "使用 GROUP BY 薪水 HAVING COUNT(*) = 1"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "要查询第二高的薪水，需要先对薪水去重（DISTINCT），然后降序排序，再跳过第一行取下一行（LIMIT 1 OFFSET 1）。选项 A 没有去重，如果最高薪水有重复，第二行可能还是最高薪水；选项 B 使用子查询可以处理重复，但写法稍复杂；选项 D 用于分组过滤，不直接适用于此场景。因此 C 是最直接且正确的写法。",
+        "knowledge_point": "DISTINCT 与 LIMIT OFFSET 的使用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些 SQL 语句可以正确查询出第二高的薪水（假设薪水可能有重复）？",
+        "options": [
+          {
+            "key": "A",
+            "text": "SELECT DISTINCT 薪水 FROM 表 ORDER BY 薪水 DESC LIMIT 1 OFFSET 1"
+          },
+          {
+            "key": "B",
+            "text": "SELECT MAX(薪水) FROM 表 WHERE 薪水 < (SELECT MAX(薪水) FROM 表)"
+          },
+          {
+            "key": "C",
+            "text": "SELECT 薪水 FROM 表 ORDER BY 薪水 DESC LIMIT 1 OFFSET 1"
+          },
+          {
+            "key": "D",
+            "text": "SELECT 薪水 FROM (SELECT DISTINCT 薪水 FROM 表 ORDER BY 薪水 DESC) AS t LIMIT 1 OFFSET 1"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "选项 A 使用 DISTINCT 去重后取第二行，正确；选项 B 使用子查询找到小于最高薪水的最大值，即第二高，正确；选项 D 先对薪水去重并降序排列，再取第二行，正确。选项 C 没有去重，如果最高薪水有重复，取到的可能还是最高薪水，因此错误。",
+        "knowledge_point": "去重与子查询",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "在 SQL 中，使用 ORDER BY 薪水 DESC LIMIT 1 OFFSET 1 一定能查询到第二高的薪水，即使薪水有重复值。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "如果最高薪水有重复值，例如表中有两个 10000，那么降序排序后前两行都是 10000，使用 LIMIT 1 OFFSET 1 取到的还是 10000，而不是第二高的薪水。因此需要先对薪水去重（DISTINCT）再取第二行，或者使用子查询等方法。",
+        "knowledge_point": "重复值对排序取行的影响",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3016,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

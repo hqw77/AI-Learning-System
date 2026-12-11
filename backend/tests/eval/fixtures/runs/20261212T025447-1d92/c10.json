@@ -1,0 +1,144 @@
+{
+  "case": {
+    "id": "c10",
+    "topic": "微服务熔断与降级",
+    "count": 4,
+    "difficulty": "hard",
+    "tags": [
+      "concept",
+      "architecture"
+    ]
+  },
+  "output": {
+    "title": "微服务熔断与降级",
+    "summary": "本次题库围绕微服务架构中的熔断与降级机制，涵盖核心概念、常见实现（如Hystrix、Sentinel）、状态转换、策略选择及最佳实践，帮助初学者掌握保障系统稳定性的关键手段。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在微服务架构中，关于熔断器（Circuit Breaker）的状态转换，以下描述正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "熔断器打开后，所有请求会直接失败，直到手动重置"
+          },
+          {
+            "key": "B",
+            "text": "熔断器从关闭到打开通常基于一段时间内的错误率或慢调用比例"
+          },
+          {
+            "key": "C",
+            "text": "熔断器半开状态允许所有请求通过，以快速恢复流量"
+          },
+          {
+            "key": "D",
+            "text": "熔断器打开后，会立即进入半开状态进行探测"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "熔断器通常有三种状态：关闭（Closed）、打开（Open）和半开（Half-Open）。从关闭到打开是基于统计指标（如错误率、慢调用比例）达到阈值触发的。打开后请求会被快速失败，经过一段等待时间后进入半开状态，允许少量请求探测，成功则关闭，失败则重新打开。因此B正确，A、C、D描述有误。",
+        "knowledge_point": "熔断器状态机",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下关于服务降级（Fallback）的说法，哪一项是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "服务降级只能在服务提供者端实现"
+          },
+          {
+            "key": "B",
+            "text": "服务降级是指关闭所有非核心功能，只保留核心功能"
+          },
+          {
+            "key": "C",
+            "text": "服务降级通常返回一个兜底数据或默认响应，保证调用方快速失败并继续流程"
+          },
+          {
+            "key": "D",
+            "text": "服务降级和熔断是同一个概念的不同叫法"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "服务降级是指在系统资源不足或依赖服务不可用时，主动放弃一些非核心功能或返回兜底数据，以保证核心功能可用。降级可以在调用方（消费者）实现，通过fallback逻辑返回默认值。B描述的是“功能降级”的一种策略，但不全面；D错误，熔断是降级的一种触发方式，但降级范围更广。因此C正确。",
+        "knowledge_point": "服务降级概念",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在使用Sentinel实现熔断降级时，以下哪种策略不是Sentinel直接支持的熔断策略？",
+        "options": [
+          {
+            "key": "A",
+            "text": "慢调用比例"
+          },
+          {
+            "key": "B",
+            "text": "异常比例"
+          },
+          {
+            "key": "C",
+            "text": "异常数"
+          },
+          {
+            "key": "D",
+            "text": "并发线程数"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "Sentinel的熔断降级策略主要包括：慢调用比例、异常比例、异常数。并发线程数是Sentinel的流控策略之一，用于限制并发线程数，不属于熔断策略。因此D不是熔断策略。",
+        "knowledge_point": "Sentinel熔断策略",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是微服务中实施熔断与降级的常见目的或好处？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "防止故障扩散，避免雪崩效应"
+          },
+          {
+            "key": "B",
+            "text": "提高系统的整体吞吐量"
+          },
+          {
+            "key": "C",
+            "text": "在依赖服务不可用时提供有损服务，保证核心功能可用"
+          },
+          {
+            "key": "D",
+            "text": "快速失败，释放资源，避免请求堆积"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "熔断与降级的主要目的是防止故障扩散（A）、提供有损服务保证核心功能（C）、快速失败释放资源（D）。它们通常不会直接提高系统吞吐量，反而可能因为降级而降低非核心功能的吞吐，因此B不是常见目的。",
+        "knowledge_point": "熔断降级目的",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4203,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

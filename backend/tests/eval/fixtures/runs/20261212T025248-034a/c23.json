@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c23",
+    "topic": "NIST 后量子密码标准的进展",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "NIST 后量子密码标准的进展",
+    "summary": "本次题库围绕 NIST 后量子密码标准化进程，涵盖已发布标准、算法类型及迁移建议，帮助初学者快速了解后量子密码的现状与要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "NIST 在 2024 年 8 月正式发布了首批后量子密码标准，其中用于密钥封装（KEM）的标准是哪一个？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FIPS 203 (ML-KEM)"
+          },
+          {
+            "key": "B",
+            "text": "FIPS 204 (ML-DSA)"
+          },
+          {
+            "key": "C",
+            "text": "FIPS 205 (SLH-DSA)"
+          },
+          {
+            "key": "D",
+            "text": "FIPS 186-5 (ECDSA)"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "FIPS 203 是基于 CRYSTALS-Kyber 算法制定的 ML-KEM 标准，专门用于密钥封装。FIPS 204 是数字签名标准 ML-DSA，FIPS 205 是另一种签名标准 SLH-DSA，而 FIPS 186-5 是传统的椭圆曲线签名标准，不属于后量子密码。",
+        "knowledge_point": "NIST 后量子密码标准发布",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些算法属于 NIST 后量子密码标准化项目中选出的数字签名方案？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "CRYSTALS-Dilithium (ML-DSA)"
+          },
+          {
+            "key": "B",
+            "text": "Falcon (FN-DSA)"
+          },
+          {
+            "key": "C",
+            "text": "SPHINCS+ (SLH-DSA)"
+          },
+          {
+            "key": "D",
+            "text": "CRYSTALS-Kyber (ML-KEM)"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "NIST 选出的数字签名方案包括 CRYSTALS-Dilithium（对应 FIPS 204 ML-DSA）、Falcon（将被标准化为 FN-DSA）和 SPHINCS+（对应 FIPS 205 SLH-DSA）。CRYSTALS-Kyber 是密钥封装机制，不是签名方案。",
+        "knowledge_point": "后量子密码算法分类",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "NIST 建议组织在迁移到后量子密码时，应优先考虑“先收集后解密”的威胁，并尽早开始清点加密资产。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "“先收集后解密”是指攻击者现在收集加密数据，等未来量子计算机成熟后再解密。因此 NIST 建议组织尽早清点加密资产、评估风险并制定迁移计划，以降低长期数据泄露风险。",
+        "knowledge_point": "后量子密码迁移建议",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2703,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

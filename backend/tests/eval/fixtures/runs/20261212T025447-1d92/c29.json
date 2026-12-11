@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c29",
+    "topic": "FastAPI 的依赖注入怎么用",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "backend"
+    ]
+  },
+  "output": {
+    "title": "FastAPI 依赖注入入门",
+    "summary": "本组题目围绕 FastAPI 依赖注入的基本用法、常见场景和注意事项，帮助初学者快速掌握这一核心特性。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 FastAPI 中，声明一个依赖项最常用的方式是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 @app.dependency 装饰器"
+          },
+          {
+            "key": "B",
+            "text": "定义一个可调用对象（如函数），并通过 Depends 在路径操作函数参数中引用"
+          },
+          {
+            "key": "C",
+            "text": "在路由函数中直接调用另一个函数"
+          },
+          {
+            "key": "D",
+            "text": "使用全局变量传递依赖"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "FastAPI 的依赖注入核心是 Depends。你只需要写一个普通函数（或可调用类），然后在路径操作函数的参数里用 Depends(函数名) 声明，FastAPI 就会自动调用它并把结果注入进来。不需要特殊的装饰器。",
+        "knowledge_point": "Depends 的基本用法",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "假设你有一个依赖函数 get_db，它返回数据库会话。在路径操作函数中如何正确使用这个依赖？",
+        "options": [
+          {
+            "key": "A",
+            "text": "def read_items(db = get_db()): ..."
+          },
+          {
+            "key": "B",
+            "text": "def read_items(db = Depends(get_db)): ..."
+          },
+          {
+            "key": "C",
+            "text": "def read_items(db: Depends = get_db): ..."
+          },
+          {
+            "key": "D",
+            "text": "def read_items(db = Depends()): ..."
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "正确写法是把 Depends(get_db) 作为参数的默认值。这样 FastAPI 会在处理请求时自动调用 get_db 并把返回值赋给 db。注意 Depends 里要传入函数本身（不加括号），而不是调用结果。",
+        "knowledge_point": "Depends 的语法",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "以下哪些是 FastAPI 依赖注入的常见使用场景？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "共享数据库连接或会话"
+          },
+          {
+            "key": "B",
+            "text": "验证请求头中的 API Key 或用户身份"
+          },
+          {
+            "key": "C",
+            "text": "在多个路径操作中复用分页参数"
+          },
+          {
+            "key": "D",
+            "text": "替代所有中间件功能"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "依赖注入非常适合处理共享逻辑，比如数据库会话、认证校验、分页参数等。但它并不能替代所有中间件功能，中间件更适合处理全局的请求/响应拦截，两者用途不同。",
+        "knowledge_point": "依赖注入的常见场景",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "在 FastAPI 中，依赖项函数也可以有自己的依赖，形成依赖链。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "FastAPI 支持依赖嵌套。一个依赖函数可以继续用 Depends 声明它自己的依赖，FastAPI 会自动按顺序解析整个依赖树。这让代码可以像搭积木一样组合复用。",
+        "knowledge_point": "依赖嵌套",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3547,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c12",
+    "topic": "HTTPS 的握手过程",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "HTTPS 的握手过程",
+    "summary": "本次题库围绕 HTTPS 握手过程的核心概念和步骤展开，帮助初学者理解 HTTPS 如何建立安全连接。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 HTTPS 握手过程中，客户端发送的第一个消息是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "ClientHello"
+          },
+          {
+            "key": "B",
+            "text": "ServerHello"
+          },
+          {
+            "key": "C",
+            "text": "Certificate"
+          },
+          {
+            "key": "D",
+            "text": "Finished"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "HTTPS 握手的第一步是客户端向服务器发送 ClientHello 消息，其中包含客户端支持的 TLS 版本、加密套件列表和一个随机数等信息。",
+        "knowledge_point": "ClientHello 消息",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "服务器在 HTTPS 握手中发送的证书主要作用是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "证明服务器的身份"
+          },
+          {
+            "key": "B",
+            "text": "加密客户端数据"
+          },
+          {
+            "key": "C",
+            "text": "生成会话密钥"
+          },
+          {
+            "key": "D",
+            "text": "压缩传输数据"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "服务器证书由受信任的证书颁发机构（CA）签发，用于向客户端证明服务器的真实身份，防止中间人攻击。",
+        "knowledge_point": "数字证书的作用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在 HTTPS 握手中，客户端验证服务器证书时，通常会检查以下哪一项？",
+        "options": [
+          {
+            "key": "A",
+            "text": "证书是否由受信任的 CA 签发"
+          },
+          {
+            "key": "B",
+            "text": "证书是否包含服务器的公钥"
+          },
+          {
+            "key": "C",
+            "text": "证书是否在有效期内"
+          },
+          {
+            "key": "D",
+            "text": "以上都是"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "客户端验证证书时，会检查证书的签发机构是否受信任、证书是否在有效期内、证书中的域名是否与访问的域名匹配，以及证书是否包含服务器的公钥等。",
+        "knowledge_point": "证书验证",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些步骤属于 HTTPS 握手过程？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端发送 ClientHello"
+          },
+          {
+            "key": "B",
+            "text": "服务器发送 ServerHello 和证书"
+          },
+          {
+            "key": "C",
+            "text": "客户端验证证书并生成预主密钥"
+          },
+          {
+            "key": "D",
+            "text": "服务器直接发送加密的应用数据"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "HTTPS 握手包括客户端发送 ClientHello、服务器回应 ServerHello 和证书、客户端验证证书并生成预主密钥等步骤。服务器不会在握手完成前直接发送加密的应用数据。",
+        "knowledge_point": "握手步骤",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "HTTPS 握手过程中，客户端和服务器会协商生成一个共享的会话密钥，用于后续加密通信。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "是的，HTTPS 握手的一个重要目的就是让客户端和服务器安全地协商出一个共享的会话密钥，之后双方使用该密钥对传输的数据进行加密和解密。",
+        "knowledge_point": "会话密钥协商",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3359,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

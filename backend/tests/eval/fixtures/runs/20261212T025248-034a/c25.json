@@ -1,0 +1,167 @@
+{
+  "case": {
+    "id": "c25",
+    "topic": "手写一个 LRU 缓存",
+    "count": 5,
+    "difficulty": "hard",
+    "tags": [
+      "code",
+      "algorithm"
+    ]
+  },
+  "output": {
+    "title": "手写 LRU 缓存",
+    "summary": "本次题库围绕 LRU（最近最少使用）缓存的手写实现，涵盖核心数据结构、操作流程、边界条件与常见陷阱，帮助初学者深入理解并正确实现 LRU 缓存。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在手动实现 LRU 缓存时，为了同时保证 get 和 put 操作的平均时间复杂度为 O(1)，最合适的数据结构组合是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "数组 + 哈希表"
+          },
+          {
+            "key": "B",
+            "text": "双向链表 + 哈希表"
+          },
+          {
+            "key": "C",
+            "text": "单向链表 + 哈希表"
+          },
+          {
+            "key": "D",
+            "text": "平衡二叉搜索树 + 哈希表"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "哈希表用于 O(1) 时间定位节点，双向链表用于 O(1) 时间移动节点（因为需要同时操作前后指针）。单向链表无法在 O(1) 时间内删除任意节点（需要前驱指针），数组移动元素是 O(n)，平衡树操作是 O(log n)。因此双向链表 + 哈希表是标准解法。",
+        "knowledge_point": "LRU 数据结构选择",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "使用双向链表 + 哈希表实现 LRU 缓存时，通常将最近使用的节点放在链表的哪个位置？",
+        "options": [
+          {
+            "key": "A",
+            "text": "链表头部"
+          },
+          {
+            "key": "B",
+            "text": "链表尾部"
+          },
+          {
+            "key": "C",
+            "text": "链表中间"
+          },
+          {
+            "key": "D",
+            "text": "任意位置均可"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "常见做法是将最近访问或插入的节点移动到链表头部（或靠近头部），这样链表尾部就是最久未使用的节点，当缓存满时直接删除尾部节点即可。也可以反过来，但需要保证淘汰的是最久未使用的节点。",
+        "knowledge_point": "LRU 链表顺序约定",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在 LRU 缓存的 put 操作中，如果待插入的 key 已经存在，以下哪种处理方式是正确且高效的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "直接覆盖值，并将该节点移动到链表头部"
+          },
+          {
+            "key": "B",
+            "text": "删除旧节点，再插入新节点到链表头部"
+          },
+          {
+            "key": "C",
+            "text": "直接覆盖值，不移动节点位置"
+          },
+          {
+            "key": "D",
+            "text": "忽略本次 put 操作"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "当 key 已存在时，应更新其 value，并将该节点移动到链表头部表示最近使用。直接覆盖并移动是最高效的，因为不需要删除再插入（虽然效果类似，但移动更直接）。选项 B 也可以实现，但多了一步删除和新建节点，效率略低；选项 C 没有更新最近使用顺序，错误；选项 D 不符合 put 语义。",
+        "knowledge_point": "LRU put 操作细节",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 LRU 缓存的手写实现，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "哈希表中存储的 value 应该是指向双向链表节点的指针（或迭代器），而不是直接存储值"
+          },
+          {
+            "key": "B",
+            "text": "当缓存容量为 0 时，put 操作应直接返回，不存储任何数据"
+          },
+          {
+            "key": "C",
+            "text": "每次 get 操作命中后，都需要将该节点移动到链表头部"
+          },
+          {
+            "key": "D",
+            "text": "双向链表可以使用虚拟头尾节点（哨兵）来简化边界操作"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "A 正确：哈希表存节点指针才能 O(1) 定位并操作链表。B 正确：容量为 0 时无法存储任何元素，put 应直接忽略。C 正确：get 命中表示最近使用，必须更新顺序。D 正确：使用哨兵节点可以避免头尾判空，简化代码。",
+        "knowledge_point": "LRU 实现细节与边界",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 LRU 缓存中，如果缓存未满，执行 put 操作时不需要淘汰任何节点。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "LRU 缓存的淘汰仅发生在缓存已满且需要插入新 key 时。如果缓存未满，直接插入新节点并放到链表头部即可，无需淘汰。",
+        "knowledge_point": "LRU 淘汰条件",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4389,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

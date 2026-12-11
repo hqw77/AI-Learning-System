@@ -1,0 +1,144 @@
+{
+  "case": {
+    "id": "c09",
+    "topic": "React useEffect 的依赖数组",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "React useEffect 依赖数组",
+    "summary": "本次题库围绕 React useEffect 的依赖数组展开，帮助你理解依赖数组的作用、常见用法和注意事项。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 React 中，useEffect 的第二个参数（依赖数组）的主要作用是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "决定 effect 函数在哪些变量变化时重新执行"
+          },
+          {
+            "key": "B",
+            "text": "指定 effect 函数只能执行一次"
+          },
+          {
+            "key": "C",
+            "text": "控制组件是否重新渲染"
+          },
+          {
+            "key": "D",
+            "text": "定义 effect 函数的返回值"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "依赖数组用来告诉 React：effect 函数依赖哪些值。当这些值发生变化时，effect 会重新执行。它不直接控制组件渲染，也不决定 effect 只能执行一次（空数组才表示只执行一次）。",
+        "knowledge_point": "依赖数组的作用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "如果 useEffect 的依赖数组是一个空数组 []，那么 effect 函数会在什么时候执行？",
+        "options": [
+          {
+            "key": "A",
+            "text": "组件每次渲染后都执行"
+          },
+          {
+            "key": "B",
+            "text": "只在组件首次挂载后执行一次"
+          },
+          {
+            "key": "C",
+            "text": "只在组件卸载前执行"
+          },
+          {
+            "key": "D",
+            "text": "永远不会执行"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "空依赖数组 [] 表示 effect 不依赖任何会变化的值，因此它只会在组件首次挂载后执行一次。通常用于初始化操作，比如订阅事件或请求数据。",
+        "knowledge_point": "空依赖数组",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下关于 useEffect 依赖数组的说法，哪一项是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "依赖数组中的变量可以随意省略，不会影响 effect 的执行"
+          },
+          {
+            "key": "B",
+            "text": "如果 effect 中用到了某个状态变量，但依赖数组中没有包含它，可能会导致 effect 使用旧的值"
+          },
+          {
+            "key": "C",
+            "text": "依赖数组必须包含组件中所有的状态变量"
+          },
+          {
+            "key": "D",
+            "text": "依赖数组只能包含基本类型，不能包含对象或函数"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "如果 effect 中使用了某个变量，但依赖数组没有包含它，effect 可能不会在变量变化时重新执行，从而读到旧的值（闭包问题）。依赖数组应该包含 effect 中使用的所有响应式值，但不必包含所有状态变量。对象和函数也可以作为依赖。",
+        "knowledge_point": "依赖数组的完整性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 useEffect 依赖数组，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "依赖数组中的值变化时，effect 会重新执行"
+          },
+          {
+            "key": "B",
+            "text": "省略依赖数组时，effect 会在每次渲染后执行"
+          },
+          {
+            "key": "C",
+            "text": "空数组 [] 表示 effect 只执行一次"
+          },
+          {
+            "key": "D",
+            "text": "依赖数组中的值必须全部是基本类型"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A 正确：依赖变化会触发 effect 重新执行。B 正确：不写第二个参数时，effect 在每次渲染后都会执行。C 正确：空数组表示没有依赖，只在挂载后执行一次。D 错误：依赖数组可以包含对象、函数等任何类型的值。",
+        "knowledge_point": "依赖数组的常见用法",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3093,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

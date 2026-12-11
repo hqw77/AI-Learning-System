@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c11",
+    "topic": "CAP 理论与一致性取舍",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "concept",
+      "distributed"
+    ]
+  },
+  "output": {
+    "title": "CAP 理论与一致性取舍",
+    "summary": "本组题目围绕 CAP 理论的基本概念、一致性模型以及实际应用中的取舍策略，帮助初学者理解分布式系统中的核心权衡。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "CAP 理论中的“C”指的是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一致性（Consistency）"
+          },
+          {
+            "key": "B",
+            "text": "可用性（Availability）"
+          },
+          {
+            "key": "C",
+            "text": "分区容错性（Partition tolerance）"
+          },
+          {
+            "key": "D",
+            "text": "并发性（Concurrency）"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "CAP 理论中的 C 代表 Consistency，即一致性。它指的是在分布式系统中，所有节点在同一时间看到的数据是一致的。A 代表可用性，P 代表分区容错性。",
+        "knowledge_point": "CAP 理论基本概念",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "根据 CAP 理论，当网络分区发生时，系统必须在一致性和可用性之间做出选择。以下哪项描述是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "系统可以同时保证一致性和可用性"
+          },
+          {
+            "key": "B",
+            "text": "系统可以同时保证一致性和分区容错性，但会牺牲可用性"
+          },
+          {
+            "key": "C",
+            "text": "系统可以同时保证可用性和分区容错性，但会牺牲一致性"
+          },
+          {
+            "key": "D",
+            "text": "系统可以同时保证三者，无需取舍"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "CAP 理论指出，在分布式系统中，当网络分区（P）发生时，系统无法同时保证一致性（C）和可用性（A）。因此，系统设计时通常需要在 CP（一致性和分区容错性）和 AP（可用性和分区容错性）之间做出选择。选项 C 正确描述了选择 AP 的情况。",
+        "knowledge_point": "CAP 取舍原则",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪种系统通常选择 CP（一致性和分区容错性）模型？",
+        "options": [
+          {
+            "key": "A",
+            "text": "社交媒体feed流"
+          },
+          {
+            "key": "B",
+            "text": "银行转账系统"
+          },
+          {
+            "key": "C",
+            "text": "视频流媒体服务"
+          },
+          {
+            "key": "D",
+            "text": "商品推荐系统"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "银行转账系统对数据一致性要求极高，必须保证转账过程中数据不会出现不一致，因此通常选择 CP 模型，在分区发生时优先保证一致性，可能牺牲部分可用性。而社交媒体、视频流媒体和推荐系统通常更注重可用性，可能选择 AP 模型。",
+        "knowledge_point": "CAP 实际应用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下关于 BASE 理论的描述，哪些是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "BASE 理论是对 CAP 中 AP 模型的延伸"
+          },
+          {
+            "key": "B",
+            "text": "BASE 理论强调最终一致性"
+          },
+          {
+            "key": "C",
+            "text": "BASE 理论要求强一致性"
+          },
+          {
+            "key": "D",
+            "text": "BASE 理论包含基本可用、软状态和最终一致三个要素"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "BASE 理论是 CAP 理论中 AP 模型的延伸，它包含三个要素：基本可用（Basically Available）、软状态（Soft state）和最终一致性（Eventually consistent）。它不要求强一致性，而是允许系统在一段时间内不一致，但最终达到一致。因此选项 A、B、D 正确，C 错误。",
+        "knowledge_point": "BASE 理论",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在分布式系统中，分区容错性（P）通常被认为是必须保证的，因为网络分区不可避免。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "在分布式系统中，网络分区是客观存在的，无法完全避免。因此，分区容错性（P）通常被认为是必须保证的。系统设计时需要在一致性和可用性之间做出取舍，而不是放弃分区容错性。",
+        "knowledge_point": "分区容错性的必要性",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3750,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

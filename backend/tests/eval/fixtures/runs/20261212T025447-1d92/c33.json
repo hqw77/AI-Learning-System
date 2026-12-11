@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c33",
+    "topic": "闭包",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "short",
+      "python"
+    ]
+  },
+  "output": {
+    "title": "闭包",
+    "summary": "本次题库围绕闭包的基本概念、形成条件、常见用途和注意事项展开，帮助初学者轻松掌握闭包的核心知识。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "什么是闭包？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一个函数内部定义的变量"
+          },
+          {
+            "key": "B",
+            "text": "一个能够访问其他函数内部变量的函数"
+          },
+          {
+            "key": "C",
+            "text": "一个没有返回值的函数"
+          },
+          {
+            "key": "D",
+            "text": "一个只能被调用一次的函数"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "闭包简单来说就是一个函数，它可以访问另一个函数作用域中的变量。即使外部函数已经执行完毕，闭包仍然可以记住并访问那些变量。",
+        "knowledge_point": "闭包的定义",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪种情况会形成闭包？",
+        "options": [
+          {
+            "key": "A",
+            "text": "在全局作用域中定义一个变量"
+          },
+          {
+            "key": "B",
+            "text": "在一个函数内部定义另一个函数，并返回这个内部函数"
+          },
+          {
+            "key": "C",
+            "text": "使用 for 循环遍历数组"
+          },
+          {
+            "key": "D",
+            "text": "调用一个没有参数的函数"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "当内部函数被返回到外部，并且内部函数引用了外部函数的变量时，就形成了闭包。这样内部函数就“记住”了外部函数的作用域。",
+        "knowledge_point": "闭包的形成条件",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "闭包的主要用途之一是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "提高代码运行速度"
+          },
+          {
+            "key": "B",
+            "text": "创建私有变量"
+          },
+          {
+            "key": "C",
+            "text": "减少内存占用"
+          },
+          {
+            "key": "D",
+            "text": "自动执行函数"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "闭包可以用来创建私有变量，因为外部无法直接访问闭包内部的变量，只能通过闭包暴露的方法来操作，从而实现数据的封装。",
+        "knowledge_point": "闭包的用途",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于闭包，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "闭包可以访问外部函数的变量"
+          },
+          {
+            "key": "B",
+            "text": "闭包会导致内存泄漏，所以应该避免使用"
+          },
+          {
+            "key": "C",
+            "text": "闭包可以让变量的值在函数执行后仍然保留"
+          },
+          {
+            "key": "D",
+            "text": "每次调用外部函数都会创建一个新的闭包"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "闭包确实能访问外部函数的变量（A 正确），并且能让这些变量在外部函数执行完后依然保留（C 正确）。每次调用外部函数，都会生成一个新的闭包环境（D 正确）。闭包不一定会导致内存泄漏，合理使用是安全的，所以 B 错误。",
+        "knowledge_point": "闭包的特性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "闭包中的变量会被垃圾回收机制立即回收。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "闭包中的变量因为被内部函数引用，所以不会立即被垃圾回收。只要闭包还存在，这些变量就会一直保留在内存中。",
+        "knowledge_point": "闭包与内存",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3170,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c20",
+    "topic": "MySQL 9 相比 8.0 的主要变化",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "MySQL 9 相比 8.0 的主要变化",
+    "summary": "本题库围绕 MySQL 9 与 8.0 版本的主要差异，涵盖新特性、移除功能和默认行为变化，帮助初学者快速掌握升级要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "MySQL 9 中，关于 JavaScript 存储程序的支持，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "MySQL 9 引入了对 JavaScript 存储程序的支持，允许使用 JavaScript 编写存储过程和函数"
+          },
+          {
+            "key": "B",
+            "text": "MySQL 9 完全移除了存储过程功能"
+          },
+          {
+            "key": "C",
+            "text": "MySQL 9 只支持用 Python 编写存储程序"
+          },
+          {
+            "key": "D",
+            "text": "MySQL 9 的存储程序只能用 C 语言编写"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "MySQL 9 的一个亮点是新增了对 JavaScript 存储程序的支持，开发者可以用 JavaScript 来编写存储过程和函数，这为熟悉 JavaScript 的开发者提供了便利。其他选项均不正确：存储过程并未被移除，也不是只支持 Python 或 C。",
+        "knowledge_point": "JavaScript 存储程序",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些是 MySQL 9 相比 MySQL 8.0 发生的变化？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "移除了 mysql_native_password 认证插件"
+          },
+          {
+            "key": "B",
+            "text": "默认启用 caching_sha2_password 认证插件"
+          },
+          {
+            "key": "C",
+            "text": "新增了 VECTOR 数据类型"
+          },
+          {
+            "key": "D",
+            "text": "完全移除了 JSON 数据类型"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "MySQL 9 移除了旧的 mysql_native_password 认证插件，并默认使用更安全的 caching_sha2_password。同时，MySQL 9 引入了 VECTOR 数据类型，用于存储向量数据，支持机器学习等场景。JSON 数据类型并没有被移除，因此 D 错误。",
+        "knowledge_point": "认证插件与数据类型变化",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "MySQL 9 中，mysql_native_password 认证插件仍然被默认启用。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。MySQL 9 已经移除了 mysql_native_password 认证插件，并默认使用 caching_sha2_password。因此该说法不正确。",
+        "knowledge_point": "认证插件变化",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2359,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

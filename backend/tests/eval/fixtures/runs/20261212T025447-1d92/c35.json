@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c35",
+    "topic": "RAG",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "short",
+      "ai"
+    ]
+  },
+  "output": {
+    "title": "RAG（检索增强生成）入门",
+    "summary": "本次题库围绕 RAG（Retrieval-Augmented Generation，检索增强生成）的基本概念、工作流程、关键组件和常见应用场景，帮助初学者快速理解 RAG 是什么、怎么用以及为什么有用。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "RAG 的全称是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Retrieval-Augmented Generation"
+          },
+          {
+            "key": "B",
+            "text": "Random-Access Generation"
+          },
+          {
+            "key": "C",
+            "text": "Reinforced Answer Generation"
+          },
+          {
+            "key": "D",
+            "text": "Rapid Augmented Grammar"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RAG 是 Retrieval-Augmented Generation 的缩写，中文常译为“检索增强生成”。它的核心思路是：在让大模型回答问题之前，先从外部知识库中检索出相关内容，再把这些内容交给模型参考，从而生成更准确、更有依据的回答。",
+        "knowledge_point": "RAG 基本概念",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 RAG 的典型流程中，当用户提出一个问题后，系统通常第一步会做什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "直接让大模型凭记忆生成答案"
+          },
+          {
+            "key": "B",
+            "text": "把问题转换成向量并在知识库中检索相关内容"
+          },
+          {
+            "key": "C",
+            "text": "先微调大模型参数"
+          },
+          {
+            "key": "D",
+            "text": "把问题翻译成英文"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "RAG 的典型流程是：用户提问 → 将问题转换为向量（或关键词）→ 在知识库中检索最相关的文档片段 → 把检索到的内容和问题一起交给大模型 → 模型生成最终答案。所以第一步通常是检索，而不是直接生成或微调模型。",
+        "knowledge_point": "RAG 工作流程",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪一项最可能是 RAG 系统中使用的“外部知识库”？",
+        "options": [
+          {
+            "key": "A",
+            "text": "大模型的参数权重文件"
+          },
+          {
+            "key": "B",
+            "text": "公司内部的产品文档和 FAQ 集合"
+          },
+          {
+            "key": "C",
+            "text": "显卡的驱动程序"
+          },
+          {
+            "key": "D",
+            "text": "操作系统的注册表"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "RAG 中的“外部知识库”是指模型训练时没有见过、但回答问题时需要参考的资料，比如公司内部文档、产品手册、FAQ、网页内容等。大模型参数权重是模型本身的一部分，不是外部知识库；显卡驱动和注册表与 RAG 无关。",
+        "knowledge_point": "RAG 知识库",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 RAG 相比“只用大模型直接回答”的优势？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "可以引用外部最新资料，减少模型知识过时的问题"
+          },
+          {
+            "key": "B",
+            "text": "回答更有依据，方便追溯信息来源"
+          },
+          {
+            "key": "C",
+            "text": "完全不需要大模型参与生成"
+          },
+          {
+            "key": "D",
+            "text": "可以通过更新知识库来补充领域知识，而不必重新训练模型"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "RAG 的主要优势包括：能利用外部最新资料、回答有据可查、通过更新知识库就能补充新知识，而不必重新训练大模型。C 选项错误，因为 RAG 仍然需要大模型来阅读检索到的内容并生成最终回答，检索和生成是配合关系。",
+        "knowledge_point": "RAG 的优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 RAG 中，检索到的文档内容会作为参考信息提供给大模型，帮助它生成更准确的回答。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "这个说法是正确的。RAG 的核心就是“先检索、再生成”：系统先从知识库中找到与问题相关的文档片段，然后把这些片段和用户问题一起交给大模型，模型参考这些内容来组织答案，从而减少胡编乱造、提高准确性。",
+        "knowledge_point": "RAG 基本原理",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3890,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

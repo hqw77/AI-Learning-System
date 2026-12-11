@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c12",
+    "topic": "HTTPS 的握手过程",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "HTTPS 的握手过程",
+    "summary": "本次题库围绕 HTTPS 握手过程展开，涵盖握手基本流程、密钥交换、证书验证和加密通信等核心知识点，帮助初学者理解 HTTPS 如何建立安全连接。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 HTTPS 握手过程中，客户端首先发送什么消息来发起握手？",
+        "options": [
+          {
+            "key": "A",
+            "text": "ClientHello"
+          },
+          {
+            "key": "B",
+            "text": "ServerHello"
+          },
+          {
+            "key": "C",
+            "text": "Certificate"
+          },
+          {
+            "key": "D",
+            "text": "Finished"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "HTTPS 握手开始时，客户端会主动发送 ClientHello 消息，其中包含客户端支持的 TLS 版本、加密套件列表和一个随机数等信息，用来告诉服务器“我想和你建立安全连接”。",
+        "knowledge_point": "握手流程",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "服务器在 HTTPS 握手过程中发送证书的主要目的是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "证明服务器的身份，并传递公钥"
+          },
+          {
+            "key": "B",
+            "text": "加密客户端发送的数据"
+          },
+          {
+            "key": "C",
+            "text": "生成对称加密的会话密钥"
+          },
+          {
+            "key": "D",
+            "text": "压缩传输数据以提高速度"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "服务器发送的数字证书由受信任的证书颁发机构（CA）签发，里面包含服务器的公钥和身份信息。客户端通过验证证书来确认服务器是合法的，并用证书中的公钥来加密后续协商用的数据。",
+        "knowledge_point": "证书验证",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在 HTTPS 握手完成后，客户端和服务器之间使用什么密钥来加密实际传输的数据？",
+        "options": [
+          {
+            "key": "A",
+            "text": "服务器的公钥"
+          },
+          {
+            "key": "B",
+            "text": "服务器的私钥"
+          },
+          {
+            "key": "C",
+            "text": "双方协商出的对称会话密钥"
+          },
+          {
+            "key": "D",
+            "text": "客户端的公钥"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "握手阶段通过非对称加密安全地协商出一个对称密钥（会话密钥）。握手完成后，双方使用这个对称密钥来加密和解密实际传输的数据，因为对称加密速度更快，适合大量数据传输。",
+        "knowledge_point": "密钥交换",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些消息可能出现在 HTTPS 握手过程中？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "ClientHello"
+          },
+          {
+            "key": "B",
+            "text": "ServerHello"
+          },
+          {
+            "key": "C",
+            "text": "Certificate"
+          },
+          {
+            "key": "D",
+            "text": "HTTP GET 请求"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "ClientHello、ServerHello 和 Certificate 都是 TLS 握手阶段的典型消息。而 HTTP GET 请求是在握手完成、安全通道建立之后才发送的应用层数据，不属于握手过程。",
+        "knowledge_point": "握手流程",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "HTTPS 握手过程中，客户端会验证服务器证书是否由受信任的证书颁发机构签发。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "客户端收到服务器证书后，会检查证书是否由受信任的 CA 签发、是否在有效期内、域名是否匹配等。只有验证通过，客户端才会继续握手，确保连接的是真正的服务器。",
+        "knowledge_point": "证书验证",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3375,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

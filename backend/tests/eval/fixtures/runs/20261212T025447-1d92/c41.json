@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c41",
+    "topic": "How does a B+ tree index work",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "B+树索引工作原理",
+    "summary": "本组题目帮助初学者理解B+树索引的基本结构、查找过程、范围查询优势以及适用场景。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在B+树索引中，数据记录（或指向数据记录的指针）通常存储在哪些节点？",
+        "options": [
+          {
+            "key": "A",
+            "text": "所有节点都存储数据记录"
+          },
+          {
+            "key": "B",
+            "text": "只有根节点存储数据记录"
+          },
+          {
+            "key": "C",
+            "text": "只有叶子节点存储数据记录"
+          },
+          {
+            "key": "D",
+            "text": "只有内部节点存储数据记录"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "B+树是一种平衡树，它的内部节点只存储键值（用于导航），而所有实际的数据记录（或指向记录的指针）都存储在叶子节点中。这样设计可以让内部节点容纳更多键值，降低树的高度，减少磁盘I/O次数。",
+        "knowledge_point": "B+树结构",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "B+树索引在以下哪种查询场景中比哈希索引更有优势？",
+        "options": [
+          {
+            "key": "A",
+            "text": "等值查询（如 WHERE id = 100）"
+          },
+          {
+            "key": "B",
+            "text": "范围查询（如 WHERE age BETWEEN 20 AND 30）"
+          },
+          {
+            "key": "C",
+            "text": "精确匹配主键查询"
+          },
+          {
+            "key": "D",
+            "text": "单条记录的唯一性检查"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "哈希索引适合等值查询，但不支持范围查询，因为哈希函数会打乱键的顺序。B+树的叶子节点通过指针按顺序连接，形成有序链表，因此可以高效地执行范围查询和排序操作。",
+        "knowledge_point": "B+树与哈希索引对比",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在B+树中查找一个键值的过程，以下描述正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "从叶子节点开始，向上查找直到根节点"
+          },
+          {
+            "key": "B",
+            "text": "从根节点开始，逐层向下比较键值，直到叶子节点"
+          },
+          {
+            "key": "C",
+            "text": "随机选择一个节点开始查找"
+          },
+          {
+            "key": "D",
+            "text": "直接通过哈希函数定位到叶子节点"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "B+树的查找总是从根节点开始，根据键值比较决定进入哪个子节点，逐层向下，直到到达叶子节点。在叶子节点中再查找具体的键值或记录。这种自顶向下的路径保证了查找效率稳定。",
+        "knowledge_point": "B+树查找过程",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于B+树索引的特点，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "所有叶子节点在同一层，树是平衡的"
+          },
+          {
+            "key": "B",
+            "text": "叶子节点之间通过指针连接，便于范围扫描"
+          },
+          {
+            "key": "C",
+            "text": "内部节点也存储完整的数据记录"
+          },
+          {
+            "key": "D",
+            "text": "B+树的高度通常较低，适合磁盘存储"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "B+树是一种平衡树，所有叶子节点都在同一层（A正确）。叶子节点之间用指针链接成有序链表，方便范围查询（B正确）。内部节点只存键值，不存数据记录（C错误）。由于内部节点可以容纳很多键值，树的高度较低，减少了磁盘访问次数（D正确）。",
+        "knowledge_point": "B+树特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "B+树索引中，内部节点存储了实际的数据记录，而叶子节点只存储键值。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "这个说法正好说反了。B+树的内部节点只存储键值（用于导航），而叶子节点存储实际的数据记录（或指向记录的指针）。这种设计使得内部节点能容纳更多键值，降低树的高度，提高查询效率。",
+        "knowledge_point": "B+树结构",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4015,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

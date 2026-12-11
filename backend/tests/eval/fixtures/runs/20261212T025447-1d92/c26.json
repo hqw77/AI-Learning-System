@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c26",
+    "topic": "用 SQL 查出第二高的薪水",
+    "count": 3,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "sql"
+    ]
+  },
+  "output": {
+    "title": "SQL 查询第二高薪水",
+    "summary": "本次题库围绕使用 SQL 查询第二高薪水这一常见面试题，涵盖基本思路、去重、排序、子查询和边界情况处理。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 SQL 中查询第二高薪水时，以下哪个子句通常用于对薪水进行排序？",
+        "options": [
+          {
+            "key": "A",
+            "text": "GROUP BY"
+          },
+          {
+            "key": "B",
+            "text": "ORDER BY"
+          },
+          {
+            "key": "C",
+            "text": "WHERE"
+          },
+          {
+            "key": "D",
+            "text": "HAVING"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "ORDER BY 用于对查询结果进行排序。要找到第二高薪水，通常需要按薪水降序排列（ORDER BY salary DESC），然后取第二条记录。GROUP BY 用于分组，WHERE 用于过滤行，HAVING 用于过滤分组。",
+        "knowledge_point": "ORDER BY 排序",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些方法可以用来查询第二高的薪水？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 ORDER BY salary DESC 和 LIMIT 1 OFFSET 1"
+          },
+          {
+            "key": "B",
+            "text": "使用子查询找出最高薪水，然后在外层查询中找小于最高薪水的最大值"
+          },
+          {
+            "key": "C",
+            "text": "使用 GROUP BY salary 然后取第二组"
+          },
+          {
+            "key": "D",
+            "text": "使用窗口函数 DENSE_RANK() 按薪水降序排名，然后取排名为 2 的记录"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "A 方法通过排序后跳过第一条取第二条，简单直接；B 方法通过子查询排除最高薪水，再取最大值；D 方法使用窗口函数为每行按薪水降序排名，然后筛选排名为 2 的行。C 方法 GROUP BY 用于分组聚合，不能直接用来取第二组，因此不正确。",
+        "knowledge_point": "第二高薪水的多种实现方式",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "如果表中所有员工的薪水都相同，那么查询第二高薪水的 SQL 语句应该返回 NULL。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "当所有薪水都相同时，不存在“第二高”的薪水（因为最高和第二高是同一个值，但通常题目要求第二高是指严格小于最高薪水的值）。因此，查询第二高薪水的语句应该返回 NULL，表示没有第二高的薪水。",
+        "knowledge_point": "边界情况处理",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2670,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

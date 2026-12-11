@@ -1,0 +1,165 @@
+{
+  "case": {
+    "id": "c39",
+    "topic": "What is the CAP theorem",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "distributed"
+    ]
+  },
+  "output": {
+    "title": "CAP 定理",
+    "summary": "CAP 定理是分布式系统设计的核心理论，指出一致性、可用性和分区容错性三者不可兼得。本题库帮助初学者理解 CAP 的基本概念、权衡选择及实际应用。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "CAP 定理中的“C”代表什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一致性（Consistency）"
+          },
+          {
+            "key": "B",
+            "text": "可用性（Availability）"
+          },
+          {
+            "key": "C",
+            "text": "分区容错性（Partition tolerance）"
+          },
+          {
+            "key": "D",
+            "text": "并发性（Concurrency）"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "CAP 中的 C 是 Consistency，即一致性。它意味着所有节点在同一时间看到的数据是相同的。初学者可以把它想象成所有副本的数据时刻保持同步。",
+        "knowledge_point": "CAP 定理的基本概念",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "根据 CAP 定理，分布式系统最多可以同时满足几个特性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "1 个"
+          },
+          {
+            "key": "B",
+            "text": "2 个"
+          },
+          {
+            "key": "C",
+            "text": "3 个"
+          },
+          {
+            "key": "D",
+            "text": "0 个"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "CAP 定理指出，一个分布式系统最多只能同时满足一致性（C）、可用性（A）和分区容错性（P）中的两个。因为网络分区不可避免，所以实际系统通常是在 C 和 A 之间做取舍。",
+        "knowledge_point": "CAP 定理的核心结论",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在实际的分布式系统中，为什么通常必须保证分区容错性（P）？",
+        "options": [
+          {
+            "key": "A",
+            "text": "因为网络分区是不可避免的"
+          },
+          {
+            "key": "B",
+            "text": "因为分区容错性可以提高系统性能"
+          },
+          {
+            "key": "C",
+            "text": "因为分区容错性可以降低开发成本"
+          },
+          {
+            "key": "D",
+            "text": "因为分区容错性可以保证数据一致性"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "分布式系统由多个节点通过网络连接，网络故障、延迟或断开导致的分区是客观存在的，无法完全避免。因此，设计系统时必须考虑分区容错性（P），然后根据业务需求在一致性和可用性之间选择。",
+        "knowledge_point": "CAP 定理的实际应用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些系统或场景通常倾向于保证可用性（A）和分区容错性（P），而牺牲强一致性（C）？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "电商网站的商品浏览页面"
+          },
+          {
+            "key": "B",
+            "text": "银行转账系统"
+          },
+          {
+            "key": "C",
+            "text": "社交媒体动态推送"
+          },
+          {
+            "key": "D",
+            "text": "库存扣减系统"
+          }
+        ],
+        "answer": [
+          "A",
+          "C"
+        ],
+        "explanation": "电商商品浏览和社交媒体动态推送对实时强一致性要求不高，但需要系统始终可用、响应快速，因此常选择 AP（可用性+分区容错性）。银行转账和库存扣减涉及资金和关键数据，通常需要强一致性，倾向于 CP（一致性+分区容错性）。",
+        "knowledge_point": "CAP 定理的权衡选择",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "CAP 定理意味着一个分布式系统可以同时完美满足一致性、可用性和分区容错性。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。CAP 定理明确指出，分布式系统最多只能同时满足两个特性，无法三者兼得。因此，不存在同时完美满足 C、A、P 的系统。",
+        "knowledge_point": "CAP 定理的核心结论",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3687,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,165 @@
+{
+  "case": {
+    "id": "c43",
+    "topic": "REST vs GraphQL trade-offs",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "api"
+    ]
+  },
+  "output": {
+    "title": "REST 与 GraphQL 的权衡",
+    "summary": "本次题库围绕 REST 和 GraphQL 两种 API 设计风格的核心差异、适用场景及优缺点展开，帮助初学者理解如何根据项目需求选择合适的方案。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "以下哪一项是 GraphQL 的典型优势？",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端可以精确指定需要的数据字段，避免过度获取"
+          },
+          {
+            "key": "B",
+            "text": "天然支持 HTTP 缓存，无需额外配置"
+          },
+          {
+            "key": "C",
+            "text": "每个资源都有唯一的 URL，便于理解"
+          },
+          {
+            "key": "D",
+            "text": "服务端实现简单，无需定义 schema"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "GraphQL 允许客户端在查询中声明所需字段，服务端只返回这些字段，从而减少不必要的数据传输。B 和 C 是 REST 的常见特点；D 错误，因为 GraphQL 需要定义 schema。",
+        "knowledge_point": "GraphQL 数据获取优势",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "REST 架构中，通常使用什么来标识资源？",
+        "options": [
+          {
+            "key": "A",
+            "text": "HTTP 方法"
+          },
+          {
+            "key": "B",
+            "text": "URL 路径"
+          },
+          {
+            "key": "C",
+            "text": "请求头"
+          },
+          {
+            "key": "D",
+            "text": "查询参数"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "REST 风格中，每个资源通过唯一的 URL 路径来标识，例如 /users/1。HTTP 方法表示操作类型，查询参数常用于过滤，但不是资源标识的主要方式。",
+        "knowledge_point": "REST 资源标识",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "关于 REST 和 GraphQL 的版本管理，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "REST 通常通过 URL 版本化（如 /v1/users），GraphQL 推荐通过 schema 演进避免版本化"
+          },
+          {
+            "key": "B",
+            "text": "GraphQL 必须使用 URL 版本化，REST 不需要"
+          },
+          {
+            "key": "C",
+            "text": "两者都必须使用 URL 版本化"
+          },
+          {
+            "key": "D",
+            "text": "两者都不需要版本管理"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "REST API 常通过 URL 路径（如 /v1/）或请求头来管理版本。GraphQL 则倾向于通过添加新字段、废弃旧字段等方式演进 schema，减少版本化需求。",
+        "knowledge_point": "API 版本管理",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 REST 相比 GraphQL 可能具备的优势？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "可以利用 HTTP 缓存机制（如 CDN）提高性能"
+          },
+          {
+            "key": "B",
+            "text": "客户端可以精确控制返回字段，减少数据量"
+          },
+          {
+            "key": "C",
+            "text": "接口简单直观，易于理解和调试"
+          },
+          {
+            "key": "D",
+            "text": "天然支持批量请求，一次获取多个资源"
+          }
+        ],
+        "answer": [
+          "A",
+          "C"
+        ],
+        "explanation": "REST 使用标准 HTTP 方法，可以方便地利用 HTTP 缓存（如 CDN）。同时，REST 的 URL 和状态码直观，易于调试。B 是 GraphQL 的优势；D 错误，REST 通常需要多次请求获取多个资源，而 GraphQL 可以一次查询获取多个资源。",
+        "knowledge_point": "REST 优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "GraphQL 允许客户端在一次请求中获取多个资源的数据，从而减少网络请求次数。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "GraphQL 的核心特点之一是客户端可以在单个查询中请求多个资源及其关联字段，服务端会一次性返回所有数据，这有助于减少网络往返次数。",
+        "knowledge_point": "GraphQL 批量获取",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3702,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

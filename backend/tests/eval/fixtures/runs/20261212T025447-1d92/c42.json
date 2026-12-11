@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c42",
+    "topic": "Difference between processes and threads",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "english",
+      "os"
+    ]
+  },
+  "output": {
+    "title": "进程与线程的区别",
+    "summary": "本组题目围绕进程与线程的基本概念、区别以及常见应用场景，帮助初学者掌握操作系统中的核心知识点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "关于进程和线程，以下哪项描述是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "进程是CPU调度的基本单位，线程是资源分配的基本单位"
+          },
+          {
+            "key": "B",
+            "text": "线程是CPU调度的基本单位，进程是资源分配的基本单位"
+          },
+          {
+            "key": "C",
+            "text": "进程和线程都是资源分配的基本单位"
+          },
+          {
+            "key": "D",
+            "text": "进程和线程都是CPU调度的基本单位"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "在操作系统中，进程是系统进行资源分配和调度的基本单位，而线程是CPU调度和分派的基本单位。一个进程可以包含多个线程，这些线程共享进程的资源。",
+        "knowledge_point": "进程与线程的基本概念",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪项资源是同一进程内的多个线程所共享的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "栈指针"
+          },
+          {
+            "key": "B",
+            "text": "寄存器"
+          },
+          {
+            "key": "C",
+            "text": "程序计数器"
+          },
+          {
+            "key": "D",
+            "text": "代码段和数据段"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "同一进程内的线程共享进程的地址空间，包括代码段、数据段、堆等资源。但每个线程有自己独立的栈、寄存器组和程序计数器，这些是线程私有的。",
+        "knowledge_point": "线程共享与私有资源",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "与进程相比，线程的主要优势是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "线程的创建和切换开销更小"
+          },
+          {
+            "key": "B",
+            "text": "线程之间完全独立，不会相互影响"
+          },
+          {
+            "key": "C",
+            "text": "线程拥有独立的内存空间，更安全"
+          },
+          {
+            "key": "D",
+            "text": "线程的并发性比进程更好"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "线程的创建、销毁和切换开销都比进程小，因为线程共享进程的资源，不需要像进程那样分配独立的地址空间。但线程之间共享资源，一个线程崩溃可能影响整个进程。",
+        "knowledge_point": "线程的优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下关于进程和线程的说法，哪些是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "进程拥有独立的地址空间，线程共享所属进程的地址空间"
+          },
+          {
+            "key": "B",
+            "text": "线程之间通信比进程之间通信更简单"
+          },
+          {
+            "key": "C",
+            "text": "一个进程崩溃后，其内的线程仍可继续运行"
+          },
+          {
+            "key": "D",
+            "text": "进程切换比线程切换开销大"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "进程有独立的地址空间，线程共享进程的地址空间（A正确）。线程间通信可以直接读写共享内存，而进程间通信需要借助IPC机制，因此线程通信更简单（B正确）。进程崩溃会导致其所有线程终止（C错误）。进程切换需要切换地址空间等，开销比线程切换大（D正确）。",
+        "knowledge_point": "进程与线程的区别",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "线程是操作系统资源分配的基本单位。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "进程才是操作系统资源分配的基本单位，线程是CPU调度的基本单位。线程共享进程的资源，不单独拥有资源分配。",
+        "knowledge_point": "进程与线程的基本概念",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3562,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

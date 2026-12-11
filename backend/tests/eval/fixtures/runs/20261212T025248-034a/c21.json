@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c21",
+    "topic": "最近一年 React 官方推荐的状态管理方案",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "React 官方推荐的状态管理方案",
+    "summary": "本组题目围绕 React 官方近期推荐的状态管理方案，涵盖内置 Hooks、状态提升、Context、外部状态库以及选择原则，帮助初学者建立清晰认知。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "React 官方文档中，对于组件内部简单状态管理，最推荐使用以下哪种方式？",
+        "options": [
+          {
+            "key": "A",
+            "text": "useState 或 useReducer Hook"
+          },
+          {
+            "key": "B",
+            "text": "Redux"
+          },
+          {
+            "key": "C",
+            "text": "MobX"
+          },
+          {
+            "key": "D",
+            "text": "全局变量"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "React 官方推荐优先使用内置的 useState 或 useReducer 来管理组件内部状态。它们简单直接，不需要引入额外库。Redux、MobX 等外部库更适合复杂场景，而全局变量无法触发组件重新渲染。",
+        "knowledge_point": "内置状态管理 Hooks",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "关于 React 状态管理，以下哪些说法符合官方推荐？",
+        "options": [
+          {
+            "key": "A",
+            "text": "优先使用内置 Hooks 管理局部状态"
+          },
+          {
+            "key": "B",
+            "text": "当多个组件需要共享状态时，可以考虑状态提升或 Context"
+          },
+          {
+            "key": "C",
+            "text": "任何状态都应该放到 Redux 中管理"
+          },
+          {
+            "key": "D",
+            "text": "选择外部状态库时应根据应用复杂度和团队习惯"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "React 官方建议：局部状态用内置 Hooks；跨组件共享状态可以用状态提升或 Context；外部状态库（如 Redux）不是必须的，应根据应用复杂度和团队习惯选择。把所有状态都放入 Redux 会增加不必要的复杂度，不是官方推荐做法。",
+        "knowledge_point": "状态管理方案选择原则",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "React 官方推荐使用 Context 来替代所有组件的状态管理，包括局部状态。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。Context 主要用于跨组件层级共享状态，避免层层传递 props。对于组件内部的局部状态，官方推荐使用 useState 或 useReducer。Context 并不适合替代所有状态管理，滥用可能导致性能问题。",
+        "knowledge_point": "Context 的适用场景",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2562,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

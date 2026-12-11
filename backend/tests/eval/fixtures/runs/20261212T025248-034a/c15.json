@@ -1,0 +1,107 @@
+{
+  "case": {
+    "id": "c15",
+    "topic": "死锁的四个必要条件",
+    "count": 3,
+    "difficulty": "easy",
+    "tags": [
+      "concept",
+      "os"
+    ]
+  },
+  "output": {
+    "title": "死锁的四个必要条件",
+    "summary": "本次题库围绕死锁的四个必要条件展开，帮助初学者理解互斥、占有并等待、非抢占和循环等待的含义，并能够判断和识别这些条件。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "以下哪一项是死锁的四个必要条件之一？",
+        "options": [
+          {
+            "key": "A",
+            "text": "互斥条件"
+          },
+          {
+            "key": "B",
+            "text": "并发条件"
+          },
+          {
+            "key": "C",
+            "text": "同步条件"
+          },
+          {
+            "key": "D",
+            "text": "异步条件"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "死锁的四个必要条件包括：互斥条件、占有并等待条件、非抢占条件和循环等待条件。互斥条件是指资源一次只能被一个进程使用。其他选项如并发、同步、异步不是死锁的必要条件。",
+        "knowledge_point": "死锁的四个必要条件",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些属于死锁的四个必要条件？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "互斥条件"
+          },
+          {
+            "key": "B",
+            "text": "占有并等待条件"
+          },
+          {
+            "key": "C",
+            "text": "非抢占条件"
+          },
+          {
+            "key": "D",
+            "text": "循环等待条件"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "死锁的四个必要条件正是：互斥条件、占有并等待条件、非抢占条件和循环等待条件。这四个条件同时满足时，系统才可能发生死锁。",
+        "knowledge_point": "死锁的四个必要条件",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "死锁的四个必要条件是互斥、占有并等待、非抢占和循环等待。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "这个说法是正确的。死锁的四个必要条件就是互斥条件、占有并等待条件、非抢占条件和循环等待条件。记住这四个条件有助于理解死锁是如何产生的。",
+        "knowledge_point": "死锁的四个必要条件",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2171,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

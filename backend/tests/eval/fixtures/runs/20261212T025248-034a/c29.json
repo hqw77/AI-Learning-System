@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c29",
+    "topic": "FastAPI 的依赖注入怎么用",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "backend"
+    ]
+  },
+  "output": {
+    "title": "FastAPI 依赖注入入门",
+    "summary": "本次题库围绕 FastAPI 依赖注入的基本用法、常见场景和注意事项，帮助初学者快速掌握如何用 Depends 组织可复用的依赖。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 FastAPI 中，声明一个依赖最常用的方式是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 @app.dependency 装饰器"
+          },
+          {
+            "key": "B",
+            "text": "在路径操作函数的参数中使用 Depends()"
+          },
+          {
+            "key": "C",
+            "text": "在路由装饰器中传入 dependencies 参数"
+          },
+          {
+            "key": "D",
+            "text": "使用 import 语句直接导入依赖函数"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "FastAPI 的依赖注入主要通过 Depends 来实现。你只需要在路径操作函数的参数上写 Depends(依赖函数)，FastAPI 就会在调用函数前自动执行这个依赖，并把结果作为参数传进来。选项 A 中的 @app.dependency 并不存在；选项 C 的 dependencies 参数虽然也能声明依赖，但不是最常用、最核心的声明方式；选项 D 只是普通导入，不会触发依赖注入。",
+        "knowledge_point": "Depends 的基本用法",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "下面关于 FastAPI 依赖注入的说法，哪一项是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "依赖函数只能返回字典类型"
+          },
+          {
+            "key": "B",
+            "text": "依赖函数不能有参数"
+          },
+          {
+            "key": "C",
+            "text": "依赖函数可以继续声明自己的依赖，形成依赖链"
+          },
+          {
+            "key": "D",
+            "text": "依赖注入只能用于数据库连接，不能用于权限校验"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "FastAPI 的依赖可以层层嵌套：一个依赖函数本身也可以使用 Depends 声明它自己的依赖，FastAPI 会自动按顺序解析，形成依赖链。依赖函数可以返回任意类型，也可以有参数，还可以用于权限校验、分页参数、公共查询参数等很多场景。因此 A、B、D 都不正确。",
+        "knowledge_point": "依赖链与依赖复用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "以下哪些场景适合使用 FastAPI 的依赖注入？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "多个接口都需要获取当前登录用户"
+          },
+          {
+            "key": "B",
+            "text": "多个接口都需要分页参数（skip、limit）"
+          },
+          {
+            "key": "C",
+            "text": "在接口中临时写一个 for 循环处理列表"
+          },
+          {
+            "key": "D",
+            "text": "多个接口都需要校验请求头中的 API Key"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "依赖注入特别适合抽取多个接口共用的逻辑，比如获取当前用户、解析分页参数、校验 API Key 等。把这些逻辑写成依赖函数后，可以在不同接口中复用，代码更清晰。选项 C 只是一个普通的循环操作，和依赖注入没有直接关系，不需要做成依赖。",
+        "knowledge_point": "依赖注入的适用场景",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "在 FastAPI 中，使用 Depends 声明的依赖函数，其返回值会自动作为路径操作函数对应参数的实参传入。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "这是 Depends 的核心行为。比如写 def get_db(): ...，然后在接口参数中写 db=Depends(get_db)，FastAPI 会先调用 get_db()，再把它的返回值赋给 db 参数。这样依赖函数的结果就能直接供接口使用。",
+        "knowledge_point": "Depends 的返回值传递",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3813,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

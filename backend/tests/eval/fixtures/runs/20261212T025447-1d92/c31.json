@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c31",
+    "topic": "TCP",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "short",
+      "network"
+    ]
+  },
+  "output": {
+    "title": "TCP 基础入门",
+    "summary": "本组题目围绕 TCP（传输控制协议）的基本概念、核心机制和常见特性展开，帮助初学者快速掌握 TCP 的关键知识点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "TCP 协议工作在 OSI 模型的哪一层？",
+        "options": [
+          {
+            "key": "A",
+            "text": "应用层"
+          },
+          {
+            "key": "B",
+            "text": "传输层"
+          },
+          {
+            "key": "C",
+            "text": "网络层"
+          },
+          {
+            "key": "D",
+            "text": "数据链路层"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "TCP 是传输层协议，负责在不可靠的网络层之上提供可靠的、面向连接的数据传输服务。应用层有 HTTP、FTP 等，网络层有 IP 协议，数据链路层有以太网等。",
+        "knowledge_point": "TCP 在 OSI 模型中的位置",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "TCP 建立连接时使用的“三次握手”过程，以下哪一项是正确的顺序？",
+        "options": [
+          {
+            "key": "A",
+            "text": "SYN → SYN-ACK → ACK"
+          },
+          {
+            "key": "B",
+            "text": "SYN → ACK → SYN-ACK"
+          },
+          {
+            "key": "C",
+            "text": "ACK → SYN → SYN-ACK"
+          },
+          {
+            "key": "D",
+            "text": "SYN-ACK → SYN → ACK"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "三次握手的过程是：客户端发送 SYN 报文；服务器回复 SYN-ACK 报文；客户端再发送 ACK 报文。这样双方都确认了彼此的发送和接收能力，连接建立完成。",
+        "knowledge_point": "TCP 三次握手",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "TCP 协议的主要特点是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "无连接、不可靠"
+          },
+          {
+            "key": "B",
+            "text": "面向连接、可靠"
+          },
+          {
+            "key": "C",
+            "text": "面向连接、不可靠"
+          },
+          {
+            "key": "D",
+            "text": "无连接、可靠"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "TCP 是面向连接的协议，通信前需要建立连接，通信结束后释放连接。它通过确认、重传、序号等机制保证数据可靠传输，不丢失、不重复、按序到达。",
+        "knowledge_point": "TCP 的基本特性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 TCP 协议提供的功能或机制？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "流量控制"
+          },
+          {
+            "key": "B",
+            "text": "拥塞控制"
+          },
+          {
+            "key": "C",
+            "text": "差错检测与重传"
+          },
+          {
+            "key": "D",
+            "text": "广播传输"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "TCP 提供流量控制（防止发送方压垮接收方）、拥塞控制（防止网络过载）、差错检测与重传（保证数据正确到达）。TCP 是点对点通信，不支持广播传输。",
+        "knowledge_point": "TCP 的核心机制",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "TCP 连接释放时，主动关闭方会进入 TIME_WAIT 状态，并等待 2MSL 时间后才真正关闭连接。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "TCP 四次挥手中，主动关闭方在发送最后一个 ACK 后进入 TIME_WAIT 状态，等待 2 倍的最大报文段生存时间（2MSL）。这样做是为了确保最后一个 ACK 能到达对方，并让旧连接的重复报文在网络中消失，避免影响新连接。",
+        "knowledge_point": "TCP 四次挥手与 TIME_WAIT",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3187,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

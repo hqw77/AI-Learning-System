@@ -1,0 +1,137 @@
+{
+  "case": {
+    "id": "c09",
+    "topic": "React useEffect 的依赖数组",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "React useEffect 的依赖数组",
+    "summary": "本次题库围绕 React useEffect 的依赖数组展开，帮助初学者理解依赖数组的作用、常见用法和注意事项。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 React 中，useEffect 的第二个参数（依赖数组）的主要作用是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "决定 effect 函数在哪些值变化时重新执行"
+          },
+          {
+            "key": "B",
+            "text": "指定 effect 函数只能执行一次"
+          },
+          {
+            "key": "C",
+            "text": "控制组件是否重新渲染"
+          },
+          {
+            "key": "D",
+            "text": "定义 effect 函数的返回值"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "依赖数组告诉 React：只有当数组中的某个值发生变化时，才重新执行 effect 函数。如果数组为空，effect 只会在组件挂载时执行一次；如果不传第二个参数，effect 会在每次渲染后都执行。",
+        "knowledge_point": "useEffect 依赖数组的作用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪个 useEffect 写法表示“只在组件挂载时执行一次，卸载时清理”？",
+        "options": [
+          {
+            "key": "A",
+            "text": "useEffect(() => { ... });"
+          },
+          {
+            "key": "B",
+            "text": "useEffect(() => { ... }, []);"
+          },
+          {
+            "key": "C",
+            "text": "useEffect(() => { ... }, [count]);"
+          },
+          {
+            "key": "D",
+            "text": "useEffect(() => { ... }, null);"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "传入空数组 [] 作为依赖数组时，effect 函数只会在组件挂载后执行一次，并且如果返回了清理函数，它会在组件卸载时执行。不传第二个参数则每次渲染后都执行；传入 [count] 则 count 变化时执行。",
+        "knowledge_point": "空依赖数组的用法",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "关于 useEffect 的依赖数组，以下说法正确的有哪些？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "依赖数组中的值可以是 state、props 或组件内定义的变量"
+          },
+          {
+            "key": "B",
+            "text": "如果依赖数组为空，effect 只执行一次"
+          },
+          {
+            "key": "C",
+            "text": "不传依赖数组时，effect 会在每次渲染后执行"
+          },
+          {
+            "key": "D",
+            "text": "依赖数组中的值发生变化时，effect 一定会重新执行"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "依赖数组可以包含 state、props 或组件内定义的变量；空数组表示只执行一次；不传数组则每次渲染后都执行；当依赖数组中的某个值发生变化时，effect 会重新执行。注意：React 使用 Object.is 比较依赖项，所以对象或数组引用变化也会触发 effect。",
+        "knowledge_point": "依赖数组的常见规则",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "在 useEffect 中，如果依赖数组包含了某个 state，那么当这个 state 更新时，effect 函数会重新执行。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "是的，依赖数组中的 state 更新后，React 会重新执行 effect 函数。这是 useEffect 响应状态变化的基本机制。",
+        "knowledge_point": "依赖数组与 state 更新",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3327,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c44",
+    "topic": "二叉树的三种遍历",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "difficulty",
+      "algorithm"
+    ]
+  },
+  "output": {
+    "title": "二叉树的三种遍历",
+    "summary": "本组题目围绕二叉树的前序、中序和后序遍历展开，帮助初学者掌握三种遍历的访问顺序、代码实现思路以及由遍历序列还原树结构的基本方法。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "二叉树的前序遍历（Preorder Traversal）的访问顺序是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "左子树 → 根节点 → 右子树"
+          },
+          {
+            "key": "B",
+            "text": "根节点 → 左子树 → 右子树"
+          },
+          {
+            "key": "C",
+            "text": "左子树 → 右子树 → 根节点"
+          },
+          {
+            "key": "D",
+            "text": "右子树 → 根节点 → 左子树"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "前序遍历的口诀是“根左右”：先访问根节点，再递归遍历左子树，最后递归遍历右子树。其他选项分别对应中序（左根右）、后序（左右根）等顺序，注意区分。",
+        "knowledge_point": "前序遍历顺序",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "二叉树的中序遍历（Inorder Traversal）的访问顺序是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "根节点 → 左子树 → 右子树"
+          },
+          {
+            "key": "B",
+            "text": "左子树 → 根节点 → 右子树"
+          },
+          {
+            "key": "C",
+            "text": "左子树 → 右子树 → 根节点"
+          },
+          {
+            "key": "D",
+            "text": "右子树 → 左子树 → 根节点"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "中序遍历的口诀是“左根右”：先递归遍历左子树，再访问根节点，最后递归遍历右子树。对于二叉搜索树，中序遍历会得到一个有序序列，这是中序遍历的一个重要应用。",
+        "knowledge_point": "中序遍历顺序",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "已知一棵二叉树的前序遍历序列为 [A, B, D, E, C, F]，中序遍历序列为 [D, B, E, A, C, F]，则这棵树的根节点是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "A"
+          },
+          {
+            "key": "B",
+            "text": "B"
+          },
+          {
+            "key": "C",
+            "text": "C"
+          },
+          {
+            "key": "D",
+            "text": "D"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "前序遍历的第一个节点一定是整棵树的根节点。题目中前序序列的第一个元素是 A，所以根节点是 A。再结合中序序列，A 左边的 [D, B, E] 构成左子树，右边的 [C, F] 构成右子树。",
+        "knowledge_point": "由遍历序列确定根节点",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于二叉树的遍历，下列说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "前序遍历的第一个节点一定是根节点"
+          },
+          {
+            "key": "B",
+            "text": "后序遍历的最后一个节点一定是根节点"
+          },
+          {
+            "key": "C",
+            "text": "中序遍历的最后一个节点一定是根节点"
+          },
+          {
+            "key": "D",
+            "text": "三种遍历都可以用递归方式实现"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "前序遍历先访问根，所以第一个节点是根；后序遍历最后访问根，所以最后一个节点是根；三种遍历都有自然的递归定义，因此都可以用递归实现。中序遍历的顺序是“左根右”，根节点在中间，不一定是最后一个节点，所以 C 错误。",
+        "knowledge_point": "遍历序列性质与递归实现",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "二叉树的后序遍历（Postorder Traversal）的访问顺序是“左子树 → 右子树 → 根节点”。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "后序遍历的口诀是“左右根”：先递归遍历左子树，再递归遍历右子树，最后访问根节点。因此该说法正确。",
+        "knowledge_point": "后序遍历顺序",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3140,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

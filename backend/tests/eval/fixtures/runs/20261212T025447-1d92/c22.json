@@ -1,0 +1,107 @@
+{
+  "case": {
+    "id": "c22",
+    "topic": "2026 年前端构建工具的主流选择",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "2026 年前端构建工具的主流选择",
+    "summary": "本组题目围绕 2026 年前端构建工具的主流选择展开，涵盖 Vite、Webpack、Rspack、Turbopack 等工具的特点与适用场景，帮助初学者快速了解当前构建工具生态。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 2026 年的前端开发中，以下哪个构建工具通常被认为具有最快的冷启动速度，并且基于原生 ES 模块（ESM）提供开发服务器？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Webpack"
+          },
+          {
+            "key": "B",
+            "text": "Vite"
+          },
+          {
+            "key": "C",
+            "text": "Gulp"
+          },
+          {
+            "key": "D",
+            "text": "Parcel"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Vite 利用浏览器原生 ES 模块支持，在开发环境下无需打包即可启动服务器，因此冷启动速度非常快。Webpack 需要先打包再启动，速度相对较慢；Gulp 是任务运行器，不是打包工具；Parcel 虽然也强调零配置，但启动速度通常不如 Vite。",
+        "knowledge_point": "Vite 的核心特性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些构建工具在 2026 年仍然被广泛使用或受到关注？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "Webpack"
+          },
+          {
+            "key": "B",
+            "text": "Vite"
+          },
+          {
+            "key": "C",
+            "text": "Rspack"
+          },
+          {
+            "key": "D",
+            "text": "Turbopack"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "Webpack 作为老牌构建工具，生态成熟，仍有大量项目在使用；Vite 凭借快速的开发体验成为主流选择；Rspack 是基于 Rust 的高性能构建工具，兼容 Webpack 生态，近年发展迅速；Turbopack 是 Vercel 推出的基于 Rust 的增量构建工具，也在持续演进中。因此四个选项都是 2026 年值得关注的主流或新兴构建工具。",
+        "knowledge_point": "主流构建工具概览",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "Rspack 是一个基于 Rust 编写的构建工具，它完全兼容 Webpack 的配置和插件生态。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "Rspack 确实使用 Rust 语言编写，以提供更高的构建性能。它的设计目标之一就是兼容 Webpack 的配置和插件生态，让现有 Webpack 项目可以较低成本迁移。因此该说法正确。",
+        "knowledge_point": "Rspack 的特点",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2719,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

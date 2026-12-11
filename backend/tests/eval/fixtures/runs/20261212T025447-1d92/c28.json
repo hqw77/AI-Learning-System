@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c28",
+    "topic": "实现 JavaScript 的防抖与节流",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "JavaScript 防抖与节流",
+    "summary": "本次题库围绕 JavaScript 中防抖（debounce）与节流（throttle）的概念、实现方式及适用场景展开，帮助初学者掌握这两种优化高频事件处理的常用技巧。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "关于防抖（debounce）函数的描述，以下哪一项是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "在事件被触发后，立即执行一次函数，然后忽略后续触发"
+          },
+          {
+            "key": "B",
+            "text": "在事件被触发后，延迟一段时间再执行函数，如果在这段时间内再次触发，则重新计时"
+          },
+          {
+            "key": "C",
+            "text": "按照固定的时间间隔执行函数，无论事件触发多频繁"
+          },
+          {
+            "key": "D",
+            "text": "只在事件第一次触发时执行函数，之后不再执行"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "防抖的核心是“延迟执行+重新计时”。比如你设置延迟 500 毫秒，每次触发事件都会取消之前的计时器并重新开始计时，直到 500 毫秒内没有再次触发，函数才会真正执行。选项 A 描述的是节流的一种形式（立即执行版节流），选项 C 描述的是节流，选项 D 描述不准确。",
+        "knowledge_point": "防抖的概念",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪个场景最适合使用节流（throttle）函数？",
+        "options": [
+          {
+            "key": "A",
+            "text": "搜索框输入时，等用户停止输入后再发送请求"
+          },
+          {
+            "key": "B",
+            "text": "页面滚动时，每隔一段时间计算一次滚动位置以更新导航高亮"
+          },
+          {
+            "key": "C",
+            "text": "按钮点击后，防止用户连续点击多次提交表单"
+          },
+          {
+            "key": "D",
+            "text": "窗口大小改变时，等用户停止调整后再重新布局"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "节流是让函数在固定时间间隔内最多执行一次，适合需要“持续触发但控制频率”的场景，比如滚动事件中定期计算位置。选项 A 和 D 更适合防抖（等停止后再执行），选项 C 虽然也可以用防抖，但通常用“禁用按钮”或“节流”来防止重复提交，不过最典型的节流场景是 B。",
+        "knowledge_point": "节流的应用场景",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "下面是一个简单的防抖函数实现，其中缺失的代码应该是什么？\n\nfunction debounce(fn, delay) {\n  let timer = null;\n  return function(...args) {\n    // 缺失代码\n    timer = setTimeout(() => {\n      fn.apply(this, args);\n    }, delay);\n  };\n}",
+        "options": [
+          {
+            "key": "A",
+            "text": "if (timer) clearTimeout(timer);"
+          },
+          {
+            "key": "B",
+            "text": "if (timer) return;"
+          },
+          {
+            "key": "C",
+            "text": "timer = null;"
+          },
+          {
+            "key": "D",
+            "text": "fn.apply(this, args);"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "防抖的关键是在每次触发时清除之前的定时器，然后重新设置新的定时器。所以缺失的代码应该是 `if (timer) clearTimeout(timer);`。选项 B 会导致后续触发被忽略，不符合防抖逻辑；选项 C 只是清空变量，没有取消定时器；选项 D 会立即执行函数，也不是防抖。",
+        "knowledge_point": "防抖的实现",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于防抖和节流的区别，以下说法正确的有哪些？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "防抖是等事件停止触发一段时间后才执行函数，节流是固定时间间隔内最多执行一次"
+          },
+          {
+            "key": "B",
+            "text": "防抖和节流都可以用于优化高频事件，但适用场景不同"
+          },
+          {
+            "key": "C",
+            "text": "防抖一定会立即执行函数，节流一定会延迟执行函数"
+          },
+          {
+            "key": "D",
+            "text": "节流可以通过时间戳或定时器两种方式实现"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "选项 A 正确描述了防抖和节流的核心区别；选项 B 正确，两者都是优化高频事件的手段，但防抖适合“等停止后执行”，节流适合“控制执行频率”；选项 C 错误，防抖可以立即执行（如 leading 模式），节流也可以立即执行（时间戳版），并非固定；选项 D 正确，节流常用时间戳和定时器两种实现方式。",
+        "knowledge_point": "防抖与节流的区别",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "防抖函数可以保证在事件持续触发期间，函数一次都不会执行。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "这个说法不完全正确。标准的防抖函数在事件持续触发期间确实不会执行，直到停止触发并等待延迟时间后才执行一次。但防抖可以配置为“立即执行”模式（leading 模式），即在第一次触发时立即执行一次，然后等待停止后再执行。所以不能一概而论说“一次都不会执行”。",
+        "knowledge_point": "防抖的执行时机",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4875,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

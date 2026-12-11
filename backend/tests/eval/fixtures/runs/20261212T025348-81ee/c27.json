@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c27",
+    "topic": "手写快速排序并分析复杂度",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "algorithm"
+    ]
+  },
+  "output": {
+    "title": "快速排序算法详解",
+    "summary": "本次题库围绕快速排序的手写实现与复杂度分析，涵盖基本思想、分区过程、时间复杂度、空间复杂度及稳定性等核心知识点，帮助初学者巩固理解。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "快速排序算法的核心思想是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "将数组分成两半，分别排序后合并"
+          },
+          {
+            "key": "B",
+            "text": "选择一个基准元素，将数组分区，然后递归排序子数组"
+          },
+          {
+            "key": "C",
+            "text": "每次将最小的元素放到前面"
+          },
+          {
+            "key": "D",
+            "text": "构建堆并反复取出堆顶元素"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "快速排序的核心是分治法：先选一个基准（pivot），把数组分成小于基准和大于基准的两部分，再对这两部分递归进行同样的操作。A描述的是归并排序，C是选择排序，D是堆排序。",
+        "knowledge_point": "快速排序基本思想",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在快速排序的分区（partition）过程中，通常将小于基准的元素放在哪里？",
+        "options": [
+          {
+            "key": "A",
+            "text": "基准的右边"
+          },
+          {
+            "key": "B",
+            "text": "基准的左边"
+          },
+          {
+            "key": "C",
+            "text": "数组的末尾"
+          },
+          {
+            "key": "D",
+            "text": "随机位置"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "分区时，我们通常把小于基准的元素移到基准的左边，大于基准的元素移到右边。这样基准就找到了它在最终排序数组中的正确位置。",
+        "knowledge_point": "分区操作",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "快速排序在平均情况下的时间复杂度是多少？",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(n)"
+          },
+          {
+            "key": "B",
+            "text": "O(n log n)"
+          },
+          {
+            "key": "C",
+            "text": "O(n^2)"
+          },
+          {
+            "key": "D",
+            "text": "O(log n)"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "快速排序平均情况下每次分区大致将数组均分，递归深度约为log n，每层分区操作总时间为O(n)，因此总时间复杂度为O(n log n)。最坏情况（如已有序且选第一个为基准）会退化为O(n^2)。",
+        "knowledge_point": "时间复杂度",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于快速排序，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "快速排序是一种原地排序算法（不考虑递归栈空间）"
+          },
+          {
+            "key": "B",
+            "text": "快速排序在最坏情况下的时间复杂度是O(n^2)"
+          },
+          {
+            "key": "C",
+            "text": "快速排序是稳定排序"
+          },
+          {
+            "key": "D",
+            "text": "快速排序的平均空间复杂度是O(log n)"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "快速排序通过交换元素进行原地分区，不需要额外数组，但递归调用需要栈空间，平均栈深度为O(log n)，最坏为O(n)。最坏时间复杂度为O(n^2)。快速排序在分区过程中可能改变相等元素的相对顺序，因此是不稳定的。所以C错误。",
+        "knowledge_point": "快速排序特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "快速排序在最坏情况下的时间复杂度是O(n log n)。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "快速排序最坏情况下（例如每次选到的基准都是最大或最小元素）时间复杂度会退化为O(n^2)。平均情况才是O(n log n)。因此该说法错误。",
+        "knowledge_point": "时间复杂度",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3780,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

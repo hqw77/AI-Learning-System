@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c47",
+    "topic": "Raft 共识算法的选举过程",
+    "count": 5,
+    "difficulty": "hard",
+    "tags": [
+      "difficulty",
+      "distributed"
+    ]
+  },
+  "output": {
+    "title": "Raft 共识算法选举过程",
+    "summary": "本组题目围绕 Raft 算法的领导者选举机制，涵盖角色状态、任期、投票规则、选举触发与日志比较等核心概念，适合初学者深入理解选举流程。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 Raft 算法中，一个跟随者（Follower）在什么情况下会转变为候选者（Candidate）？",
+        "options": [
+          {
+            "key": "A",
+            "text": "收到领导者（Leader）的心跳消息"
+          },
+          {
+            "key": "B",
+            "text": "选举超时时间（Election Timeout）内没有收到领导者的心跳"
+          },
+          {
+            "key": "C",
+            "text": "收到其他候选者的投票请求"
+          },
+          {
+            "key": "D",
+            "text": "自身日志比领导者更新"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "Raft 中每个跟随者都有一个随机的选举超时时间。如果在这段时间内没有收到领导者的心跳（AppendEntries），跟随者就会认为当前没有可用的领导者，于是增加自己的任期号并转变为候选者，发起新一轮选举。",
+        "knowledge_point": "选举触发条件",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 Raft 选举中，候选者要赢得选举必须获得多少票？",
+        "options": [
+          {
+            "key": "A",
+            "text": "超过半数的集群成员投票"
+          },
+          {
+            "key": "B",
+            "text": "至少三分之二的集群成员投票"
+          },
+          {
+            "key": "C",
+            "text": "所有集群成员投票"
+          },
+          {
+            "key": "D",
+            "text": "至少一个集群成员投票"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "Raft 要求候选者获得集群中超过半数（majority）成员的投票才能成为领导者。例如 5 个节点的集群需要至少 3 票。这保证了同一任期内最多只有一个领导者。",
+        "knowledge_point": "选举多数票原则",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "当候选者向其他节点发送投票请求（RequestVote RPC）时，以下哪个条件不是投票者决定是否投票给它的依据？",
+        "options": [
+          {
+            "key": "A",
+            "text": "候选者的任期号是否大于等于投票者当前的任期号"
+          },
+          {
+            "key": "B",
+            "text": "投票者在本任期内是否已经投过票"
+          },
+          {
+            "key": "C",
+            "text": "候选者的日志是否至少和投票者一样新"
+          },
+          {
+            "key": "D",
+            "text": "候选者的网络延迟是否最低"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "Raft 投票决策基于任期号、是否已投票以及日志新旧比较，网络延迟不是投票条件。投票者会拒绝任期号小于自己的请求，且每个任期只投一票，同时要求候选者日志不落后于自己。",
+        "knowledge_point": "投票请求处理规则",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 Raft 选举中的任期（Term）和投票规则，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "每个任期最多只能有一个领导者"
+          },
+          {
+            "key": "B",
+            "text": "候选者的任期号总是比它当前任期号大 1"
+          },
+          {
+            "key": "C",
+            "text": "一个节点在一个任期内只能投一票，但可以给不同候选者投多票"
+          },
+          {
+            "key": "D",
+            "text": "如果候选者收到大多数节点的投票，它就成为领导者"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "A 正确：任期号唯一标识一个领导任期，多数票机制保证每个任期最多一个领导者。B 正确：候选者发起选举时会将当前任期号加 1。C 错误：每个节点在每个任期只能投一票，且一旦投票就不能改投。D 正确：获得多数票即可成为领导者。",
+        "knowledge_point": "任期与投票规则",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 Raft 选举中，如果候选者的日志比投票者的日志更旧，投票者仍然可以投票给它。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。Raft 规定投票者只会投票给日志至少和自己一样新的候选者（即候选者最后一条日志的任期号更大，或任期号相同但索引更大）。这保证了新领导者拥有所有已提交的日志条目。",
+        "knowledge_point": "日志新旧比较",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4188,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

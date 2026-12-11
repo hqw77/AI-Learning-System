@@ -1,0 +1,165 @@
+{
+  "case": {
+    "id": "c39",
+    "topic": "What is the CAP theorem",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "distributed"
+    ]
+  },
+  "output": {
+    "title": "CAP 定理入门",
+    "summary": "本组题目围绕 CAP 定理的基本概念、核心权衡以及实际应用场景，帮助初学者快速理解分布式系统中的一致性、可用性和分区容错性。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "CAP 定理中的三个字母分别代表什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Consistency（一致性）、Availability（可用性）、Partition tolerance（分区容错性）"
+          },
+          {
+            "key": "B",
+            "text": "Concurrency（并发性）、Atomicity（原子性）、Persistence（持久性）"
+          },
+          {
+            "key": "C",
+            "text": "Consistency（一致性）、Accuracy（准确性）、Performance（性能）"
+          },
+          {
+            "key": "D",
+            "text": "Capacity（容量）、Availability（可用性）、Partition（分区）"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "CAP 定理是分布式系统中的一个经典理论，三个字母分别代表 Consistency（一致性）、Availability（可用性）和 Partition tolerance（分区容错性）。它指出，在网络分区发生时，系统无法同时保证一致性和可用性，只能在两者之间做出取舍。",
+        "knowledge_point": "CAP 定理的定义",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "根据 CAP 定理，当网络分区发生时，分布式系统最多能同时满足几个特性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "1 个"
+          },
+          {
+            "key": "B",
+            "text": "2 个"
+          },
+          {
+            "key": "C",
+            "text": "3 个"
+          },
+          {
+            "key": "D",
+            "text": "0 个"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "CAP 定理的核心结论是：在一个分布式系统中，当网络分区（Partition）发生时，系统无法同时保证一致性（Consistency）和可用性（Availability）。因此，最多只能同时满足两个特性。通常，分区容错性（P）是必须保证的，所以实际是在 C 和 A 之间做选择。",
+        "knowledge_point": "CAP 定理的核心结论",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪种系统通常选择 CP（一致性和分区容错性），而牺牲可用性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cassandra"
+          },
+          {
+            "key": "B",
+            "text": "DynamoDB"
+          },
+          {
+            "key": "C",
+            "text": "ZooKeeper"
+          },
+          {
+            "key": "D",
+            "text": "CouchDB"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "ZooKeeper 是一个典型的 CP 系统，它在网络分区时优先保证一致性，可能会暂时不可用。Cassandra、DynamoDB 和 CouchDB 通常被归类为 AP 或可调一致性的系统，更偏向可用性。",
+        "knowledge_point": "CAP 定理的实际应用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 CAP 定理，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "CAP 定理适用于所有分布式系统"
+          },
+          {
+            "key": "B",
+            "text": "在网络分区发生时，系统无法同时保证一致性和可用性"
+          },
+          {
+            "key": "C",
+            "text": "分区容错性意味着系统能够容忍网络分区继续运行"
+          },
+          {
+            "key": "D",
+            "text": "CAP 定理要求系统必须同时满足三个特性"
+          }
+        ],
+        "answer": [
+          "B",
+          "C"
+        ],
+        "explanation": "选项 B 和 C 正确。CAP 定理指出，在网络分区发生时，无法同时保证一致性和可用性；分区容错性是指系统能够容忍网络分区而继续运行。选项 A 错误，因为 CAP 定理主要针对分布式系统，但并非所有分布式系统都必须严格遵循（例如某些系统可能不涉及分区）。选项 D 错误，CAP 定理恰恰说明三个特性不能同时满足。",
+        "knowledge_point": "CAP 定理的理解",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "CAP 定理中的“一致性”指的是所有节点在同一时间看到相同的数据。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。CAP 定理中的一致性（Consistency）指的是在分布式系统中，所有节点在同一时间看到的数据是一致的。也就是说，任何读操作都能返回最新的写操作结果。这通常被称为强一致性。",
+        "knowledge_point": "一致性的含义",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3920,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

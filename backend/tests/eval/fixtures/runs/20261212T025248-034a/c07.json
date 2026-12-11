@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c07",
+    "topic": "Redis 的 RDB 与 AOF 持久化区别",
+    "count": 4,
+    "difficulty": "mixed",
+    "tags": [
+      "concept",
+      "cache"
+    ]
+  },
+  "output": {
+    "title": "Redis 的 RDB 与 AOF 持久化区别",
+    "summary": "本组题目围绕 Redis 两种持久化机制 RDB 和 AOF 的核心区别展开，包括定义、触发方式、优缺点及适用场景，帮助初学者快速掌握关键知识点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "关于 Redis 的 RDB 持久化，以下描述正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "RDB 记录的是 Redis 服务器执行的所有写命令"
+          },
+          {
+            "key": "B",
+            "text": "RDB 是将内存中的数据以快照形式保存到磁盘"
+          },
+          {
+            "key": "C",
+            "text": "RDB 文件是文本格式，可以直接阅读"
+          },
+          {
+            "key": "D",
+            "text": "RDB 持久化默认是关闭的"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "RDB 是 Redis 的一种持久化方式，它把当前内存中的数据集以快照（snapshot）的形式保存到磁盘上的一个二进制文件中。A 选项描述的是 AOF；C 选项错误，RDB 是二进制格式；D 选项错误，RDB 是默认开启的持久化方式之一。",
+        "knowledge_point": "RDB 持久化的定义与特点",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪种情况会触发 Redis 生成 RDB 文件？",
+        "options": [
+          {
+            "key": "A",
+            "text": "执行 SAVE 命令"
+          },
+          {
+            "key": "B",
+            "text": "执行 BGREWRITEAOF 命令"
+          },
+          {
+            "key": "C",
+            "text": "客户端连接数达到上限"
+          },
+          {
+            "key": "D",
+            "text": "内存使用超过 maxmemory 限制"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "SAVE 命令会阻塞 Redis 服务器进程，直到 RDB 文件创建完毕。BGREWRITEAOF 是用于重写 AOF 文件的命令，与 RDB 无关。客户端连接数上限和内存超限不会直接触发 RDB 生成。此外，配置 save 规则（如 save 900 1）也会在满足条件时自动触发 RDB。",
+        "knowledge_point": "RDB 的触发方式",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "关于 Redis 的 AOF 持久化，以下说法正确的有哪些？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "AOF 通过记录服务器执行的写命令来持久化数据"
+          },
+          {
+            "key": "B",
+            "text": "AOF 文件通常比 RDB 文件更小"
+          },
+          {
+            "key": "C",
+            "text": "AOF 可以配置不同的 fsync 策略来控制刷盘频率"
+          },
+          {
+            "key": "D",
+            "text": "AOF 重写可以压缩 AOF 文件体积"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "AOF 以追加方式记录写命令，所以 A 正确。AOF 文件通常比 RDB 文件大，因为记录的是命令而不是压缩后的数据快照，所以 B 错误。AOF 支持 appendfsync 配置项，可选 always、everysec、no 三种策略，C 正确。AOF 重写（BGREWRITEAOF）会生成一个更精简的新 AOF 文件，从而减小体积，D 正确。",
+        "knowledge_point": "AOF 持久化的原理与配置",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "RDB 持久化在恢复大数据集时通常比 AOF 更快。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RDB 文件是内存数据的二进制快照，恢复时直接加载到内存，速度通常比 AOF 快，因为 AOF 需要重新执行所有写命令来重建数据集。不过 RDB 的缺点是可能丢失最后一次快照之后的数据，而 AOF 可以做到更小的数据丢失。",
+        "knowledge_point": "RDB 与 AOF 的恢复速度对比",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3985,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

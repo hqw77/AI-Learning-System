@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c35",
+    "topic": "RAG",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "short",
+      "ai"
+    ]
+  },
+  "output": {
+    "title": "RAG（检索增强生成）入门",
+    "summary": "本组题目围绕 RAG 的基本概念、工作流程、关键组件和常见应用场景展开，帮助初学者快速理解检索增强生成的核心思想。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "RAG 的全称是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "Retrieval-Augmented Generation"
+          },
+          {
+            "key": "B",
+            "text": "Random Access Generation"
+          },
+          {
+            "key": "C",
+            "text": "Reinforced Answer Generation"
+          },
+          {
+            "key": "D",
+            "text": "Rapid AI Generation"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RAG 是 Retrieval-Augmented Generation 的缩写，中文常译为“检索增强生成”。它的核心思路是：在让大模型回答问题之前，先从外部知识库中检索出相关内容，再把这些内容交给模型参考，从而生成更准确、更有依据的答案。",
+        "knowledge_point": "RAG 基本概念",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在 RAG 的典型流程中，检索器（Retriever）的主要作用是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "把用户问题翻译成多种语言"
+          },
+          {
+            "key": "B",
+            "text": "从知识库中找出与问题相关的文档片段"
+          },
+          {
+            "key": "C",
+            "text": "直接生成最终答案，不需要大模型参与"
+          },
+          {
+            "key": "D",
+            "text": "对生成的答案进行排版美化"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "检索器负责“找资料”。当用户提出问题时，检索器会去知识库（比如文档库、向量数据库）中搜索与问题最相关的片段。找到这些片段后，再交给生成器（通常是大语言模型）来组织答案。所以检索器本身不负责生成最终答案。",
+        "knowledge_point": "RAG 工作流程",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪一项最可能是 RAG 的典型应用场景？",
+        "options": [
+          {
+            "key": "A",
+            "text": "根据企业内部文档回答员工提问"
+          },
+          {
+            "key": "B",
+            "text": "计算两个大整数的乘积"
+          },
+          {
+            "key": "C",
+            "text": "给图片添加水印"
+          },
+          {
+            "key": "D",
+            "text": "压缩视频文件大小"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "RAG 特别适合“需要参考外部知识”的问答场景。比如企业内部有大量规章制度、产品手册，员工提问时，系统可以先检索相关文档，再让模型基于文档回答。这样答案更准确，也能减少模型“胡编乱造”的情况。其他选项要么是纯计算，要么是图像/视频处理，与 RAG 的核心用途关系不大。",
+        "knowledge_point": "RAG 应用场景",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 RAG，以下说法正确的有哪些？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "RAG 可以结合外部知识库来增强大模型的回答"
+          },
+          {
+            "key": "B",
+            "text": "RAG 通常包含检索和生成两个主要阶段"
+          },
+          {
+            "key": "C",
+            "text": "RAG 要求必须重新训练大模型才能使用"
+          },
+          {
+            "key": "D",
+            "text": "RAG 有助于减少模型回答中的事实性错误"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "A 正确：RAG 的核心就是引入外部知识库。B 正确：典型 RAG 流程先检索相关资料，再生成答案。D 正确：因为答案有检索到的资料作为依据，所以能降低模型凭空编造的概率。C 错误：RAG 通常不需要重新训练大模型，它是在使用阶段“外挂”知识，成本相对较低。",
+        "knowledge_point": "RAG 特点与优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "判断：在 RAG 中，生成器（Generator）通常会参考检索到的文档片段来组织答案。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "正确。RAG 的“增强”就体现在这里：检索器先找到相关文档片段，然后把这些片段和用户问题一起交给生成器。生成器会参考这些片段来组织回答，而不是只凭自己训练时记住的内容。这样答案更有依据，也更贴合实际资料。",
+        "knowledge_point": "RAG 工作流程",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4094,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

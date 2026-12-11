@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c44",
+    "topic": "二叉树的三种遍历",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "difficulty",
+      "algorithm"
+    ]
+  },
+  "output": {
+    "title": "二叉树的三种遍历",
+    "summary": "本次题库围绕二叉树的前序、中序、后序遍历展开，帮助初学者掌握三种遍历的访问顺序、代码实现思路和典型应用。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "二叉树前序遍历的访问顺序是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "根节点 → 左子树 → 右子树"
+          },
+          {
+            "key": "B",
+            "text": "左子树 → 根节点 → 右子树"
+          },
+          {
+            "key": "C",
+            "text": "左子树 → 右子树 → 根节点"
+          },
+          {
+            "key": "D",
+            "text": "右子树 → 根节点 → 左子树"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "前序遍历的口诀是“根左右”：先访问根节点，再递归遍历左子树，最后递归遍历右子树。所以正确答案是 A。",
+        "knowledge_point": "前序遍历",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "二叉树中序遍历的访问顺序是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "根节点 → 左子树 → 右子树"
+          },
+          {
+            "key": "B",
+            "text": "左子树 → 根节点 → 右子树"
+          },
+          {
+            "key": "C",
+            "text": "左子树 → 右子树 → 根节点"
+          },
+          {
+            "key": "D",
+            "text": "右子树 → 左子树 → 根节点"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "中序遍历的口诀是“左根右”：先递归遍历左子树，再访问根节点，最后递归遍历右子树。所以正确答案是 B。",
+        "knowledge_point": "中序遍历",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "二叉树后序遍历的访问顺序是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "根节点 → 左子树 → 右子树"
+          },
+          {
+            "key": "B",
+            "text": "左子树 → 根节点 → 右子树"
+          },
+          {
+            "key": "C",
+            "text": "左子树 → 右子树 → 根节点"
+          },
+          {
+            "key": "D",
+            "text": "根节点 → 右子树 → 左子树"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "后序遍历的口诀是“左右根”：先递归遍历左子树，再递归遍历右子树，最后访问根节点。所以正确答案是 C。",
+        "knowledge_point": "后序遍历",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于二叉树的三种遍历，下列说法正确的有？",
+        "options": [
+          {
+            "key": "A",
+            "text": "前序遍历先访问根节点"
+          },
+          {
+            "key": "B",
+            "text": "中序遍历最后访问根节点"
+          },
+          {
+            "key": "C",
+            "text": "后序遍历最后访问根节点"
+          },
+          {
+            "key": "D",
+            "text": "三种遍历都采用递归的思想"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "前序遍历是“根左右”，所以先访问根节点，A 正确。中序遍历是“左根右”，根节点在中间访问，不是最后，B 错误。后序遍历是“左右根”，最后访问根节点，C 正确。三种遍历都可以用递归方式实现，思路都是先处理子树再处理根或先处理根再处理子树，D 正确。",
+        "knowledge_point": "遍历顺序对比",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "二叉树的中序遍历会先访问根节点。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "中序遍历的顺序是“左根右”，也就是先遍历左子树，再访问根节点，最后遍历右子树。先访问根节点的是前序遍历。因此这句话是错误的。",
+        "knowledge_point": "中序遍历",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2937,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

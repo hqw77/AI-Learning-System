@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c38",
+    "topic": "阅读下面这段材料，围绕前端性能优化出一套题：\n前端性能首先取决于加载阶段。关键渲染路径上的资源越少越好：把 CSS 内联到首屏、把非关键 JS 标记为 defer 或 async、用 preconnect 提前建立连接、用字体子集化减少字体体积。图片是现代页面体积的大头，应当使用 WebP 或 AVIF，配合 srcset 与 sizes 做响应式加载，首屏之外的图片使用 loading=lazy 延迟加载。构建层面，代码分割把不常用的路由与组件拆成独立 chunk，配合预取策略在空闲时加载。运行时性能关注长任务与布局抖动：避免在动画中使用会触发布局的属性，使用 transform 与 opacity 做合成动画；大量列表使用虚拟滚动；事件处理使用防抖节流降低频率。性能指标上，LCP 衡量最大内容渲染时间，CLS 衡量布局稳定性，INP 衡量交互响应，三者共同构成 Core Web Vitals。",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "long",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "前端性能优化入门",
+    "summary": "围绕加载阶段、图片优化、构建策略、运行时性能与核心性能指标，帮助初学者掌握前端性能优化的关键做法。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "关于关键渲染路径上的资源优化，以下哪种做法最符合材料中的建议？",
+        "options": [
+          {
+            "key": "A",
+            "text": "把所有 CSS 和 JS 都内联到 HTML 中，减少请求数"
+          },
+          {
+            "key": "B",
+            "text": "把首屏 CSS 内联，非关键 JS 使用 defer 或 async"
+          },
+          {
+            "key": "C",
+            "text": "把所有图片都改成 base64 内联，避免额外请求"
+          },
+          {
+            "key": "D",
+            "text": "使用同步脚本加载所有第三方库，确保执行顺序"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "材料指出关键渲染路径上的资源越少越好：把 CSS 内联到首屏、把非关键 JS 标记为 defer 或 async。A 选项把所有资源都内联会增大 HTML 体积，不一定好；C 选项 base64 图片会显著增大文档体积；D 选项同步脚本会阻塞渲染。",
+        "knowledge_point": "关键渲染路径",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "针对图片体积优化，以下哪组方案最符合材料中的推荐？",
+        "options": [
+          {
+            "key": "A",
+            "text": "统一使用 PNG 格式，并设置固定宽度"
+          },
+          {
+            "key": "B",
+            "text": "使用 WebP 或 AVIF，配合 srcset 与 sizes 做响应式加载"
+          },
+          {
+            "key": "C",
+            "text": "所有图片都使用 loading=lazy，包括首屏图片"
+          },
+          {
+            "key": "D",
+            "text": "只使用 SVG，避免任何位图"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "材料明确建议图片使用 WebP 或 AVIF，配合 srcset 与 sizes 做响应式加载，首屏之外的图片使用 loading=lazy。A 选项 PNG 通常体积较大；C 选项首屏图片延迟加载可能影响 LCP；D 选项 SVG 并不适合所有图片场景。",
+        "knowledge_point": "图片优化",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在运行时性能优化中，为了避免布局抖动，动画应该优先使用哪些属性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "width 和 height"
+          },
+          {
+            "key": "B",
+            "text": "top 和 left"
+          },
+          {
+            "key": "C",
+            "text": "transform 和 opacity"
+          },
+          {
+            "key": "D",
+            "text": "margin 和 padding"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "材料指出避免在动画中使用会触发布局的属性，使用 transform 与 opacity 做合成动画。width、height、top、left、margin、padding 都可能触发布局或重绘，而 transform 和 opacity 通常可以只走合成层，性能更好。",
+        "knowledge_point": "运行时性能与合成动画",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些做法符合材料中提到的前端性能优化建议？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 preconnect 提前建立连接"
+          },
+          {
+            "key": "B",
+            "text": "对字体进行子集化以减少字体体积"
+          },
+          {
+            "key": "C",
+            "text": "把不常用的路由与组件拆成独立 chunk，并在空闲时预取"
+          },
+          {
+            "key": "D",
+            "text": "对所有事件处理都取消防抖节流，保证实时响应"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "材料提到用 preconnect 提前建立连接、用字体子集化减少字体体积、代码分割把不常用路由与组件拆成独立 chunk 并配合预取策略在空闲时加载。D 选项与材料相反，材料建议事件处理使用防抖节流降低频率。",
+        "knowledge_point": "加载优化与构建策略",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "LCP、CLS 和 INP 共同构成 Core Web Vitals，其中 CLS 衡量布局稳定性。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "材料指出 LCP 衡量最大内容渲染时间，CLS 衡量布局稳定性，INP 衡量交互响应，三者共同构成 Core Web Vitals。因此这句话是正确的。",
+        "knowledge_point": "Core Web Vitals",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3686,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

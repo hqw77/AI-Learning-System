@@ -1,0 +1,114 @@
+{
+  "case": {
+    "id": "c21",
+    "topic": "最近一年 React 官方推荐的状态管理方案",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "React 官方推荐的状态管理方案（近一年）",
+    "summary": "本组题目围绕 React 官方在近一年内推荐的状态管理实践，涵盖内置 Hook、Context、状态提升以及外部状态库的选用原则，帮助初学者建立清晰的状态管理认知。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 React 官方文档中，对于组件内部简单的状态管理，最推荐使用以下哪种方式？",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 useState 或 useReducer 等内置 Hook"
+          },
+          {
+            "key": "B",
+            "text": "直接引入 Redux 管理所有状态"
+          },
+          {
+            "key": "C",
+            "text": "使用全局变量存储状态"
+          },
+          {
+            "key": "D",
+            "text": "通过 DOM 操作手动更新界面"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "React 官方推荐优先使用内置的 useState 和 useReducer 来管理组件内部状态。它们简单、直接，不需要额外依赖。只有在状态需要跨组件共享或逻辑复杂时，才考虑 Context 或外部状态库。",
+        "knowledge_point": "内置 Hook 管理状态",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "当多个组件需要共享同一份状态，且组件层级较深时，React 官方建议首先考虑哪种方案？",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 Context 配合 useReducer 或 useState"
+          },
+          {
+            "key": "B",
+            "text": "使用 Redux Toolkit"
+          },
+          {
+            "key": "C",
+            "text": "使用 MobX"
+          },
+          {
+            "key": "D",
+            "text": "使用 Recoil"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "React 官方文档指出，对于跨组件共享状态，可以先用 Context 传递状态和更新函数，配合 useReducer 管理复杂逻辑。如果应用规模变大、状态更新频繁或需要更强大的调试工具，再考虑引入 Redux 等外部库。",
+        "knowledge_point": "Context 与状态提升",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "关于 React 官方对状态管理方案的建议，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "优先使用 React 内置的状态管理能力，如 useState、useReducer、Context"
+          },
+          {
+            "key": "B",
+            "text": "当内置方案不足以应对复杂场景时，可以选择成熟的外部状态管理库"
+          },
+          {
+            "key": "C",
+            "text": "官方强制要求所有 React 项目必须使用 Redux"
+          },
+          {
+            "key": "D",
+            "text": "状态提升（lifting state up）是解决组件间共享状态的常用技巧"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "React 官方推荐从内置方案开始：useState、useReducer 管理局部状态，Context 共享跨组件状态，状态提升也是常用技巧。官方并未强制使用 Redux，而是建议在需要时选择合适的外部库。因此 C 错误，A、B、D 正确。",
+        "knowledge_point": "状态管理选型原则",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3094,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

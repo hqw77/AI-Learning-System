@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c43",
+    "topic": "REST vs GraphQL trade-offs",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "api"
+    ]
+  },
+  "output": {
+    "title": "REST vs GraphQL 权衡",
+    "summary": "本组题目围绕 REST 与 GraphQL 的核心差异、适用场景及优缺点展开，帮助初学者理解两种 API 设计风格的取舍。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "以下哪项是 GraphQL 相比 REST 的主要优势？",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端可以精确指定需要的数据字段，避免过度获取"
+          },
+          {
+            "key": "B",
+            "text": "GraphQL 总是比 REST 性能更高"
+          },
+          {
+            "key": "C",
+            "text": "GraphQL 不需要定义 schema"
+          },
+          {
+            "key": "D",
+            "text": "GraphQL 只能用于移动端"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "GraphQL 允许客户端在查询中声明所需字段，服务端只返回这些字段，从而减少不必要的数据传输。REST 通常返回固定结构，容易导致过度获取或获取不足。",
+        "knowledge_point": "GraphQL 数据获取优势",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "REST 架构中，通常使用什么来标识资源？",
+        "options": [
+          {
+            "key": "A",
+            "text": "URL 路径"
+          },
+          {
+            "key": "B",
+            "text": "GraphQL 查询语句"
+          },
+          {
+            "key": "C",
+            "text": "HTTP 头部中的自定义字段"
+          },
+          {
+            "key": "D",
+            "text": "数据库表名"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "REST 的核心思想之一是将资源通过 URL 进行标识，例如 /users/1 表示 ID 为 1 的用户。客户端通过 HTTP 方法（GET、POST 等）对资源进行操作。",
+        "knowledge_point": "REST 资源标识",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "关于 REST 和 GraphQL 的缓存，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "REST 天然支持 HTTP 缓存，GraphQL 通常需要额外实现缓存策略"
+          },
+          {
+            "key": "B",
+            "text": "GraphQL 天然支持 HTTP 缓存，REST 需要额外实现"
+          },
+          {
+            "key": "C",
+            "text": "两者都不支持缓存"
+          },
+          {
+            "key": "D",
+            "text": "两者都只能使用内存缓存"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "REST 使用标准 HTTP 方法，可以利用 HTTP 缓存机制（如 Cache-Control、ETag）。GraphQL 通常通过单个端点发送 POST 请求，难以直接利用 HTTP 缓存，需要客户端或服务端实现额外的缓存方案。",
+        "knowledge_point": "缓存机制对比",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 REST 的典型特点？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用 HTTP 方法表示操作"
+          },
+          {
+            "key": "B",
+            "text": "资源通过 URL 定位"
+          },
+          {
+            "key": "C",
+            "text": "客户端可以精确指定返回字段"
+          },
+          {
+            "key": "D",
+            "text": "通常有多个端点"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "REST 使用 HTTP 方法（GET、POST 等）表示操作，通过 URL 定位资源，并且通常为不同资源提供多个端点。精确指定返回字段是 GraphQL 的特点，不是 REST 的典型特征。",
+        "knowledge_point": "REST 特点",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "GraphQL 允许客户端在请求中指定需要的字段，从而减少不必要的数据传输。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "GraphQL 的核心优势之一就是客户端可以声明式地指定所需字段，服务端只返回这些字段，避免了 REST 中常见的过度获取问题。",
+        "knowledge_point": "GraphQL 按需获取",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3703,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

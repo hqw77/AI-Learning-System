@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c46",
+    "topic": "CSS Flex 布局的核心概念",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "difficulty",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "CSS Flex 布局核心概念",
+    "summary": "本次题库围绕 CSS Flex 布局的基础知识展开，涵盖容器与项目、主轴与交叉轴、flex-direction、justify-content、align-items、flex-wrap 等核心概念，帮助初学者快速掌握 Flex 布局的入门要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 CSS Flex 布局中，想要让容器内的子元素在水平方向（默认主轴）上均匀分布，并且两端不留空隙，应该使用哪个属性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "justify-content: space-between"
+          },
+          {
+            "key": "B",
+            "text": "justify-content: space-around"
+          },
+          {
+            "key": "C",
+            "text": "align-items: center"
+          },
+          {
+            "key": "D",
+            "text": "flex-direction: column"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "justify-content 控制主轴上的对齐方式。space-around 会让每个子元素两侧都有相等的空间，整体看起来均匀分布且两端有半个空隙；space-between 是两端对齐、中间均匀间隔；align-items 控制交叉轴；flex-direction 改变主轴方向。所以选 B。",
+        "knowledge_point": "justify-content 属性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪个属性用于设置 Flex 容器的主轴方向？",
+        "options": [
+          {
+            "key": "A",
+            "text": "flex-wrap"
+          },
+          {
+            "key": "B",
+            "text": "align-content"
+          },
+          {
+            "key": "C",
+            "text": "flex-direction"
+          },
+          {
+            "key": "D",
+            "text": "justify-content"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "flex-direction 决定主轴的方向，默认是 row（水平从左到右），还可以是 column（垂直从上到下）等。flex-wrap 控制是否换行；align-content 控制多根轴线的对齐；justify-content 控制主轴上的对齐。所以选 C。",
+        "knowledge_point": "flex-direction 属性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在 Flex 布局中，交叉轴的方向默认是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "与主轴平行"
+          },
+          {
+            "key": "B",
+            "text": "与主轴垂直"
+          },
+          {
+            "key": "C",
+            "text": "总是水平方向"
+          },
+          {
+            "key": "D",
+            "text": "总是垂直方向"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "交叉轴始终与主轴垂直。默认主轴是水平方向（row），所以交叉轴就是垂直方向。如果改变 flex-direction 为 column，主轴变成垂直，交叉轴就变成水平。所以选 B。",
+        "knowledge_point": "主轴与交叉轴",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些属性是设置在 Flex 容器上的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "display: flex"
+          },
+          {
+            "key": "B",
+            "text": "justify-content"
+          },
+          {
+            "key": "C",
+            "text": "align-items"
+          },
+          {
+            "key": "D",
+            "text": "flex-grow"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "display: flex 将元素变为 Flex 容器；justify-content 和 align-items 都是容器属性，用来控制子元素的对齐。flex-grow 是 Flex 项目（子元素）的属性，用来控制放大比例。所以选 A、B、C。",
+        "knowledge_point": "Flex 容器与项目属性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 Flex 布局中，align-items 属性用于设置 Flex 项目在交叉轴上的对齐方式。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "align-items 确实是用来控制 Flex 项目在交叉轴上的对齐方式的，比如 center 可以让项目在交叉轴居中。所以这句话是正确的。",
+        "knowledge_point": "align-items 属性",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3485,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

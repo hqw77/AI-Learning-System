@@ -1,0 +1,8 @@
+{
+  "run_id": "20261212T025447-1d92",
+  "model": "deepseek-chat",
+  "temperature": 0.4,
+  "started_at": "2026-12-12T02:54:47",
+  "case_count": 50,
+  "git_sha": "8febdd4"
+}

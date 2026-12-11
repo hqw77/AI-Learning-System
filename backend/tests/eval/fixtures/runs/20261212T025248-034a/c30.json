@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c30",
+    "topic": "Dockerfile 多阶段构建怎么写",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "infra"
+    ]
+  },
+  "output": {
+    "title": "Dockerfile 多阶段构建",
+    "summary": "本次题库围绕 Dockerfile 多阶段构建的核心概念、语法和最佳实践展开，帮助初学者掌握如何编写高效、精简的镜像构建文件。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 Dockerfile 多阶段构建中，用于标记构建阶段开始的关键字是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FROM ... AS <阶段名>"
+          },
+          {
+            "key": "B",
+            "text": "STAGE <阶段名>"
+          },
+          {
+            "key": "C",
+            "text": "BUILD <阶段名>"
+          },
+          {
+            "key": "D",
+            "text": "PHASE <阶段名>"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "多阶段构建通过 `FROM <基础镜像> AS <阶段名>` 来定义每个构建阶段。这样可以在一个 Dockerfile 中编写多个 FROM 指令，每个阶段可以独立构建，最终只保留需要的阶段产物，从而减小镜像体积。",
+        "knowledge_point": "多阶段构建语法",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪个选项正确描述了多阶段构建中 COPY 指令从其他阶段复制文件的方式？",
+        "options": [
+          {
+            "key": "A",
+            "text": "COPY --from=<阶段名> <源路径> <目标路径>"
+          },
+          {
+            "key": "B",
+            "text": "COPY <阶段名>:<源路径> <目标路径>"
+          },
+          {
+            "key": "C",
+            "text": "COPY --stage=<阶段名> <源路径> <目标路径>"
+          },
+          {
+            "key": "D",
+            "text": "COPY FROM <阶段名> <源路径> <目标路径>"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "使用 `COPY --from=<阶段名>` 可以从之前定义的构建阶段中复制文件到当前阶段。例如 `COPY --from=builder /app/build /app` 将 builder 阶段中 /app/build 目录下的文件复制到当前阶段的 /app 目录。",
+        "knowledge_point": "跨阶段复制文件",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "关于 Dockerfile 多阶段构建的优点，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "可以显著减小最终镜像的体积"
+          },
+          {
+            "key": "B",
+            "text": "允许在同一个 Dockerfile 中使用不同的基础镜像"
+          },
+          {
+            "key": "C",
+            "text": "必须将所有构建阶段都保留在最终镜像中"
+          },
+          {
+            "key": "D",
+            "text": "可以只将编译产物复制到最终镜像，而不包含构建工具"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "多阶段构建的主要优点包括：减小镜像体积（只保留必要文件）、允许不同阶段使用不同基础镜像（如构建阶段用完整系统，运行阶段用精简系统）、只复制编译产物而不包含构建工具。选项 C 错误，因为最终镜像只包含最后一个阶段的内容，除非显式复制其他阶段的文件。",
+        "knowledge_point": "多阶段构建的优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "在多阶段构建中，最终生成的镜像会包含所有构建阶段的内容。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。多阶段构建的最终镜像只包含最后一个阶段的内容（以及通过 COPY --from 显式复制过来的文件）。中间阶段产生的临时文件和构建工具不会出现在最终镜像中，这正是多阶段构建减小镜像体积的关键。",
+        "knowledge_point": "多阶段构建的镜像内容",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3375,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c46",
+    "topic": "CSS Flex 布局的核心概念",
+    "count": 5,
+    "difficulty": "easy",
+    "tags": [
+      "difficulty",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "CSS Flex 布局核心概念",
+    "summary": "本次题库围绕 CSS Flex 布局的基础知识，包括容器与项目、主轴与交叉轴、常用属性等，帮助初学者快速掌握 Flex 布局的核心概念。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 CSS Flex 布局中，想要让一个元素变成 Flex 容器，应该设置哪个属性？",
+        "options": [
+          {
+            "key": "A",
+            "text": "display: flex;"
+          },
+          {
+            "key": "B",
+            "text": "position: flex;"
+          },
+          {
+            "key": "C",
+            "text": "flex: container;"
+          },
+          {
+            "key": "D",
+            "text": "layout: flex;"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "要使用 Flex 布局，首先需要将元素的 display 属性设置为 flex 或 inline-flex，这样该元素就成为了 Flex 容器，它的直接子元素则自动成为 Flex 项目。",
+        "knowledge_point": "Flex 容器的创建",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "Flex 布局中，主轴的方向由哪个属性决定？",
+        "options": [
+          {
+            "key": "A",
+            "text": "justify-content"
+          },
+          {
+            "key": "B",
+            "text": "align-items"
+          },
+          {
+            "key": "C",
+            "text": "flex-direction"
+          },
+          {
+            "key": "D",
+            "text": "flex-wrap"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "flex-direction 属性用来设置 Flex 容器的主轴方向，默认是 row（水平从左到右），还可以设置为 column（垂直从上到下）等。主轴决定了项目的排列方向。",
+        "knowledge_point": "主轴与交叉轴",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "在 Flex 布局中，如果想让 Flex 项目在主轴方向上均匀分布，并且两端留有空白，应该使用哪个属性值？",
+        "options": [
+          {
+            "key": "A",
+            "text": "justify-content: flex-start;"
+          },
+          {
+            "key": "B",
+            "text": "justify-content: space-between;"
+          },
+          {
+            "key": "C",
+            "text": "align-items: center;"
+          },
+          {
+            "key": "D",
+            "text": "flex-wrap: wrap;"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "justify-content 属性用于控制项目在主轴上的对齐方式。space-between 会让项目均匀分布，第一个项目靠主轴起点，最后一个项目靠主轴终点，项目之间间隔相等，两端没有额外空白。",
+        "knowledge_point": "主轴对齐方式",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些属性是设置在 Flex 容器上的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "flex-direction"
+          },
+          {
+            "key": "B",
+            "text": "justify-content"
+          },
+          {
+            "key": "C",
+            "text": "align-items"
+          },
+          {
+            "key": "D",
+            "text": "flex-grow"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "flex-direction、justify-content 和 align-items 都是设置在 Flex 容器上的属性，用于控制项目的排列方向和对齐方式。而 flex-grow 是设置在 Flex 项目上的属性，用于控制项目的放大比例。",
+        "knowledge_point": "容器属性与项目属性",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在 Flex 布局中，align-items 属性用于设置项目在交叉轴上的对齐方式。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "align-items 属性确实用于设置 Flex 项目在交叉轴上的对齐方式，例如 center 可以让项目在交叉轴上居中。主轴方向由 flex-direction 决定，交叉轴与主轴垂直。",
+        "knowledge_point": "交叉轴对齐方式",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3031,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

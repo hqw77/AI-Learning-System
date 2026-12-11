@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c17",
+    "topic": "2025 年欧盟 AI Act 对通用模型的义务",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "policy"
+    ]
+  },
+  "output": {
+    "title": "2025年欧盟AI Act对通用模型的义务",
+    "summary": "本组题目围绕欧盟《人工智能法案》对通用人工智能模型（GPAI）的核心义务展开，包括透明度、版权合规、高风险模型评估等关键要求，帮助初学者快速掌握要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "根据欧盟AI Act，通用人工智能模型（GPAI）的提供者必须履行的基础义务是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "公开训练数据的详细来源和算法代码"
+          },
+          {
+            "key": "B",
+            "text": "提供技术文档、使用说明，并遵守版权政策"
+          },
+          {
+            "key": "C",
+            "text": "在模型发布前获得欧盟委员会的预先批准"
+          },
+          {
+            "key": "D",
+            "text": "将所有模型参数开源并免费提供使用"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "欧盟AI Act要求所有GPAI模型提供者履行透明度义务，包括编制技术文档、向用户提供使用说明，并制定尊重版权的政策。公开训练数据细节或开源并非普遍要求，预先批准也不适用于所有模型。",
+        "knowledge_point": "GPAI基础义务",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "对于被认定为具有“系统性风险”的通用人工智能模型，提供者需要额外承担哪些义务？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "进行模型评估和对抗性测试"
+          },
+          {
+            "key": "B",
+            "text": "向欧盟委员会报告严重事件"
+          },
+          {
+            "key": "C",
+            "text": "确保模型训练使用的数据全部来自欧盟境内"
+          },
+          {
+            "key": "D",
+            "text": "实施网络安全保护措施"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "具有系统性风险的GPAI模型需要额外进行模型评估、对抗性测试，报告严重事件，并确保足够的网络安全保护。数据本地化并非AI Act的要求。",
+        "knowledge_point": "系统性风险模型的额外义务",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "欧盟AI Act要求所有通用人工智能模型的提供者都必须公开其训练数据的详细摘要。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "AI Act要求GPAI提供者制定版权政策并公开训练数据摘要，但并非要求公开详细的训练数据内容。对于具有系统性风险的模型，要求更为严格，但“所有提供者都必须公开详细摘要”这一说法不准确。",
+        "knowledge_point": "训练数据透明度",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2594,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

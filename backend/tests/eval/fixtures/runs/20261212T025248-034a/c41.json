@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c41",
+    "topic": "How does a B+ tree index work",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "B+树索引工作原理",
+    "summary": "本组题目围绕B+树索引的基本结构、查询过程、与B树的区别以及适用场景展开，帮助初学者理解数据库索引的核心机制。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在B+树索引中，数据记录（或指向数据记录的指针）通常存储在哪个部分？",
+        "options": [
+          {
+            "key": "A",
+            "text": "所有节点都存储数据"
+          },
+          {
+            "key": "B",
+            "text": "仅内部节点存储数据"
+          },
+          {
+            "key": "C",
+            "text": "仅叶子节点存储数据"
+          },
+          {
+            "key": "D",
+            "text": "根节点存储所有数据"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "B+树是一种平衡树，它的内部节点只存储键（用于导航），而所有实际的数据记录或指向数据记录的指针都存储在叶子节点中。叶子节点之间通常还用链表连接，方便范围查询。",
+        "knowledge_point": "B+树结构",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在B+树中查找一个键值的过程通常是怎样的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "从根节点开始，随机选择子节点向下查找"
+          },
+          {
+            "key": "B",
+            "text": "从叶子节点开始向上查找"
+          },
+          {
+            "key": "C",
+            "text": "从根节点开始，根据键值比较选择合适的分支，一直走到叶子节点"
+          },
+          {
+            "key": "D",
+            "text": "直接扫描所有叶子节点"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "B+树的查找总是从根节点开始，在内部节点中通过比较键值来决定走哪个分支，直到到达叶子节点。由于树是平衡的，查找路径长度大致相同，效率稳定。",
+        "knowledge_point": "B+树查找过程",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "B+树索引相比B树索引，在范围查询（例如查询年龄在20到30之间的记录）时的主要优势是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "B+树的叶子节点通过链表连接，可以高效地顺序扫描"
+          },
+          {
+            "key": "B",
+            "text": "B+树的内部节点也存储数据，减少I/O"
+          },
+          {
+            "key": "C",
+            "text": "B+树的高度总是比B树低"
+          },
+          {
+            "key": "D",
+            "text": "B+树不需要平衡"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "B+树的所有叶子节点通过指针连接成一个有序链表。进行范围查询时，只需找到范围的起始叶子节点，然后沿着链表顺序读取即可，非常高效。而B树的数据分散在所有节点，范围查询需要中序遍历，效率较低。",
+        "knowledge_point": "B+树与B树的区别",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下关于B+树索引的说法中，哪些是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "B+树是一种平衡树，所有叶子节点在同一层"
+          },
+          {
+            "key": "B",
+            "text": "B+树的内部节点只存储键，不存储数据记录"
+          },
+          {
+            "key": "C",
+            "text": "B+树的叶子节点之间通常有指针连接，支持范围查询"
+          },
+          {
+            "key": "D",
+            "text": "B+树中，每个节点最多只能有两个子节点"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A正确：B+树是平衡树，所有叶子节点深度相同。B正确：内部节点仅用于导航，不存储实际数据。C正确：叶子节点链表是B+树支持高效范围查询的关键。D错误：B+树的节点可以有多个子节点（通常远多于两个），具体数量取决于阶数。",
+        "knowledge_point": "B+树特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在B+树索引中，非叶子节点也存储了实际的数据记录。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "错误。B+树的非叶子节点（内部节点）只存储键值，用于引导查找方向，不存储实际的数据记录。所有数据记录都存储在叶子节点中。这是B+树与B树的一个重要区别。",
+        "knowledge_point": "B+树结构",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4140,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

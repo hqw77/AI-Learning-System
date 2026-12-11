@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c42",
+    "topic": "Difference between processes and threads",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "english",
+      "os"
+    ]
+  },
+  "output": {
+    "title": "进程与线程的区别",
+    "summary": "本组题目围绕进程与线程的基本概念、区别以及实际应用展开，帮助初学者理解操作系统中的核心概念。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "以下关于进程和线程的描述，哪一项是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "进程是操作系统资源分配的基本单位，线程是CPU调度的基本单位。"
+          },
+          {
+            "key": "B",
+            "text": "线程是操作系统资源分配的基本单位，进程是CPU调度的基本单位。"
+          },
+          {
+            "key": "C",
+            "text": "进程和线程都是资源分配的基本单位。"
+          },
+          {
+            "key": "D",
+            "text": "进程和线程都是CPU调度的基本单位。"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "在操作系统中，进程是资源分配的基本单位，每个进程拥有独立的内存空间和系统资源；而线程是CPU调度的基本单位，同一进程内的线程共享进程的资源。因此选项A正确。",
+        "knowledge_point": "进程与线程的基本概念",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "同一个进程内的多个线程共享以下哪些资源？",
+        "options": [
+          {
+            "key": "A",
+            "text": "堆内存"
+          },
+          {
+            "key": "B",
+            "text": "栈内存"
+          },
+          {
+            "key": "C",
+            "text": "寄存器"
+          },
+          {
+            "key": "D",
+            "text": "程序计数器"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "同一进程内的线程共享进程的堆内存、全局变量和文件描述符等资源，但每个线程有自己独立的栈内存、寄存器和程序计数器。因此堆内存是共享的，选项A正确。",
+        "knowledge_point": "线程共享资源",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "与多进程相比，多线程的主要优势是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "线程间通信更简单，创建和切换开销更小。"
+          },
+          {
+            "key": "B",
+            "text": "多线程更稳定，一个线程崩溃不会影响其他线程。"
+          },
+          {
+            "key": "C",
+            "text": "多线程可以避免所有竞态条件。"
+          },
+          {
+            "key": "D",
+            "text": "多线程不需要同步机制。"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "多线程的主要优势在于线程间共享内存，通信简单，且线程的创建、销毁和切换开销比进程小。但多线程也带来了同步问题，一个线程崩溃可能导致整个进程崩溃。因此选项A正确。",
+        "knowledge_point": "多线程的优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是进程和线程的区别？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "进程有独立的地址空间，线程共享所在进程的地址空间。"
+          },
+          {
+            "key": "B",
+            "text": "进程切换开销比线程切换开销大。"
+          },
+          {
+            "key": "C",
+            "text": "一个进程崩溃通常不会影响其他进程，而一个线程崩溃可能导致整个进程崩溃。"
+          },
+          {
+            "key": "D",
+            "text": "线程是资源分配的基本单位，进程是调度的基本单位。"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "选项A、B、C都是进程与线程的典型区别。选项D说反了：进程是资源分配的基本单位，线程是调度的基本单位。因此正确答案是A、B、C。",
+        "knowledge_point": "进程与线程的区别",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "线程之间共享内存，因此多线程编程不需要考虑同步问题。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "线程之间共享内存，这虽然方便了通信，但也带来了竞态条件问题。多个线程同时访问共享数据时，必须使用同步机制（如互斥锁、信号量）来保证数据一致性。因此该说法错误。",
+        "knowledge_point": "线程同步",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3655,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

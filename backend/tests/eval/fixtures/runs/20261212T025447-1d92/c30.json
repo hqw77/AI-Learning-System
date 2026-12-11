@@ -1,0 +1,136 @@
+{
+  "case": {
+    "id": "c30",
+    "topic": "Dockerfile 多阶段构建怎么写",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "infra"
+    ]
+  },
+  "output": {
+    "title": "Dockerfile 多阶段构建",
+    "summary": "通过 4 道题掌握多阶段构建的核心写法：用多个 FROM 拆分构建与运行环境、用 AS 命名阶段、用 COPY --from 拷贝产物，从而减小镜像体积并提升安全性。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 Dockerfile 多阶段构建中，用来给某个构建阶段起名字、方便后续引用的关键字是哪个？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FROM ... AS 名称"
+          },
+          {
+            "key": "B",
+            "text": "RUN ... AS 名称"
+          },
+          {
+            "key": "C",
+            "text": "COPY ... AS 名称"
+          },
+          {
+            "key": "D",
+            "text": "LABEL ... AS 名称"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "多阶段构建里，每个 FROM 指令都会开启一个新阶段。在 FROM 后面加 AS 名称，就能给这个阶段起个名字，比如 FROM golang:1.22 AS builder。后面就可以用 COPY --from=builder 来引用这个阶段里的文件。RUN、COPY、LABEL 都不是用来命名阶段的指令。",
+        "knowledge_point": "阶段命名（FROM ... AS）",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "下面哪种写法能把 builder 阶段中编译好的 /app/server 文件复制到当前运行阶段？",
+        "options": [
+          {
+            "key": "A",
+            "text": "COPY /app/server /app/server"
+          },
+          {
+            "key": "B",
+            "text": "COPY --from=builder /app/server /app/server"
+          },
+          {
+            "key": "C",
+            "text": "ADD builder:/app/server /app/server"
+          },
+          {
+            "key": "D",
+            "text": "RUN cp builder:/app/server /app/server"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "要从另一个构建阶段拿文件，必须用 COPY --from=阶段名 的写法。选项 A 只能从当前构建上下文复制文件；选项 C 的 ADD 不支持这种阶段引用语法；选项 D 的 RUN 是在容器里执行命令，不能直接访问其他阶段。所以正确答案是 B。",
+        "knowledge_point": "跨阶段复制（COPY --from）",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "关于 Dockerfile 多阶段构建，下列说法正确的有哪些？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "一个 Dockerfile 里可以出现多个 FROM 指令，每个 FROM 开启一个新阶段"
+          },
+          {
+            "key": "B",
+            "text": "最终生成的镜像默认只包含最后一个阶段的内容，前面的构建阶段不会进入最终镜像"
+          },
+          {
+            "key": "C",
+            "text": "多阶段构建可以把编译工具链留在构建阶段，只把编译好的程序放进运行阶段，从而减小镜像体积"
+          },
+          {
+            "key": "D",
+            "text": "多阶段构建要求每个阶段必须使用完全相同的基础镜像"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "多阶段构建的核心就是：多个 FROM 各自是一个阶段（A 正确）；默认只保留最后一个阶段作为最终镜像（B 正确）；因此可以把编译器、依赖等留在前面的阶段，运行镜像只放产物，体积更小、攻击面也更小（C 正确）。各阶段可以使用不同的基础镜像，比如构建用 golang，运行用 alpine 或 scratch，所以 D 错误。",
+        "knowledge_point": "多阶段构建原理与优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "在多阶段构建中，如果只想构建到某个中间阶段（比如只构建 builder 阶段用于调试），可以使用 --target 参数指定目标阶段。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "docker build 支持 --target 参数，例如 docker build --target builder -t myapp:builder .，这样只会构建到名为 builder 的阶段为止。这在调试构建过程或只想要中间产物时很有用。所以这句话是正确的。",
+        "knowledge_point": "指定构建目标（--target）",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3921,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c16",
+    "topic": "2026 年国内生成式 AI 服务的备案要求",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "policy"
+    ]
+  },
+  "output": {
+    "title": "2026年国内生成式AI服务备案要求",
+    "summary": "本组题目围绕2026年国内生成式AI服务的备案要求展开，涵盖备案主体、材料、流程和合规要点，帮助初学者快速掌握关键规定。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "根据2026年国内生成式AI服务备案要求，以下哪类主体需要办理备案？",
+        "options": [
+          {
+            "key": "A",
+            "text": "仅面向境外用户提供生成式AI服务的企业"
+          },
+          {
+            "key": "B",
+            "text": "面向国内公众提供生成式AI服务的企业"
+          },
+          {
+            "key": "C",
+            "text": "仅内部使用生成式AI且不对外提供服务的公司"
+          },
+          {
+            "key": "D",
+            "text": "只销售生成式AI硬件设备的厂商"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "备案要求主要针对面向国内公众提供生成式AI服务的主体。仅内部使用或只卖硬件不直接提供服务的情况，通常不属于备案范围。",
+        "knowledge_point": "备案主体范围",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "2026年生成式AI服务备案时，通常需要准备哪些材料？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "服务提供者的主体身份证明"
+          },
+          {
+            "key": "B",
+            "text": "生成式AI服务的安全评估报告"
+          },
+          {
+            "key": "C",
+            "text": "服务协议和用户隐私政策"
+          },
+          {
+            "key": "D",
+            "text": "企业员工的个人社交账号密码"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "备案一般需要主体身份证明、安全评估报告以及服务协议和隐私政策等材料。员工个人社交账号密码与备案无关，不应提供。",
+        "knowledge_point": "备案材料",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "生成式AI服务完成备案后，如果服务内容或技术发生重大变化，无需更新备案信息。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "备案信息需要保持真实准确。如果服务内容、技术或主体信息发生重大变化，通常需要及时更新备案，否则可能不符合合规要求。",
+        "knowledge_point": "备案变更与更新",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2186,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

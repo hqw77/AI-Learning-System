@@ -1,0 +1,137 @@
+{
+  "case": {
+    "id": "c09",
+    "topic": "React useEffect 的依赖数组",
+    "count": 4,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "frontend"
+    ]
+  },
+  "output": {
+    "title": "React useEffect 依赖数组",
+    "summary": "本组题目围绕 React 中 useEffect 的依赖数组展开，帮助初学者理解依赖数组的作用、常见用法和注意事项。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 React 中，useEffect 的第二个参数（依赖数组）的主要作用是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "决定 effect 函数在哪些变量变化时重新执行"
+          },
+          {
+            "key": "B",
+            "text": "指定 effect 函数只能执行一次"
+          },
+          {
+            "key": "C",
+            "text": "控制组件的渲染次数"
+          },
+          {
+            "key": "D",
+            "text": "定义组件的初始 state"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "依赖数组告诉 React：只有当数组中的某个值发生变化时，才重新运行 effect 函数。如果数组为空，effect 只会在组件挂载后运行一次；如果不传数组，每次渲染后都会运行。",
+        "knowledge_point": "依赖数组的作用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "以下哪个 useEffect 写法会让 effect 函数在组件每次渲染后都执行？",
+        "options": [
+          {
+            "key": "A",
+            "text": "useEffect(() => { ... }, [])"
+          },
+          {
+            "key": "B",
+            "text": "useEffect(() => { ... }, [count])"
+          },
+          {
+            "key": "C",
+            "text": "useEffect(() => { ... })"
+          },
+          {
+            "key": "D",
+            "text": "useEffect(() => { ... }, null)"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "不传第二个参数（依赖数组）时，useEffect 会在每次渲染后都执行。传空数组 [] 只在挂载后执行一次；传 [count] 只在 count 变化时执行；传 null 不是标准用法，通常会被当作每次渲染都执行，但推荐使用不传数组的方式。",
+        "knowledge_point": "依赖数组的常见形式",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "multiple",
+        "stem": "关于 useEffect 依赖数组，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "依赖数组中的值发生变化时，effect 会重新执行"
+          },
+          {
+            "key": "B",
+            "text": "空依赖数组 [] 表示 effect 只在组件挂载后执行一次"
+          },
+          {
+            "key": "C",
+            "text": "依赖数组可以包含 state、props 或组件内定义的变量"
+          },
+          {
+            "key": "D",
+            "text": "如果 effect 中使用了某个变量但没有把它加入依赖数组，可能会导致 effect 使用过期的值"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "依赖数组用于声明 effect 依赖哪些值。数组中的值变化时 effect 会重新执行；空数组表示只执行一次；依赖项可以是 state、props 或组件内变量；如果漏掉依赖项，effect 可能捕获到旧值，导致 bug。",
+        "knowledge_point": "依赖数组的规则与注意事项",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "judge",
+        "stem": "useEffect 的依赖数组为空数组 [] 时，effect 函数会在组件每次重新渲染后都执行。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "空依赖数组 [] 表示 effect 不依赖任何值，因此只会在组件挂载后执行一次，而不是每次渲染后都执行。每次渲染后都执行的是不传依赖数组的情况。",
+        "knowledge_point": "空依赖数组的行为",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2985,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

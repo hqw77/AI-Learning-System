@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c04",
+    "topic": "事务的四种隔离级别与脏读幻读",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "concept",
+      "db"
+    ]
+  },
+  "output": {
+    "title": "事务隔离级别与并发问题",
+    "summary": "本次题库围绕数据库事务的四种隔离级别（读未提交、读已提交、可重复读、串行化）以及脏读、不可重复读、幻读等并发问题展开，帮助初学者理解不同隔离级别如何解决这些并发问题。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "以下哪种隔离级别可以避免脏读，但可能出现不可重复读？",
+        "options": [
+          {
+            "key": "A",
+            "text": "读未提交（Read Uncommitted）"
+          },
+          {
+            "key": "B",
+            "text": "读已提交（Read Committed）"
+          },
+          {
+            "key": "C",
+            "text": "可重复读（Repeatable Read）"
+          },
+          {
+            "key": "D",
+            "text": "串行化（Serializable）"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "读已提交（Read Committed）保证一个事务只能读取到其他事务已经提交的数据，因此避免了脏读。但是，在同一事务中，如果多次读取同一数据，可能会因为其他事务的提交而得到不同的结果，即可能出现不可重复读。",
+        "knowledge_point": "隔离级别与脏读",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "在MySQL的InnoDB存储引擎中，默认的事务隔离级别是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "读未提交（Read Uncommitted）"
+          },
+          {
+            "key": "B",
+            "text": "读已提交（Read Committed）"
+          },
+          {
+            "key": "C",
+            "text": "可重复读（Repeatable Read）"
+          },
+          {
+            "key": "D",
+            "text": "串行化（Serializable）"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "MySQL的InnoDB存储引擎默认的事务隔离级别是“可重复读”（Repeatable Read）。在这个级别下，一个事务在执行过程中看到的数据快照是一致的，避免了不可重复读，并且通过间隙锁（Gap Lock）在一定程度上避免了幻读。",
+        "knowledge_point": "MySQL默认隔离级别",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下关于幻读的描述，哪一项是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "幻读是指一个事务读取到了另一个事务未提交的数据。"
+          },
+          {
+            "key": "B",
+            "text": "幻读是指一个事务内多次读取同一数据，结果不一致。"
+          },
+          {
+            "key": "C",
+            "text": "幻读是指一个事务内多次查询返回的记录数量不一致。"
+          },
+          {
+            "key": "D",
+            "text": "幻读是指两个事务同时修改同一数据导致冲突。"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "幻读是指在一个事务内，多次执行相同的查询，由于其他事务插入或删除了记录，导致返回的记录数量不一致。例如，第一次查询有10条记录，第二次查询变成了11条。脏读是读取未提交数据，不可重复读是同一数据值变化。",
+        "knowledge_point": "幻读定义",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些隔离级别可以避免脏读？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "读未提交（Read Uncommitted）"
+          },
+          {
+            "key": "B",
+            "text": "读已提交（Read Committed）"
+          },
+          {
+            "key": "C",
+            "text": "可重复读（Repeatable Read）"
+          },
+          {
+            "key": "D",
+            "text": "串行化（Serializable）"
+          }
+        ],
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "explanation": "脏读是指一个事务读取到了另一个事务未提交的数据。只有“读未提交”级别允许脏读，其他三个级别（读已提交、可重复读、串行化）都要求读取已提交的数据，因此都能避免脏读。",
+        "knowledge_point": "隔离级别与脏读",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "串行化（Serializable）隔离级别可以避免幻读。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "串行化是最高隔离级别，它通过强制事务串行执行（或使用范围锁）来避免所有并发问题，包括脏读、不可重复读和幻读。因此，该说法正确。",
+        "knowledge_point": "串行化与幻读",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3437,
+  "recorded_at": "2026-12-12T02:54:47",
+  "model": "deepseek-chat"
+}

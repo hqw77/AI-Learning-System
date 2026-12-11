@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c27",
+    "topic": "手写快速排序并分析复杂度",
+    "count": 5,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "algorithm"
+    ]
+  },
+  "output": {
+    "title": "快速排序算法详解",
+    "summary": "本次题库围绕快速排序的手写实现与复杂度分析，涵盖基本思想、分区过程、复杂度及优化策略，帮助初学者掌握核心概念。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "快速排序算法在每一轮划分操作中，通常选择哪个元素作为基准（pivot）？",
+        "options": [
+          {
+            "key": "A",
+            "text": "数组的第一个元素"
+          },
+          {
+            "key": "B",
+            "text": "数组的最后一个元素"
+          },
+          {
+            "key": "C",
+            "text": "数组中间的元素"
+          },
+          {
+            "key": "D",
+            "text": "任意一个元素均可作为基准"
+          }
+        ],
+        "answer": [
+          "D"
+        ],
+        "explanation": "快速排序的基准可以任意选择，常见的有第一个元素、最后一个元素或中间元素。选择不同的基准会影响算法的性能，但算法本身是通用的。",
+        "knowledge_point": "快速排序基准选择",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "快速排序在最好情况下的时间复杂度是多少？",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(n)"
+          },
+          {
+            "key": "B",
+            "text": "O(n log n)"
+          },
+          {
+            "key": "C",
+            "text": "O(n^2)"
+          },
+          {
+            "key": "D",
+            "text": "O(log n)"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "最好情况下，每次划分都能将数组均匀分成两半，递归深度为 log n，每层划分需要 O(n) 时间，因此总时间复杂度为 O(n log n)。",
+        "knowledge_point": "快速排序时间复杂度",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下关于快速排序的说法中，正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "快速排序是一种稳定的排序算法"
+          },
+          {
+            "key": "B",
+            "text": "快速排序在最坏情况下的时间复杂度为 O(n log n)"
+          },
+          {
+            "key": "C",
+            "text": "快速排序的平均时间复杂度为 O(n log n)"
+          },
+          {
+            "key": "D",
+            "text": "快速排序需要额外的 O(n) 辅助空间"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "快速排序平均时间复杂度为 O(n log n)；它是不稳定的排序算法；最坏情况下时间复杂度为 O(n^2)；递归调用栈的空间平均为 O(log n)，最坏为 O(n)。",
+        "knowledge_point": "快速排序特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些方法可以优化快速排序的性能？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "随机选择基准元素"
+          },
+          {
+            "key": "B",
+            "text": "三数取中法选择基准"
+          },
+          {
+            "key": "C",
+            "text": "对小数组使用插入排序"
+          },
+          {
+            "key": "D",
+            "text": "总是选择第一个元素作为基准"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "随机选择基准和三数取中法可以避免最坏情况；对小数组使用插入排序可以减少递归开销；总是选择第一个元素在数组已有序时会导致最坏情况，不是优化方法。",
+        "knowledge_point": "快速排序优化",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "快速排序是一种稳定的排序算法。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "快速排序在划分过程中会交换元素，可能改变相同元素的相对顺序，因此是不稳定的排序算法。",
+        "knowledge_point": "快速排序稳定性",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2844,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

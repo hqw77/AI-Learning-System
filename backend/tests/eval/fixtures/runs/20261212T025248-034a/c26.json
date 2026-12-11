@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c26",
+    "topic": "用 SQL 查出第二高的薪水",
+    "count": 3,
+    "difficulty": "medium",
+    "tags": [
+      "code",
+      "sql"
+    ]
+  },
+  "output": {
+    "title": "SQL 查询第二高薪水",
+    "summary": "本次题库围绕使用 SQL 查询第二高薪水这一常见面试题，涵盖基本思路、去重、排序、空值处理等关键知识点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "在 SQL 中查询第二高薪水时，以下哪个子句最常用于对薪水进行排序？",
+        "options": [
+          {
+            "key": "A",
+            "text": "GROUP BY"
+          },
+          {
+            "key": "B",
+            "text": "ORDER BY"
+          },
+          {
+            "key": "C",
+            "text": "HAVING"
+          },
+          {
+            "key": "D",
+            "text": "WHERE"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "ORDER BY 用于对查询结果进行排序，通常配合 DESC 实现降序排列，从而方便找到第二高的薪水。GROUP BY 用于分组，HAVING 用于过滤分组，WHERE 用于过滤行。",
+        "knowledge_point": "ORDER BY 排序",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些方法可以用来查询第二高的薪水？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "使用子查询：先找出最高薪水，再找小于它的最大值"
+          },
+          {
+            "key": "B",
+            "text": "使用 LIMIT 和 OFFSET：排序后跳过第一行取下一行"
+          },
+          {
+            "key": "C",
+            "text": "使用 DENSE_RANK() 窗口函数排名后取排名为 2 的记录"
+          },
+          {
+            "key": "D",
+            "text": "使用 GROUP BY 对薪水分组后直接取第二组"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "子查询、LIMIT/OFFSET 和窗口函数都是常见解法。GROUP BY 分组后并不能直接取第二组，需要配合排序和限制，因此 D 不是直接可行的方法。",
+        "knowledge_point": "第二高薪水的多种解法",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "如果表中所有员工的薪水都相同，那么查询第二高薪水的语句应该返回 NULL。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "当所有薪水相同时，不存在第二高的薪水，按照题目常见要求（如 LeetCode 176 题），应返回 NULL。这考察了对边界情况的处理意识。",
+        "knowledge_point": "空值处理与边界情况",
+        "difficulty": "medium",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2311,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c01",
+    "topic": "JWT 的结构与签名验证",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "concept",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "JWT 的结构与签名验证",
+    "summary": "本组题目围绕 JWT（JSON Web Token）的三段式结构、签名验证流程以及常见安全注意事项展开，帮助初学者掌握 JWT 的基本原理与使用要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "一个标准的 JWT 由几个部分组成，各部分之间用什么符号分隔？",
+        "options": [
+          {
+            "key": "A",
+            "text": "2 个部分，用点（.）分隔"
+          },
+          {
+            "key": "B",
+            "text": "3 个部分，用点（.）分隔"
+          },
+          {
+            "key": "C",
+            "text": "3 个部分，用横线（-）分隔"
+          },
+          {
+            "key": "D",
+            "text": "4 个部分，用点（.）分隔"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "JWT 由 Header（头部）、Payload（负载）和 Signature（签名）三部分组成，三部分之间用英文句点（.）连接，形如 xxxxx.yyyyy.zzzzz。这是 JWT 最基础的结构知识。",
+        "knowledge_point": "JWT 的三段式结构",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "JWT 的 Payload（负载）部分通常存放什么内容？",
+        "options": [
+          {
+            "key": "A",
+            "text": "用户的密码明文"
+          },
+          {
+            "key": "B",
+            "text": "签名算法名称和令牌类型"
+          },
+          {
+            "key": "C",
+            "text": "声明（claims），如用户 ID、过期时间等"
+          },
+          {
+            "key": "D",
+            "text": "服务器的私钥"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "Payload 用来存放声明（claims），也就是一些键值对信息，比如用户 ID、角色、过期时间（exp）等。注意 Payload 只是 Base64Url 编码，并不是加密的，所以不要放密码等敏感信息。Header 才存放算法和令牌类型。",
+        "knowledge_point": "JWT Payload 的作用与安全注意",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "服务端验证 JWT 签名时，主要使用什么来重新计算签名并进行比对？",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端传来的公钥"
+          },
+          {
+            "key": "B",
+            "text": "服务端自己保存的密钥（secret 或公钥）"
+          },
+          {
+            "key": "C",
+            "text": "JWT 的 Payload 内容本身"
+          },
+          {
+            "key": "D",
+            "text": "用户的登录密码"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "签名验证的核心是：服务端用自己保存的密钥（对称算法用 secret，非对称算法用公钥）对 Header 和 Payload 重新计算签名，再与 JWT 中的签名比对。密钥不能由客户端提供，否则验证就失去意义。",
+        "knowledge_point": "JWT 签名验证的基本流程",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "关于 JWT 的签名与安全，以下说法正确的有哪些？",
+        "options": [
+          {
+            "key": "A",
+            "text": "签名可以保证 JWT 内容没有被篡改"
+          },
+          {
+            "key": "B",
+            "text": "Payload 默认是加密的，别人看不到内容"
+          },
+          {
+            "key": "C",
+            "text": "使用对称算法（如 HS256）时，签名和验证使用同一个密钥"
+          },
+          {
+            "key": "D",
+            "text": "服务端应校验 JWT 中的过期时间（exp）"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "签名的作用是防篡改，A 正确；Payload 只是 Base64Url 编码，不是加密，B 错误；HS256 属于对称算法，签名和验证用同一个 secret，C 正确；校验 exp 可以防止过期令牌被继续使用，D 正确。",
+        "knowledge_point": "JWT 签名的作用与安全实践",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "JWT 的 Header 和 Payload 都是经过 Base64Url 编码的，因此任何人都可以解码查看其中的内容。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "Base64Url 是一种编码方式，不是加密。任何人都可以把 Header 和 Payload 解码出来查看内容，所以 JWT 中不要存放密码等敏感信息。签名只保证内容不被篡改，不保证内容保密。",
+        "knowledge_point": "JWT 编码与加密的区别",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4453,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

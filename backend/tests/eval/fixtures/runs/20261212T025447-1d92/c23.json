@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c23",
+    "topic": "NIST 后量子密码标准的进展",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "security"
+    ]
+  },
+  "output": {
+    "title": "NIST 后量子密码标准的进展",
+    "summary": "了解 NIST 后量子密码标准化项目的最新进展，包括已发布的标准、入选算法以及迁移建议。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "NIST 在 2024 年 8 月正式发布了首批后量子密码标准，其中用于密钥封装（KEM）的标准是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "FIPS 203 (ML-KEM)"
+          },
+          {
+            "key": "B",
+            "text": "FIPS 204 (ML-DSA)"
+          },
+          {
+            "key": "C",
+            "text": "FIPS 205 (SLH-DSA)"
+          },
+          {
+            "key": "D",
+            "text": "FIPS 206 (FN-DSA)"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "FIPS 203 是基于 CRYSTALS-Kyber 算法制定的密钥封装机制标准，命名为 ML-KEM。FIPS 204 是数字签名标准 ML-DSA（基于 CRYSTALS-Dilithium），FIPS 205 是另一种签名标准 SLH-DSA（基于 SPHINCS+）。FIPS 206 尚未正式发布。",
+        "knowledge_point": "NIST 后量子密码标准发布",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些算法被 NIST 选为后量子密码标准化的对象？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "CRYSTALS-Kyber"
+          },
+          {
+            "key": "B",
+            "text": "CRYSTALS-Dilithium"
+          },
+          {
+            "key": "C",
+            "text": "Falcon"
+          },
+          {
+            "key": "D",
+            "text": "RSA"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "NIST 后量子密码标准化项目选入了多种算法，包括用于密钥封装的 CRYSTALS-Kyber，以及用于数字签名的 CRYSTALS-Dilithium、Falcon 和 SPHINCS+。RSA 是传统公钥密码算法，不属于后量子密码标准。",
+        "knowledge_point": "NIST 后量子密码入选算法",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "NIST 建议组织尽快开始向后量子密码迁移，因为量子计算机可能威胁当前广泛使用的公钥密码算法。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "是的，NIST 鼓励组织尽早规划并启动向后量子密码的迁移，因为大规模量子计算机未来可能破解 RSA、ECC 等传统公钥算法，而迁移过程需要较长时间。",
+        "knowledge_point": "后量子密码迁移建议",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2406,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

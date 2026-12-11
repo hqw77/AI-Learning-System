@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c18",
+    "topic": "Python 3.14 的新特性",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "python"
+    ]
+  },
+  "output": {
+    "title": "Python 3.14 新特性",
+    "summary": "本组题目围绕 Python 3.14 的主要新特性展开，包括延迟注解求值、模板字符串、多解释器支持、异常处理改进等，帮助初学者快速了解版本变化。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "Python 3.14 中，PEP 649 引入的注解延迟求值机制主要解决了什么问题？",
+        "options": [
+          {
+            "key": "A",
+            "text": "让类型注解在函数定义时立即求值，提高运行速度"
+          },
+          {
+            "key": "B",
+            "text": "让注解在需要时才求值，避免前向引用和导入循环问题"
+          },
+          {
+            "key": "C",
+            "text": "强制所有注解必须是字符串，禁止使用表达式"
+          },
+          {
+            "key": "D",
+            "text": "取消类型注解功能，改用注释代替"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "PEP 649 让注解默认采用“延迟求值”：函数或类定义时不会立刻计算注解表达式，而是在真正需要（比如查看 __annotations__）时才求值。这样写代码时可以先引用后面才定义的类，也能减少导入循环带来的麻烦。",
+        "knowledge_point": "PEP 649 注解延迟求值",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "关于 Python 3.14 的新特性，以下哪些说法是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "PEP 750 引入了模板字符串（t-string），用 t 前缀创建"
+          },
+          {
+            "key": "B",
+            "text": "PEP 734 为标准库增加了多解释器支持，可通过 concurrent.interpreters 使用"
+          },
+          {
+            "key": "C",
+            "text": "PEP 758 允许 except 和 except* 语句省略括号"
+          },
+          {
+            "key": "D",
+            "text": "Python 3.14 移除了所有类型注解功能"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "A 正确：PEP 750 新增 t-string，类似 f-string 但会保留模板结构，方便安全处理字符串。B 正确：PEP 734 让标准库支持多个独立解释器，适合并行任务。C 正确：PEP 758 允许在 except 后不写括号，比如 except ValueError, TypeError:。D 错误：Python 3.14 没有移除类型注解，反而改进了注解的求值方式。",
+        "knowledge_point": "Python 3.14 主要 PEP 特性",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "Python 3.14 中，except 语句可以省略括号来捕获多个异常，例如 except ValueError, TypeError: 是合法的。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "这是 PEP 758 带来的变化。以前捕获多个异常要写成 except (ValueError, TypeError):，现在括号可以省略，写成 except ValueError, TypeError: 也能正常工作，代码更简洁。",
+        "knowledge_point": "PEP 758 异常语法简化",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 3063,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

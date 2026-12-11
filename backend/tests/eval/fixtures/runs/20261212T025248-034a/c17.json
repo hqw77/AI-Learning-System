@@ -1,0 +1,106 @@
+{
+  "case": {
+    "id": "c17",
+    "topic": "2025 年欧盟 AI Act 对通用模型的义务",
+    "count": 3,
+    "difficulty": "mixed",
+    "tags": [
+      "timesensitive",
+      "policy"
+    ]
+  },
+  "output": {
+    "title": "2025年欧盟AI Act对通用模型的义务",
+    "summary": "本组题目围绕欧盟《人工智能法案》对通用人工智能模型（GPAI）的核心义务展开，涵盖透明度、版权合规、系统性风险评估等关键要求，帮助初学者快速掌握要点。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "根据欧盟AI Act，通用人工智能模型（GPAI）的提供者必须确保模型输出内容可被识别为AI生成。这主要体现了哪项义务？",
+        "options": [
+          {
+            "key": "A",
+            "text": "透明度义务"
+          },
+          {
+            "key": "B",
+            "text": "数据本地化义务"
+          },
+          {
+            "key": "C",
+            "text": "算法开源义务"
+          },
+          {
+            "key": "D",
+            "text": "人工审核义务"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "欧盟AI Act要求GPAI提供者以机器可读的方式标记AI生成内容，让用户知道内容是由AI生成的，这属于透明度义务。其他选项如数据本地化、算法开源、人工审核并非该法案对GPAI的普遍要求。",
+        "knowledge_point": "GPAI的透明度义务",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "multiple",
+        "stem": "以下哪些属于欧盟AI Act对通用人工智能模型（GPAI）提供者规定的义务？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "制定并遵守版权政策，尊重权利人的权益"
+          },
+          {
+            "key": "B",
+            "text": "公开训练数据内容的详细摘要"
+          },
+          {
+            "key": "C",
+            "text": "对具有系统性风险的模型进行风险评估和缓解"
+          },
+          {
+            "key": "D",
+            "text": "必须将模型源代码完全公开"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "explanation": "欧盟AI Act要求GPAI提供者遵守版权政策、公开训练数据摘要，并对具有系统性风险的模型进行风险评估和缓解。法案并未强制要求公开源代码，因此D选项错误。",
+        "knowledge_point": "GPAI提供者的核心义务",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "judge",
+        "stem": "欧盟AI Act要求所有通用人工智能模型（GPAI）的提供者都必须进行系统性风险评估。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "并非所有GPAI都需要进行系统性风险评估。只有被认定为具有系统性风险的模型（例如使用大量计算资源训练的模型）才需要履行这一额外义务。因此该说法错误。",
+        "knowledge_point": "系统性风险评估的适用条件",
+        "difficulty": "hard",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 2484,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}

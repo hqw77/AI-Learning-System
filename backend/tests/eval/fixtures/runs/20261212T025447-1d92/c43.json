@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c43",
+    "topic": "REST vs GraphQL trade-offs",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "english",
+      "api"
+    ]
+  },
+  "output": {
+    "title": "REST vs GraphQL 权衡",
+    "summary": "本次题库围绕 REST 与 GraphQL 的核心差异、适用场景和常见误区展开，帮助初学者理解两种 API 设计风格的取舍。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "以下哪项最准确地描述了 REST 与 GraphQL 在数据获取方式上的主要区别？",
+        "options": [
+          {
+            "key": "A",
+            "text": "REST 通常由服务端定义固定资源端点，客户端可能多次请求才能获取所需数据；GraphQL 允许客户端在单次请求中精确指定所需字段。"
+          },
+          {
+            "key": "B",
+            "text": "REST 只能返回 JSON，GraphQL 只能返回 XML。"
+          },
+          {
+            "key": "C",
+            "text": "REST 不支持缓存，GraphQL 天然支持所有缓存。"
+          },
+          {
+            "key": "D",
+            "text": "REST 必须使用 HTTP/2，GraphQL 必须使用 WebSocket。"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "REST 以资源为中心，服务端预先定义好端点，客户端有时需要多次请求或获取多余字段。GraphQL 让客户端用查询语句声明需要的字段，通常一次请求就能拿到刚好够用的数据。B、C、D 的说法都不准确。",
+        "knowledge_point": "数据获取方式差异",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "关于 REST 和 GraphQL 的缓存，以下说法正确的是？",
+        "options": [
+          {
+            "key": "A",
+            "text": "REST 天然受益于 HTTP 缓存机制，而 GraphQL 通常需要额外设计缓存策略。"
+          },
+          {
+            "key": "B",
+            "text": "GraphQL 完全不能缓存。"
+          },
+          {
+            "key": "C",
+            "text": "REST 无法使用任何缓存。"
+          },
+          {
+            "key": "D",
+            "text": "两者缓存难度完全相同。"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "REST 的 GET 请求可以直接利用浏览器和 CDN 的 HTTP 缓存。GraphQL 通常通过 POST 发送查询，且查询内容多变，所以需要客户端缓存（如规范化缓存）或服务端持久化查询等额外手段。因此 A 正确，B、C、D 都过于绝对或错误。",
+        "knowledge_point": "缓存机制",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪种场景更适合优先考虑使用 GraphQL？",
+        "options": [
+          {
+            "key": "A",
+            "text": "客户端类型多样（如移动端、Web 端），且需要灵活获取不同字段组合的数据。"
+          },
+          {
+            "key": "B",
+            "text": "只需要提供简单的静态文件下载服务。"
+          },
+          {
+            "key": "C",
+            "text": "团队希望完全避免编写任何查询语言。"
+          },
+          {
+            "key": "D",
+            "text": "系统对 HTTP 缓存有极高依赖，且数据模型非常简单固定。"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "GraphQL 的优势在于客户端可以按需查询字段，适合多客户端、数据需求灵活的场景。静态文件下载、简单固定模型且强依赖 HTTP 缓存的场景，REST 往往更简单直接。C 的说法也不成立，因为 GraphQL 本身就需要查询语言。",
+        "knowledge_point": "适用场景",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下哪些是 REST 相比 GraphQL 可能具备的优势？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "更直接地利用 HTTP 缓存和 CDN。"
+          },
+          {
+            "key": "B",
+            "text": "学习曲线通常更平缓，调试和工具链更简单。"
+          },
+          {
+            "key": "C",
+            "text": "天然支持客户端精确指定返回字段，避免过度获取。"
+          },
+          {
+            "key": "D",
+            "text": "基于标准 HTTP 方法，语义清晰，易于理解。"
+          }
+        ],
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "explanation": "REST 的优势包括：直接利用 HTTP 缓存、学习门槛较低、基于标准 HTTP 方法语义清晰。C 描述的是 GraphQL 的优势，不是 REST 的优势。因此正确答案是 A、B、D。",
+        "knowledge_point": "REST 优势",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "GraphQL 可以完全替代 REST，并且在所有场景下都优于 REST。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "GraphQL 和 REST 各有取舍，没有一种方案在所有场景下都更优。GraphQL 在灵活查询和多客户端场景有优势，但可能带来缓存复杂、查询复杂度控制等问题；REST 在简单资源、强缓存场景更直接。因此该说法错误。",
+        "knowledge_point": "技术选型权衡",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4311,
+  "recorded_at": "2026-12-12T02:55:45",
+  "model": "deepseek-chat"
+}

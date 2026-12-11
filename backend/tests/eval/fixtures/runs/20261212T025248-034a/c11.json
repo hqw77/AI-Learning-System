@@ -1,0 +1,166 @@
+{
+  "case": {
+    "id": "c11",
+    "topic": "CAP 理论与一致性取舍",
+    "count": 5,
+    "difficulty": "mixed",
+    "tags": [
+      "concept",
+      "distributed"
+    ]
+  },
+  "output": {
+    "title": "CAP 理论与一致性取舍",
+    "summary": "本次题库围绕分布式系统中的 CAP 理论展开，帮助初学者理解一致性、可用性和分区容错性的含义，以及在实际系统中如何做出取舍。",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "single",
+        "stem": "CAP 理论中的 C 指的是什么？",
+        "options": [
+          {
+            "key": "A",
+            "text": "一致性（Consistency）"
+          },
+          {
+            "key": "B",
+            "text": "可用性（Availability）"
+          },
+          {
+            "key": "C",
+            "text": "分区容错性（Partition tolerance）"
+          },
+          {
+            "key": "D",
+            "text": "并发性（Concurrency）"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "CAP 理论中的 C 代表 Consistency，即一致性。它指的是在分布式系统中，所有节点在同一时间看到的数据是一致的。简单来说，就是无论你访问哪个节点，读到的数据都是最新的。",
+        "knowledge_point": "CAP 理论基本概念",
+        "difficulty": "easy",
+        "image_url": null
+      },
+      {
+        "id": "q2",
+        "type": "single",
+        "stem": "根据 CAP 理论，当网络分区发生时，系统必须在一致性和可用性之间做出选择。以下哪种说法是正确的？",
+        "options": [
+          {
+            "key": "A",
+            "text": "系统可以同时保证一致性和可用性"
+          },
+          {
+            "key": "B",
+            "text": "系统只能选择保证一致性或可用性中的一种"
+          },
+          {
+            "key": "C",
+            "text": "系统可以同时保证一致性和分区容错性，但会牺牲可用性"
+          },
+          {
+            "key": "D",
+            "text": "系统可以同时保证可用性和分区容错性，但会牺牲一致性"
+          }
+        ],
+        "answer": [
+          "B"
+        ],
+        "explanation": "CAP 理论指出，在分布式系统中，当网络分区（P）发生时，系统无法同时保证一致性（C）和可用性（A），只能选择其中之一。因此，系统设计时需要在 C 和 A 之间做出取舍。选项 C 和 D 描述的是选择后的结果，但题目问的是“必须在一致性和可用性之间做出选择”，所以 B 是最准确的概括。",
+        "knowledge_point": "CAP 的取舍原则",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q3",
+        "type": "single",
+        "stem": "以下哪个系统通常被认为是 AP 系统（优先保证可用性和分区容错性）？",
+        "options": [
+          {
+            "key": "A",
+            "text": "传统关系型数据库（如 MySQL 主从复制）"
+          },
+          {
+            "key": "B",
+            "text": "ZooKeeper"
+          },
+          {
+            "key": "C",
+            "text": "Cassandra"
+          },
+          {
+            "key": "D",
+            "text": "Google Spanner"
+          }
+        ],
+        "answer": [
+          "C"
+        ],
+        "explanation": "Cassandra 是一个典型的 AP 系统，它在网络分区时优先保证可用性，允许数据暂时不一致，但最终会达到一致（最终一致性）。传统关系型数据库和 ZooKeeper 通常偏向 CP，而 Spanner 通过同步复制和原子钟实现强一致性，也属于 CP 系统。",
+        "knowledge_point": "CAP 在实际系统中的应用",
+        "difficulty": "medium",
+        "image_url": null
+      },
+      {
+        "id": "q4",
+        "type": "multiple",
+        "stem": "以下关于 CAP 理论的描述，哪些是正确的？（多选）",
+        "options": [
+          {
+            "key": "A",
+            "text": "CAP 理论由 Eric Brewer 提出"
+          },
+          {
+            "key": "B",
+            "text": "CAP 理论指出分布式系统可以同时满足一致性、可用性和分区容错性"
+          },
+          {
+            "key": "C",
+            "text": "在网络分区发生时，系统需要在一致性和可用性之间做出权衡"
+          },
+          {
+            "key": "D",
+            "text": "BASE 理论是对 CAP 中一致性和可用性权衡的结果"
+          }
+        ],
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "explanation": "CAP 理论由 Eric Brewer 提出（A 正确）。CAP 理论的核心是在网络分区（P）发生时，无法同时保证一致性（C）和可用性（A），因此 B 错误。系统设计时需要在 C 和 A 之间权衡（C 正确）。BASE 理论（基本可用、软状态、最终一致性）是对 CAP 中一致性和可用性权衡的结果，常用于 AP 系统（D 正确）。",
+        "knowledge_point": "CAP 理论的理解与延伸",
+        "difficulty": "hard",
+        "image_url": null
+      },
+      {
+        "id": "q5",
+        "type": "judge",
+        "stem": "在分布式系统中，分区容错性（P）通常是必须保证的，因此实际设计时主要在一致性和可用性之间进行取舍。",
+        "options": [
+          {
+            "key": "A",
+            "text": "正确"
+          },
+          {
+            "key": "B",
+            "text": "错误"
+          }
+        ],
+        "answer": [
+          "A"
+        ],
+        "explanation": "在分布式系统中，网络分区是不可避免的，因此分区容错性（P）是必须保证的。这样系统设计就只能在一致性（C）和可用性（A）之间进行取舍，根据业务需求选择 CP 或 AP。所以这句话是正确的。",
+        "knowledge_point": "CAP 的实践意义",
+        "difficulty": "easy",
+        "image_url": null
+      }
+    ]
+  },
+  "error": null,
+  "latency_ms": 4375,
+  "recorded_at": "2026-12-12T02:53:48",
+  "model": "deepseek-chat"
+}
